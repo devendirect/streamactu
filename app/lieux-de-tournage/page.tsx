@@ -212,42 +212,79 @@ function PhraseLieu({ lieu, titres }: { lieu: string; titres: TitreTournage[] })
   );
 }
 
-function Chapitre({ v, d }: { v: VilleTournage; d: DonneesLieuxTournage }) {
-  const b = bilanTitres(v.titres);
-  const image = v.titres.find((t) => t.fond) ?? null;
+/**
+ * Bannière d'une section : image de fond d'un des titres, « Tourné à … » posé dessus.
+ * h2 pour une ville, h3 pour une région dans « Ailleurs en France » (sous son h2).
+ */
+function Banniere({
+  id,
+  titre,
+  sous,
+  image,
+  niveau,
+}: {
+  id: string;
+  titre: string;
+  sous: string;
+  image: TitreTournage | null;
+  niveau: "h2" | "h3";
+}) {
+  const Titre = niveau;
+  const grande = niveau === "h2";
+  return (
+    <div
+      className={`relative overflow-hidden rounded-2xl bg-surface ${grande ? "h-[clamp(180px,22vw,280px)]" : "h-[clamp(140px,16vw,210px)]"}`}
+    >
+      {image?.fond && (
+        <Image
+          src={`${TMDB_IMG}/w1280${image.fond}`}
+          alt=""
+          fill
+          sizes="(max-width: 760px) 100vw, 90vw"
+          loading="lazy"
+          className="object-cover brightness-[0.55]"
+        />
+      )}
+      <div className="absolute inset-0 bg-[linear-gradient(to_top,var(--sa-fond),transparent_70%),linear-gradient(to_right,rgba(10,10,11,0.85),transparent_60%)]" />
+      <div className="absolute bottom-[clamp(14px,2.2vw,24px)] left-[clamp(16px,3vw,32px)] pr-4">
+        <Titre
+          id={id}
+          className={`scroll-mt-40 leading-none font-black tracking-[-0.03em] ${grande ? "text-[clamp(30px,3.6vw,52px)]" : "text-[clamp(24px,2.6vw,38px)]"}`}
+        >
+          {titre}
+        </Titre>
+        <p className="mt-1.5 text-[15px] text-texte-doux">{sous}</p>
+      </div>
+      {image?.fond && (
+        <span className="absolute right-3.5 bottom-3 text-xs text-texte-2 max-[760px]:hidden">Image : {image.titre}</span>
+      )}
+    </div>
+  );
+}
+
+/** « Île-de-France · 165 titres · 45 productions étrangères » */
+function sousTitre(debut: string | null, titres: TitreTournage[]): string {
+  const b = bilanTitres(titres);
+  return [debut, pluriel(b.n, "titre"), b.etrangers > 0 ? productionsEtrangeres(b.etrangers) : null]
+    .filter(Boolean)
+    .join(" · ");
+}
+
+/** Image de chaque bannière : le premier titre dont l'image de fond n'est pas déjà prise par une autre */
+function fondsDeBannieres(groupes: TitreTournage[][]): (TitreTournage | null)[] {
+  const pris = new Set<string>();
+  return groupes.map((ts) => {
+    const t = ts.find((x) => x.fond && !pris.has(x.fond)) ?? ts.find((x) => x.fond) ?? null;
+    if (t?.fond) pris.add(t.fond);
+    return t;
+  });
+}
+
+function Chapitre({ v, d, image }: { v: VilleTournage; d: DonneesLieuxTournage; image: TitreTournage | null }) {
   return (
     <section data-rangee-bloc aria-labelledby={v.ancre} className={ESPACE}>
       <div className="px-gouttiere">
-        <div className="relative h-[clamp(180px,22vw,280px)] overflow-hidden rounded-2xl bg-surface">
-          {image?.fond && (
-            <Image
-              src={`${TMDB_IMG}/w1280${image.fond}`}
-              alt=""
-              fill
-              sizes="(max-width: 760px) 100vw, 90vw"
-              loading="lazy"
-              className="object-cover brightness-[0.55]"
-            />
-          )}
-          <div className="absolute inset-0 bg-[linear-gradient(to_top,var(--sa-fond),transparent_70%),linear-gradient(to_right,rgba(10,10,11,0.85),transparent_60%)]" />
-          <div className="absolute bottom-[clamp(16px,2.4vw,26px)] left-[clamp(16px,3vw,32px)] pr-4">
-            <h2
-              id={v.ancre}
-              className="scroll-mt-40 text-[clamp(30px,3.6vw,52px)] leading-none font-black tracking-[-0.03em]"
-            >
-              Tourné à {v.nom}
-            </h2>
-            <p className="mt-1.5 text-[15px] text-texte-doux">
-              {v.region} · {pluriel(b.n, "titre")}
-              {b.etrangers > 0 && ` · ${productionsEtrangeres(b.etrangers)}`}
-            </p>
-          </div>
-          {image && (
-            <span className="absolute right-3.5 bottom-3 text-xs text-texte-2 max-[760px]:hidden">
-              Image : {image.titre}
-            </span>
-          )}
-        </div>
+        <Banniere id={v.ancre} titre={`Tourné à ${v.nom}`} sous={sousTitre(v.region, v.titres)} image={image} niveau="h2" />
         <PhraseLieu lieu={`à ${v.nom}`} titres={v.titres} />
       </div>
       <RangeeTitres titre={`Tourné à ${v.nom}`} lieu={`à ${v.nom}`} titres={v.titres} d={d} className="mt-4" />
@@ -364,6 +401,9 @@ export default async function LieuxDeTournagePage() {
   ];
 
   const podium = villes.slice(0, 3);
+  const ailleurs = d.regions.filter((r) => r.autres.length > 0);
+  // Une image différente par bannière, villes puis régions
+  const fonds = fondsDeBannieres([...villes.map((v) => v.titres), ...ailleurs.map((r) => r.autres)]);
 
   return (
     <>
@@ -455,8 +495,8 @@ export default async function LieuxDeTournagePage() {
           </nav>
         </section>
 
-        {villes.map((v) => (
-          <Chapitre key={v.ancre} v={v} d={d} />
+        {villes.map((v, i) => (
+          <Chapitre key={v.ancre} v={v} d={d} image={fonds[i]} />
         ))}
 
         <section aria-labelledby="ailleurs" className={ESPACE}>
@@ -471,28 +511,25 @@ export default async function LieuxDeTournagePage() {
                 " En outre-mer, peu de titres disponibles en streaming ont un lieu de tournage renseigné : ceux-ci sont ceux que recense Wikidata."}
             </p>
           </div>
-          {d.regions
-            .filter((r) => r.autres.length > 0)
-            .map((r) => (
-              <div key={r.region} data-rangee-bloc className="mt-7">
-                <h3
-                  id={ancreAilleurs(r.region)}
-                  className="mb-3 scroll-mt-40 px-gouttiere text-[clamp(18px,1.5vw,21px)] font-bold"
-                >
-                  {r.communes.length > 0
-                    ? `Ailleurs ${prepositionLieu(r.region, true)}`
-                    : `Tourné ${prepositionLieu(r.region, true)}`}{" "}
-                  <span className="text-[14px] font-normal text-texte-2">{pluriel(r.autres.length, "titre")}</span>
-                </h3>
-                <RangeeTitres
-                  titre={`Tournages ${prepositionLieu(r.region, true)}`}
-                  lieu={prepositionLieu(r.region, true)}
-                  titres={r.autres}
-                  d={d}
-                  avecLieu
-                />
+          {ailleurs.map((r, i) => {
+            // « ailleurs en Provence-Alpes-Côte d'Azur » si la région a des chapitres, sinon « en Bretagne »
+            const lieu = `${r.communes.length > 0 ? "ailleurs " : ""}${prepositionLieu(r.region, true)}`;
+            return (
+              <div key={r.region} data-rangee-bloc className="mt-9">
+                <div className="px-gouttiere">
+                  <Banniere
+                    id={ancreAilleurs(r.region)}
+                    titre={`Tourné ${lieu}`}
+                    sous={sousTitre(null, r.autres)}
+                    image={fonds[villes.length + i]}
+                    niveau="h3"
+                  />
+                  <PhraseLieu lieu={lieu} titres={r.autres} />
+                </div>
+                <RangeeTitres titre={`Tourné ${lieu}`} lieu={lieu} titres={r.autres} d={d} className="mt-4" avecLieu />
               </div>
-            ))}
+            );
+          })}
         </section>
 
         <section aria-labelledby="methode" className={`${ESPACE} max-w-[68ch] px-gouttiere`}>

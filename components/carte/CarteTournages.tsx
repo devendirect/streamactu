@@ -327,8 +327,10 @@ export default function CarteTournages({ points, parRegion, titres }: Props) {
                   {p.nom}
                 </p>
                 <p className="mt-1 text-[14px] text-texte-doux">
-                  {liste.length} titre{liste.length > 1 ? "s" : ""}
-                  {etrangers > 0 && ` · ${productionsEtrangeres(etrangers)}`}
+                  {/* Tous étrangers (filtre « Tournages étrangers ») : « 2 productions étrangères » seul */}
+                  {etrangers === liste.length
+                    ? productionsEtrangeres(etrangers)
+                    : `${liste.length} titre${liste.length > 1 ? "s" : ""}${etrangers > 0 ? ` · ${productionsEtrangeres(etrangers)}` : ""}`}
                 </p>
               </div>
               <ul className="mt-3.5 grid min-h-0 flex-1 grid-cols-3 content-start gap-x-2.5 gap-y-3.5 overflow-y-auto pr-1 [scrollbar-width:thin] max-lg:auto-cols-[min(30%,140px)] max-lg:grid-flow-col max-lg:grid-cols-none max-lg:overflow-x-auto max-lg:overflow-y-hidden max-lg:pb-2">
