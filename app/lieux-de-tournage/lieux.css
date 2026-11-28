@@ -1,0 +1,110 @@
+/* Page /lieux-de-tournage : chiffres détourés, podium, tuiles des régions.
+   Les chiffres suivent « la règle du chiffre détouré » de DESIGN.md. */
+
+.chiffres-lieux {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 22px clamp(24px, 4vw, 56px);
+  margin-top: 14px;
+}
+.chiffres-lieux > div {
+  display: flex;
+  flex-direction: column-reverse;
+}
+.chiffres-lieux dd {
+  font-family: var(--font-big-shoulders), var(--font-onest), sans-serif;
+  font-variation-settings: "opsz" 72;
+  font-weight: 900;
+  font-size: clamp(56px, 7vw, 104px);
+  line-height: 0.8;
+  letter-spacing: -0.03em;
+  color: transparent;
+  -webkit-text-stroke: 2px rgba(255, 241, 210, 0.6);
+}
+.chiffres-lieux dt {
+  margin-top: 10px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--sa-texte-2);
+}
+.chiffres-lieux__plein dd {
+  color: var(--sa-velours);
+  -webkit-text-stroke-color: rgba(255, 241, 210, 0.75);
+}
+
+.podium-lieux__rang {
+  font-family: var(--font-big-shoulders), var(--font-onest), sans-serif;
+  font-variation-settings: "opsz" 72;
+  font-weight: 900;
+  font-size: clamp(80px, 9vw, 130px);
+  line-height: 0.78;
+  color: var(--sa-velours);
+  -webkit-text-stroke: 2px rgba(255, 241, 210, 0.6);
+}
+.podium-lieux__rang--premier {
+  -webkit-text-stroke-color: var(--sa-lumiere);
+}
+
+.tuile-region {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 210px;
+  padding: 18px;
+  overflow: hidden;
+  border: 1px solid var(--sa-trait);
+  border-radius: 14px;
+  background: var(--sa-surface);
+  transition: transform 0.2s, border-color 0.2s;
+}
+.tuile-region:hover,
+.tuile-region:focus-visible {
+  transform: translateY(-3px);
+  border-color: rgba(227, 165, 58, 0.5);
+}
+.tuile-region::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, var(--sa-surface) 38%, transparent 80%);
+  pointer-events: none;
+}
+.tuile-region > * {
+  position: relative;
+  z-index: 1;
+}
+.tuile-region > .tuile-region__eventail {
+  position: absolute;
+  z-index: 0;
+  top: 14px;
+  right: -8px;
+  display: flex;
+}
+.tuile-region__eventail img {
+  width: 78px;
+  height: auto;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  margin-left: -34px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 6px;
+  box-shadow: 0 14px 24px -12px rgba(0, 0, 0, 0.9);
+  transform: rotate(var(--r));
+}
+.tuile-region__n {
+  font-family: var(--font-big-shoulders), var(--font-onest), sans-serif;
+  font-variation-settings: "opsz" 72;
+  font-weight: 900;
+  font-size: 52px;
+  line-height: 0.8;
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(255, 241, 210, 0.55);
+}
+@media (prefers-reduced-motion: reduce) {
+  .tuile-region {
+    transition: none;
+  }
+}

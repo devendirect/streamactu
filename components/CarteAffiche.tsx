@@ -27,11 +27,15 @@ const apercusEmis = cache(() => new Set<string>());
  * Données lues par l'aperçu au survol (components/ApercuSurvol.tsx) et par
  * les puces de filtre : type et plateformes de la carte.
  */
-export function attributsCarte(c: Contenu, plateformes: number[] = c.plateforme ? [c.plateforme.id] : []) {
+export function attributsCarte(
+  c: Contenu,
+  plateformes: number[] = c.plateforme ? [c.plateforme.id] : [],
+  avecApercu = true
+) {
   const cle = `${c.type}-${c.id}`;
   const emis = apercusEmis();
-  const premier = !emis.has(cle);
-  emis.add(cle);
+  const premier = avecApercu && !emis.has(cle);
+  if (avecApercu) emis.add(cle);
   return {
     "data-carte": "",
     "data-cle": cle,
@@ -68,19 +72,35 @@ interface Props {
   plateformes?: number[];
   /** Carte cachée à droite de sa rangée : image chargée au défilement */
   differee?: boolean;
+  /** Étiquette discrète en verre en haut à gauche (pays d'une production) ; `accent` : texte ambre */
+  etiquette?: { texte: string; accent?: boolean };
+  /** Attributs data- en plus, lus par des filtres propres à une page */
+  attributs?: Record<`data-${string}`, string>;
+  /** false : pas d'aperçu au survol (titres sans note ni genres ; allège la page) */
+  apercu?: boolean;
 }
 
 /**
  * Carte affiche (2:3) : coins 8 px, fond `surface` pendant le chargement,
  * titre sur une ligne, méta en gris avec la pastille de la plateforme.
  */
-export default function CarteAffiche({ contenu, priorite = false, badge, meta, plateformes, differee = false }: Props) {
+export default function CarteAffiche({
+  contenu,
+  priorite = false,
+  badge,
+  meta,
+  plateformes,
+  differee = false,
+  etiquette,
+  attributs,
+  apercu: avecApercu = true,
+}: Props) {
   const { type, titre, slug, poster, plateforme } = contenu;
   const Img = differee ? ImageDifferee : Image;
   // prefetch={false} : une page d'affiches déclenchait plus de 30 préchargements de
   // fiches au chargement de l'accueil, logos compris (Lighthouse du 29/10)
   return (
-    <article className="relative min-w-0" {...attributsCarte(contenu, plateformes)}>
+    <article className="relative min-w-0" {...attributsCarte(contenu, plateformes, avecApercu)} {...attributs}>
       <Link href={`/${type}/${slug}`} prefetch={false} className="group block">
         <span className="relative block aspect-[2/3] overflow-hidden rounded-lg bg-surface">
           {poster && (
@@ -93,6 +113,15 @@ export default function CarteAffiche({ contenu, priorite = false, badge, meta, p
               preload={priorite}
               className="object-cover transition-transform duration-300 ease-salle group-hover:scale-[1.03]"
             />
+          )}
+          {etiquette && !badge && (
+            <span
+              className={`absolute top-2 left-2 z-[1] rounded-[4px] bg-fond/75 px-[7px] py-[4px] text-[10.5px] leading-none font-bold tracking-[0.04em] uppercase backdrop-blur-md ${
+                etiquette.accent ? "text-ambre" : "text-texte-doux"
+              }`}
+            >
+              {etiquette.texte}
+            </span>
           )}
           {badge && (
             <span className="absolute top-2 left-2 z-[1] rounded-[4px] bg-ambre px-2 py-[3px] text-xs font-bold text-sur-ambre">

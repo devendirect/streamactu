@@ -2,7 +2,19 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { brotliDecompressSync } from "node:zlib";
 import { describe, expect, it } from "vitest";
-import { ancre, grouperParRegion, lieuEtendu, nbTitresLocalises, pointsCarte, type FichierTournagesFrance, type LieuTournage, type TitreTournage } from "./lieux-tournage";
+import {
+  ancre,
+  bilanTitres,
+  grouperParRegion,
+  lieuEtendu,
+  nbTitresLocalises,
+  nomPays,
+  origineTitre,
+  paysPrincipal,
+  prepositionLieu,
+  productionsEtrangeres,
+  villesClassees,
+  pointsCarte, type FichierTournagesFrance, type LieuTournage, type TitreTournage } from "./lieux-tournage";
 
 const lieu = (nom: string, region: string | null, commune?: [string, string]): LieuTournage => ({
   nom,
@@ -92,12 +104,12 @@ describe("pointsCarte", () => {
 
   it("l'ancre mène à la commune quand elle a sa liste, sinon à la région", () => {
     expect(p.find((x) => x.nom === "Marseille")?.ancre).toBe("provence-alpes-cote-d-azur-marseille");
-    expect(p.find((x) => x.nom === "Nice")?.ancre).toBe("provence-alpes-cote-d-azur");
+    expect(p.find((x) => x.nom === "Nice")?.ancre).toBe("ailleurs-provence-alpes-cote-d-azur");
   });
 
   it("un lieu sans commune mais avec coordonnées a son point ; ni département ni région de métropole", () => {
     expect(p.find((x) => x.nom === "Massif des Calanques")?.nbTitres).toBe(2);
-    expect(p.find((x) => x.nom === "La Réunion")).toMatchObject({ outreMer: true, ancre: "la-reunion" });
+    expect(p.find((x) => x.nom === "La Réunion")).toMatchObject({ outreMer: true, ancre: "ailleurs-la-reunion" });
     expect(p.find((x) => x.nom === "Var")).toBeUndefined();
     expect(lieuEtendu(LIEUX_C.Q12789)).toBe(true);
     expect(lieuEtendu(LIEUX_C.Q2)).toBe(false);
@@ -106,6 +118,39 @@ describe("pointsCarte", () => {
   it("sans coordonnées, pas de point", () => {
     expect(p.find((x) => x.nom === "Lyon")).toBeDefined();
     expect(pointsCarte([t(9, 1, ["Q2"])], LIEUX)).toEqual([]);
+  });
+});
+
+describe("origine et pays", () => {
+  it("française, coproduction, étrangère", () => {
+    expect(origineTitre({ pays: ["FR"] })).toBe("fr");
+    expect(origineTitre({ pays: [] })).toBe("fr");
+    expect(origineTitre({ pays: ["BE", "FR"] })).toBe("copro");
+    expect(origineTitre({ pays: ["GB", "US"] })).toBe("etr");
+  });
+
+  it("les États-Unis passent devant l'ordre alphabétique de TMDB", () => {
+    expect(paysPrincipal({ pays: ["GB", "US"] })).toBe("US");
+    expect(paysPrincipal({ pays: ["DE", "GB"] })).toBe("DE");
+    expect(paysPrincipal({ pays: ["FR"] })).toBeNull();
+    expect(nomPays("US")).toBe("États-Unis");
+    expect(nomPays("GB")).toBe("Royaume-Uni");
+  });
+
+  it("bilan : nombre de titres, d'étrangers et pays dominant", () => {
+    expect(bilanTitres([{ pays: ["FR"] }, { pays: ["GB", "US"] }, { pays: ["US"] }, { pays: ["GB"] }])).toEqual({
+      n: 4,
+      etrangers: 3,
+      paysEtranger: "US",
+    });
+    expect(productionsEtrangeres(1)).toBe("1 production étrangère");
+    expect(productionsEtrangeres(45)).toBe("45 productions étrangères");
+  });
+
+  it("prépositions", () => {
+    expect(prepositionLieu("Paris", false)).toBe("à Paris");
+    expect(prepositionLieu("Normandie", true)).toBe("en Normandie");
+    expect(prepositionLieu("La Réunion", true)).toBe("à La Réunion");
   });
 });
 
@@ -132,6 +177,16 @@ describe("fichier importé", () => {
     expect(p[0].nom).toBe("Paris");
     expect(p[0].ancre).toBe("ile-de-france-paris");
     expect(p.some((x) => x.outreMer)).toBe(true);
+  });
+
+  it("villes classées : Paris d'abord, avec l'ancre de son sous-titre", () => {
+    const v = villesClassees(r);
+    expect(v[0]).toMatchObject({ nom: "Paris", region: "Île-de-France", ancre: "ile-de-france-paris" });
+  });
+
+  it("affiches et pays importés", () => {
+    expect(f.titres.filter((t) => t.affiche).length).toBeGreaterThan(f.titres.length * 0.95);
+    expect(f.titres.some((t) => origineTitre(t) === "etr")).toBe(true);
   });
 
   it("chaque lieu cité par un titre existe dans le fichier", () => {

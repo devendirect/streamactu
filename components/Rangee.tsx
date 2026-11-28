@@ -16,6 +16,8 @@ interface Props {
   /** Niveau du titre : 1 pour la rangée qui porte le h1 de la page */
   niveau?: 1 | 2;
   className?: string;
+  /** false : pas de ligne de titre (la rangée suit un titre de la page) ; `titre` sert alors d'étiquette */
+  entete?: boolean;
   /** Cartes rendues par le serveur */
   children: ReactNode;
 }
@@ -25,7 +27,17 @@ interface Props {
  * desktop (visibles au survol ou au focus de la rangée), titre lien.
  * Les cartes restent dans le HTML : la rangée se lit sans JavaScript.
  */
-export default function Rangee({ titre, href, sous, paysage = false, salle = false, niveau = 2, className = "", children }: Props) {
+export default function Rangee({
+  titre,
+  href,
+  sous,
+  paysage = false,
+  salle = false,
+  niveau = 2,
+  className = "",
+  entete = true,
+  children,
+}: Props) {
   const Titre = niveau === 1 ? "h1" : "h2";
   const piste = useRef<HTMLDivElement>(null);
 
@@ -42,15 +54,16 @@ export default function Rangee({ titre, href, sous, paysage = false, salle = fal
 
   return (
     <section data-rangee aria-label={titre} className={`rangee mb-rangee ${className}`}>
-      <div className="mb-3 flex items-baseline gap-3.5 px-gouttiere max-[760px]:flex-wrap max-[760px]:gap-y-0.5">
-        <Titre className={`leading-[1.2] ${classeTitre}`}>
-          {href ? (
-            <Link href={href} className="lien-fleche font-[inherit]">
-              {titre}
-              <Icone nom="droite" taille={18} />
-            </Link>
-          ) : (
-            titre
+      {entete && (
+        <div className="mb-3 flex items-baseline gap-3.5 px-gouttiere max-[760px]:flex-wrap max-[760px]:gap-y-0.5">
+          <Titre className={`leading-[1.2] ${classeTitre}`}>
+            {href ? (
+              <Link href={href} className="lien-fleche font-[inherit]">
+                {titre}
+                <Icone nom="droite" taille={18} />
+              </Link>
+            ) : (
+              titre
           )}
         </Titre>
         {sous && <p className="text-sm text-texte-2 max-[760px]:basis-full">{sous}</p>}
@@ -70,6 +83,7 @@ export default function Rangee({ titre, href, sous, paysage = false, salle = fal
           ))}
         </div>
       </div>
+      )}
       <div ref={piste} className={`rangee__piste ${paysage ? "rangee__piste--paysage" : ""}`}>
         {children}
       </div>

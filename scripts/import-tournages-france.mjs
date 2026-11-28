@@ -246,6 +246,10 @@ async function main() {
       annee: date ? Number(date.slice(0, 4)) : null,
       votes: d.vote_count ?? 0,
       lieux: [...t.lieux].filter((q) => lieux[q]),
+      // Chemins TMDB (affiche 2:3, image de fond 16:9) et pays de production
+      affiche: d.poster_path ?? null,
+      fond: d.backdrop_path ?? null,
+      pays: t.type === "film" ? (d.production_countries ?? []).map((p) => p.iso_3166_1) : (d.origin_country ?? []),
     });
   }
 

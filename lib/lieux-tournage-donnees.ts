@@ -9,7 +9,7 @@ import type { Plateforme } from "@/types";
 import { chargerDonneesPubliques } from "@/lib/donnees-publiques";
 import { getProvidersFR } from "@/lib/tmdb";
 import { plateformesDepuisFournisseurs } from "@/lib/plateformes";
-import { ancre, grouperParRegion, pointsCarte, type FichierTournagesFrance, type PointCarte, type RegionTournage } from "@/lib/lieux-tournage";
+import { ancre, grouperParRegion, pointsCarte, type FichierTournagesFrance, type PointCarte, type TitreTournage, type RegionTournage } from "@/lib/lieux-tournage";
 
 export interface DonneesLieuxTournage {
   regions: RegionTournage[];
@@ -19,6 +19,8 @@ export interface DonneesLieuxTournage {
   plateformes: Map<string, Plateforme[]>;
   /** Titres disponibles aujourd'hui et rattachés à une région */
   nbTitres: number;
+  /** Ces mêmes titres (affiche, pays, votes…) */
+  titres: TitreTournage[];
   /** Titres Wikidata avec un lieu de tournage en France, disponibles ou non */
   nbTitresWikidata: number;
   maj: string;
@@ -41,11 +43,13 @@ export async function donneesLieuxTournage(): Promise<DonneesLieuxTournage | nul
   const localises = new Set(
     regions.flatMap((r) => [...r.communes.flatMap((c) => c.titres), ...r.autres].map((t) => `${t.type}-${t.id}`))
   );
+  const titres = disponibles.filter((t) => localises.has(`${t.type}-${t.id}`));
   return {
     regions,
     points: pointsCarte(disponibles, f.lieux),
     plateformes,
     nbTitres: localises.size,
+    titres,
     nbTitresWikidata: f.source.titresWikidata,
     maj: f.source.maj,
   };

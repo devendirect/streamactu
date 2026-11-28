@@ -22,6 +22,11 @@ export interface TitreTournage {
   votes: number;
   /** Identifiants Wikidata des lieux de tournage en France */
   lieux: string[];
+  /** Chemin TMDB de l'affiche (2:3) et de l'image de fond (16:9) */
+  affiche?: string | null;
+  fond?: string | null;
+  /** Pays de production (films) ou d'origine (séries), codes ISO, dans l'ordre de TMDB */
+  pays?: string[];
 }
 
 export interface LieuTournage {
@@ -65,6 +70,11 @@ export function ancre(nom: string): string {
     .replace(/[̀-ͯ]/g, "")
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-|-$/g, "");
+}
+
+/** Ancre de la région dans « Ailleurs en France » (lieux de moins de `seuil` titres) */
+export function ancreAilleurs(region: string): string {
+  return `ailleurs-${ancre(region)}`;
 }
 
 const parVotes = (a: TitreTournage, b: TitreTournage) => b.votes - a.votes || a.titre.localeCompare(b.titre, "fr");
@@ -178,7 +188,8 @@ export interface PointCarte {
 /**
  * Points de la carte : un par commune (ou par lieu quand il n'a pas de commune
  * mais des coordonnées). L'ancre mène au sous-titre de la commune quand elle a sa
- * propre liste (même `seuil` que grouperParRegion), sinon à la région.
+ * propre liste (même `seuil` que grouperParRegion), sinon à sa région dans
+ * « Ailleurs en France ».
  */
 export function pointsCarte(
   titres: TitreTournage[],
@@ -214,9 +225,80 @@ export function pointsCarte(
         coord: p.coord,
         nbTitres: liste.length,
         exemples: liste.slice(0, 3).map((t) => t.titre),
-        ancre: grandes.has(cle) ? ancre(`${p.region}-${p.nom}`) : ancre(p.region),
+        ancre: grandes.has(cle) ? ancre(`${p.region}-${p.nom}`) : ancreAilleurs(p.region),
         outreMer: OUTRE_MER.includes(p.region),
       };
     })
     .sort((a, b) => b.nbTitres - a.nbTitres || a.nom.localeCompare(b.nom, "fr"));
+}
+
+/** fr : production française ; copro : coproduction avec la France ; etr : production étrangère */
+export type Origine = "fr" | "copro" | "etr";
+
+/** Origine d'un titre ; sans pays connu, on le compte comme français (cas rare, prudent) */
+export function origineTitre(t: Pick<TitreTournage, "pays">): Origine {
+  const pays = t.pays ?? [];
+  if (pays.length === 0 || (pays.length === 1 && pays[0] === "FR")) return "fr";
+  return pays.includes("FR") ? "copro" : "etr";
+}
+
+/**
+ * Pays mis en avant pour une production étrangère. TMDB range les pays de
+ * production par ordre alphabétique de code (GB avant US) : les États-Unis,
+ * quand ils coproduisent, sont presque toujours le pays principal.
+ */
+export function paysPrincipal(t: Pick<TitreTournage, "pays">): string | null {
+  const pays = (t.pays ?? []).filter((p) => p !== "FR");
+  return pays.includes("US") ? "US" : (pays[0] ?? null);
+}
+
+const NOMS_PAYS = new Intl.DisplayNames(["fr"], { type: "region" });
+/** « US » → « États-Unis » */
+export function nomPays(code: string): string {
+  try {
+    return NOMS_PAYS.of(code) ?? code;
+  } catch {
+    return code;
+  }
+}
+
+export interface BilanTitres {
+  n: number;
+  etrangers: number;
+  /** Pays le plus représenté parmi les productions étrangères */
+  paysEtranger: string | null;
+}
+
+export function bilanTitres(liste: Pick<TitreTournage, "pays">[]): BilanTitres {
+  const etr = liste.filter((t) => origineTitre(t) === "etr");
+  const compte = new Map<string, number>();
+  for (const t of etr) {
+    const p = paysPrincipal(t);
+    if (p) compte.set(p, (compte.get(p) ?? 0) + 1);
+  }
+  const paysEtranger = [...compte].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))[0]?.[0] ?? null;
+  return { n: liste.length, etrangers: etr.length, paysEtranger };
+}
+
+/** « 1 production étrangère », « 45 productions étrangères » */
+export function productionsEtrangeres(n: number): string {
+  return `${n.toLocaleString("fr-FR")} production${n > 1 ? "s" : ""} étrangère${n > 1 ? "s" : ""}`;
+}
+
+/** Ville ayant sa propre liste, avec sa région, de la plus filmée à la moins filmée */
+export interface VilleTournage extends GroupeCommune {
+  region: string;
+  ancre: string;
+}
+
+export function villesClassees(regions: RegionTournage[]): VilleTournage[] {
+  return regions
+    .flatMap((r) => r.communes.map((c) => ({ ...c, region: r.region, ancre: ancre(`${r.region}-${c.nom}`) })))
+    .sort((a, b) => b.titres.length - a.titres.length || a.nom.localeCompare(b.nom, "fr"));
+}
+
+/** « à Paris », « en Provence-Alpes-Côte d'Azur », « à La Réunion » */
+export function prepositionLieu(nom: string, region: boolean): string {
+  if (!region || /^(La Réunion|Mayotte)$/.test(nom)) return `à ${nom}`;
+  return `en ${nom}`;
 }
