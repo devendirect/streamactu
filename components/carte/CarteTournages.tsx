@@ -208,7 +208,7 @@ export default function CarteTournages({ points, parRegion }: { points: PointCar
               onClick={() => allerA(v)}
               disabled={etat !== "prete"}
               aria-pressed={vue === v.nom}
-              className="puce aria-pressed:border-ambre aria-pressed:text-white disabled:opacity-60"
+              className="puce disabled:opacity-60"
             >
               {v.nom}
               {v.regions.length > 0 && <span className="tabular text-texte-2">{n}</span>}

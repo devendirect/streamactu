@@ -63,14 +63,22 @@ export interface RegionDeTournage {
  * dès qu'un titre disponible y a été tourné, ce qui est le cas des régions du
  * fichier (on vérifie seulement que la région n'est pas vide à l'import).
  */
+/** Index titre → régions, construit une fois par fichier chargé */
+const indexRegions = new WeakMap<FichierTournagesFrance, Map<string, string[]>>();
+
 export function regionsDeTournage(type: "film" | "serie", id: number): RegionDeTournage[] {
-  const index = chargerDonneesPubliques("tournages-france.json.br", (f: FichierTournagesFrance) => {
-    const m = new Map<string, string[]>();
+  // Même préparation que la page (fichier brut) : le cache de chargerDonneesPubliques
+  // est indexé par nom de fichier, une autre préparation recevrait celle de la page
+  const f = chargerDonneesPubliques("tournages-france.json.br", (x: FichierTournagesFrance) => x);
+  if (!f) return [];
+  let index = indexRegions.get(f);
+  if (!index) {
+    index = new Map();
     for (const t of f.titres) {
       const regions = [...new Set(t.lieux.map((q) => f.lieux[q]?.region).filter((r): r is string => !!r))];
-      if (regions.length > 0) m.set(`${t.type}-${t.id}`, regions);
+      if (regions.length > 0) index.set(`${t.type}-${t.id}`, regions);
     }
-    return m;
-  });
-  return (index?.get(`${type}-${id}`) ?? []).slice(0, 2).map((region) => ({ region, ancre: ancre(region) }));
+    indexRegions.set(f, index);
+  }
+  return (index.get(`${type}-${id}`) ?? []).slice(0, 2).map((region) => ({ region, ancre: ancre(region) }));
 }

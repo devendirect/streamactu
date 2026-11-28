@@ -4,6 +4,10 @@
  * lu une fois par processus. S'il manque ou est illisible, on renvoie null et
  * la fiche s'affiche sans le bloc concerné, jamais d'erreur.
  * Chaque fichier doit figurer dans outputFileTracingIncludes (next.config.ts).
+ *
+ * ⚠️ Le cache est indexé par nom de fichier : un fichier lu à deux endroits doit
+ * l'être avec la même fonction `preparer` (sinon le second reçoit le résultat du
+ * premier). Préparer à part ce qui en est tiré (voir regionsDeTournage).
  */
 
 import { readFileSync } from "node:fs";

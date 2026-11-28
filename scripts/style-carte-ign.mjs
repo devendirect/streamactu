@@ -17,8 +17,9 @@ const SOURCE = "https://data.geopf.fr/annexes/ressources/vectorTiles/styles/PLAN
 const SORTIE = path.join(import.meta.dirname, "..", "components", "carte", "style-ign-sombre.json");
 
 const FOND = "#0A0A0B";
-const TERRE = "#1B1B1F";
-const EAU = "#0F1620";
+const TERRE = "#1C1C20";
+// Proche de TERRE : en outre-mer, la mer de l'IGN ne couvre qu'un rectangle autour de l'île
+const EAU = "#131418";
 const BATI = "#26262B";
 const LIMITE = "#4A4A52";
 const TEXTE = "#A1A1A8";
