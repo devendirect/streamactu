@@ -121,6 +121,17 @@ export default function MentionsLegalesPage() {
               par JustWatch, ni les noms et logos des plateformes, qui restent soumis à leurs propres
               conditions. Le nom et le logo StreamActu.fr ne sont pas couverts non plus.
             </p>
+            <p className={classeProse}>
+              Le fond de la carte des{" "}
+              <Link href="/lieux-de-tournage" className={classeLien}>
+                lieux de tournage
+              </Link>{" "}
+              est le{" "}
+              <a href="https://cartes.gouv.fr/" target="_blank" rel="noopener noreferrer" className={classeLien}>
+                Plan IGN
+              </a>{" "}
+              (© IGN, Licence Ouverte 2.0), recoloré ; la carte est affichée avec la bibliothèque libre MapLibre.
+            </p>
           </section>
 
           <section className="scroll-mt-24 space-y-3.5" id="rgpd">
@@ -154,6 +165,12 @@ export default function MentionsLegalesPage() {
               traitées temporairement en mémoire pour limiter les abus techniques ; elles ne
               sont ni enregistrées sur disque, ni conservées au-delà de 24 heures, ni
               transmises à des tiers.
+            </p>
+            <p className={classeProse}>
+              <strong className="text-texte">Carte des lieux de tournage.</strong> Quand la carte
+              s&apos;affiche, votre navigateur télécharge ses fonds sur la Géoplateforme de
+              l&apos;IGN (data.geopf.fr), qui reçoit donc votre adresse IP, comme tout site
+              consulté. Aucun cookie n&apos;est déposé et la carte ne demande pas votre position.
             </p>
             <p className={classeProse}>
               Pour toute question ou pour exercer vos droits (accès, rectification, effacement,

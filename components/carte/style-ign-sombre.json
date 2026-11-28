@@ -1,0 +1,477 @@
+{
+ "version": 8,
+ "name": "Plan IGN sombre (StreamActu)",
+ "glyphs": "https://data.geopf.fr/annexes/ressources/vectorTiles/fonts/{fontstack}/{range}.pbf",
+ "sources": {
+  "plan_ign": {
+   "type": "vector",
+   "tiles": [
+    "https://data.geopf.fr/tms/1.0.0/PLAN.IGN/{z}/{x}/{y}.pbf"
+   ],
+   "scheme": "xyz",
+   "attribution": "<a href=\"https://cartes.gouv.fr/\" target=\"_blank\" rel=\"noopener noreferrer\">Plan IGN</a> © IGN, Licence Ouverte 2.0"
+  }
+ },
+ "layers": [
+  {
+   "id": "fond",
+   "type": "background",
+   "paint": {
+    "background-color": "#0F1620"
+   }
+  },
+  {
+   "id": "bckgrd",
+   "type": "fill",
+   "source": "plan_ign",
+   "paint": {
+    "fill-color": "#1B1B1F"
+   },
+   "source-layer": "fond_opaque",
+   "minzoom": 0,
+   "layout": {
+    "visibility": "visible"
+   }
+  },
+  {
+   "id": "zone batie",
+   "type": "fill",
+   "source": "plan_ign",
+   "paint": {
+    "fill-color": "#26262B",
+    "fill-opacity": 0.8
+   },
+   "source-layer": "bati_zone_surf",
+   "filter": [
+    "==",
+    "symbo",
+    "ZONE_BATI"
+   ],
+   "minzoom": 7,
+   "maxzoom": 15,
+   "layout": {
+    "visibility": "visible"
+   }
+  },
+  {
+   "id": "hydro surfacique",
+   "type": "fill",
+   "source": "plan_ign",
+   "paint": {
+    "fill-color": "#0F1620"
+   },
+   "source-layer": "hydro_surf",
+   "filter": [
+    "in",
+    "symbo",
+    "SURFACE_D_EAU",
+    "BASSIN",
+    "ZONE_MARINE"
+   ],
+   "layout": {
+    "visibility": "visible"
+   }
+  },
+  {
+   "id": "hydro surfacique Lagon",
+   "type": "fill",
+   "source": "plan_ign",
+   "paint": {
+    "fill-color": "#0F1620"
+   },
+   "source-layer": "hydro_surf",
+   "filter": [
+    "==",
+    "symbo",
+    "LAGON"
+   ],
+   "layout": {
+    "visibility": "visible"
+   }
+  },
+  {
+   "id": "limite admin - limite de département bandeau",
+   "type": "line",
+   "source": "plan_ign",
+   "paint": {
+    "line-color": "#4A4A52",
+    "line-width": 0.5,
+    "line-opacity": 0.6
+   },
+   "source-layer": "limite_lin",
+   "filter": [
+    "==",
+    "symbo",
+    "LIM_DEPARTEMENT"
+   ],
+   "minzoom": 8,
+   "maxzoom": 13,
+   "layout": {
+    "visibility": "visible",
+    "line-cap": "butt",
+    "line-join": "round"
+   }
+  },
+  {
+   "id": "limite admin - limite de région bandeau",
+   "type": "line",
+   "source": "plan_ign",
+   "paint": {
+    "line-color": "#4A4A52",
+    "line-width": 0.9,
+    "line-opacity": 1
+   },
+   "source-layer": "limite_lin",
+   "filter": [
+    "==",
+    "symbo",
+    "LIM_REGION"
+   ],
+   "minzoom": 7,
+   "maxzoom": 13,
+   "layout": {
+    "visibility": "visible",
+    "line-cap": "butt",
+    "line-join": "round"
+   }
+  },
+  {
+   "id": "limite etat 1",
+   "type": "line",
+   "source": "plan_ign",
+   "paint": {
+    "line-color": "#4A4A52",
+    "line-width": 1.2,
+    "line-opacity": 1
+   },
+   "source-layer": "limite_lin",
+   "filter": [
+    "in",
+    "symbo",
+    "LIM_ETAT",
+    "LIM_ETAT_ETRANGER"
+   ],
+   "minzoom": 2,
+   "layout": {
+    "visibility": "visible",
+    "line-cap": "round",
+    "line-join": "round"
+   }
+  },
+  {
+   "id": "toponyme localite importance 4",
+   "type": "symbol",
+   "source": "plan_ign",
+   "paint": {
+    "text-color": "#A1A1A8",
+    "text-halo-color": "#0A0A0B",
+    "text-halo-width": 1.2
+   },
+   "source-layer": "toponyme_localite_ponc",
+   "filter": [
+    "in",
+    "txt_typo",
+    "TYPO_A_4",
+    "BAT_COMMUNE_4",
+    "BAT_COMMUNE_4_T"
+   ],
+   "minzoom": 7,
+   "maxzoom": 13,
+   "layout": {
+    "visibility": "visible",
+    "symbol-placement": "point",
+    "text-field": "{texte}",
+    "text-size": 13,
+    "text-allow-overlap": false,
+    "text-anchor": "center",
+    "text-padding": 1,
+    "text-font": [
+     "Source Sans Pro Regular"
+    ]
+   }
+  },
+  {
+   "id": "toponyme localite importance 3 capitale",
+   "type": "symbol",
+   "source": "plan_ign",
+   "paint": {
+    "text-color": "#A1A1A8",
+    "text-halo-color": "#0A0A0B",
+    "text-halo-width": 1.2
+   },
+   "source-layer": "toponyme_localite_ponc",
+   "filter": [
+    "in",
+    "txt_typo",
+    "commune 3 capitale"
+   ],
+   "minzoom": 5,
+   "maxzoom": 13,
+   "layout": {
+    "visibility": "visible",
+    "symbol-placement": "point",
+    "text-field": "{texte}",
+    "text-size": {
+     "stops": [
+      [
+       5,
+       11
+      ],
+      [
+       6,
+       15
+      ]
+     ]
+    },
+    "text-allow-overlap": false,
+    "text-anchor": "center",
+    "text-padding": 1,
+    "text-transform": "uppercase",
+    "text-font": [
+     "Source Sans Pro Regular"
+    ]
+   }
+  },
+  {
+   "id": "toponyme localite importance 3",
+   "type": "symbol",
+   "source": "plan_ign",
+   "paint": {
+    "text-color": "#A1A1A8",
+    "text-halo-color": "#0A0A0B",
+    "text-halo-width": 1.2
+   },
+   "source-layer": "toponyme_localite_ponc",
+   "filter": [
+    "in",
+    "txt_typo",
+    "commune 3",
+    "TYPO_A_3",
+    "BAT_COMMUNE_3",
+    "BAT_COMMUNE_3_T"
+   ],
+   "minzoom": 5,
+   "maxzoom": 13,
+   "layout": {
+    "visibility": "visible",
+    "symbol-placement": "point",
+    "text-field": "{texte}",
+    "text-size": {
+     "stops": [
+      [
+       5,
+       11
+      ],
+      [
+       6,
+       15
+      ]
+     ]
+    },
+    "text-allow-overlap": false,
+    "text-anchor": "center",
+    "text-padding": 1,
+    "text-font": [
+     "Source Sans Pro Regular"
+    ]
+   }
+  },
+  {
+   "id": "toponyme localite importance 2 capitale",
+   "type": "symbol",
+   "source": "plan_ign",
+   "paint": {
+    "text-color": "#A1A1A8",
+    "text-halo-color": "#0A0A0B",
+    "text-halo-width": 1.2
+   },
+   "source-layer": "toponyme_localite_ponc",
+   "filter": [
+    "in",
+    "txt_typo",
+    "commune 2 capitale",
+    "TYPO_A_2",
+    "BAT_COMMUNE_2",
+    "BAT_COMMUNE-2",
+    "BAT_COMMUNE_2_T"
+   ],
+   "minzoom": 4,
+   "maxzoom": 13,
+   "layout": {
+    "visibility": "visible",
+    "symbol-placement": "point",
+    "text-field": "{texte}",
+    "text-size": {
+     "stops": [
+      [
+       4,
+       10
+      ],
+      [
+       6,
+       17
+      ]
+     ]
+    },
+    "text-allow-overlap": false,
+    "text-anchor": "center",
+    "text-padding": 1,
+    "text-transform": "uppercase",
+    "text-font": {
+     "stops": [
+      [
+       1,
+       [
+        "Source Sans Pro Regular"
+       ]
+      ],
+      [
+       7,
+       [
+        "Source Sans Pro Bold"
+       ]
+      ],
+      [
+       10,
+       [
+        "Source Sans Pro Regular"
+       ]
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "toponyme localite importance 2",
+   "type": "symbol",
+   "source": "plan_ign",
+   "paint": {
+    "text-color": "#A1A1A8",
+    "text-halo-color": "#0A0A0B",
+    "text-halo-width": 1.2
+   },
+   "source-layer": "toponyme_localite_ponc",
+   "filter": [
+    "in",
+    "txt_typo",
+    "commune 2",
+    "TYPO_A_2",
+    "BAT_COMMUNE_2",
+    "BAT_COMMUNE-2",
+    "BAT_COMMUNE_2_T"
+   ],
+   "minzoom": 4,
+   "maxzoom": 13,
+   "layout": {
+    "visibility": "visible",
+    "symbol-placement": "point",
+    "text-field": "{texte}",
+    "text-size": {
+     "stops": [
+      [
+       4,
+       10
+      ],
+      [
+       6,
+       17
+      ]
+     ]
+    },
+    "text-allow-overlap": false,
+    "text-anchor": "center",
+    "text-padding": 1,
+    "text-font": {
+     "stops": [
+      [
+       1,
+       [
+        "Source Sans Pro Regular"
+       ]
+      ],
+      [
+       7,
+       [
+        "Source Sans Pro Bold"
+       ]
+      ],
+      [
+       10,
+       [
+        "Source Sans Pro Regular"
+       ]
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "toponyme localite importance 1",
+   "type": "symbol",
+   "source": "plan_ign",
+   "paint": {
+    "text-color": "#A1A1A8",
+    "text-halo-color": "#0A0A0B",
+    "text-halo-width": 1.2
+   },
+   "source-layer": "toponyme_localite_ponc",
+   "filter": [
+    "in",
+    "txt_typo",
+    "commune 1",
+    "TYPO_A_1",
+    "BAT_COMMUNE_1",
+    "BAT_COMMUNE_1_T"
+   ],
+   "minzoom": 3,
+   "maxzoom": 13,
+   "layout": {
+    "visibility": "visible",
+    "symbol-placement": "point",
+    "text-field": "{texte}",
+    "text-size": {
+     "stops": [
+      [
+       3,
+       10
+      ],
+      [
+       4,
+       11
+      ],
+      [
+       6,
+       20
+      ]
+     ]
+    },
+    "text-allow-overlap": false,
+    "text-anchor": "center",
+    "text-padding": 1,
+    "text-transform": "uppercase",
+    "text-font": {
+     "stops": [
+      [
+       1,
+       [
+        "Source Sans Pro Regular"
+       ]
+      ],
+      [
+       7,
+       [
+        "Source Sans Pro Bold"
+       ]
+      ],
+      [
+       10,
+       [
+        "Source Sans Pro Regular"
+       ]
+      ]
+     ]
+    }
+   }
+  }
+ ]
+}

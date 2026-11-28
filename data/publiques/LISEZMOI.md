@@ -31,3 +31,9 @@ compression Brotli. Date de mise à jour de la source : voir `source.maj` dans l
 2003, Licence Ouverte). Modifications : une ligne par film et par année (titre, date de
 sortie convertie en AAAA-MM-JJ, année, entrées, nationalité) ; en-têtes et rangs retirés ;
 rangement par colonne ; compression Brotli.
+
+## Fond de la carte des lieux de tournage
+
+`components/carte/style-ign-sombre.json` (écrit par `scripts/style-carte-ign.mjs`) reprend
+des couches du style « épuré » du Plan IGN (Géoplateforme, © IGN, Licence Ouverte 2.0),
+recolorées. Les tuiles sont chargées par le navigateur depuis data.geopf.fr.

@@ -9,6 +9,7 @@ import { suggestionsFiche } from "@/lib/suggestions";
 import FicheDetail from "@/components/FicheDetail";
 import { getFaitsWikidata } from "@/lib/wikidata";
 import { tournagesParis } from "@/lib/tournages-donnees";
+import { regionsDeTournage } from "@/lib/lieux-tournage-donnees";
 
 export const revalidate = 3600;
 
@@ -85,6 +86,7 @@ export default async function SeriePage({ params }: Props) {
         images={images}
         rang={rang}
         paris={tournagesParis(serie)}
+        regionsTournage={regionsDeTournage("serie", serie.id)}
       />
     </>
   );

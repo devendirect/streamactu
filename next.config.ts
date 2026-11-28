@@ -13,8 +13,9 @@ const nextConfig: NextConfig = {
       "./data/publiques/visas-cnc.json.br",
       "./data/publiques/tournages-paris.json.br",
       "./data/publiques/entrees-cnc.json.br",
+      "./data/publiques/tournages-france.json.br",
     ],
-    "/serie/*": ["./data/publiques/tournages-paris.json.br"],
+    "/serie/*": ["./data/publiques/tournages-paris.json.br", "./data/publiques/tournages-france.json.br"],
     "/lieux-de-tournage": ["./data/publiques/tournages-france.json.br"],
   },
   // Pas d'en-tête « X-Powered-By: Next.js » (inutile, et renseigne sur la pile)
@@ -74,9 +75,12 @@ const nextConfig: NextConfig = {
               `script-src 'self' 'unsafe-inline' https://www.googletagmanager.com${isDev ? " 'unsafe-eval'" : ""}`,
               "style-src 'self' 'unsafe-inline'",
               "font-src 'self'",
-              "img-src 'self' https://image.tmdb.org data:",
+              // blob: et data.geopf.fr : carte de /lieux-de-tournage (MapLibre, tuiles du Plan IGN)
+              "img-src 'self' https://image.tmdb.org data: blob:",
               "frame-src https://www.youtube-nocookie.com",
-              "connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com",
+              "connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://data.geopf.fr",
+              // MapLibre lance son worker depuis une URL blob:
+              "worker-src 'self' blob:",
               "frame-ancestors 'none'",
               // Rien de tout ça sur le site : interdit par défaut
               "object-src 'none'",

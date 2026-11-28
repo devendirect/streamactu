@@ -1,0 +1,71 @@
+/* Carte des lieux de tournage (MapLibre) : bulle et contrôles aux couleurs du site */
+.carte-tournages .maplibregl-ctrl-group {
+  background: var(--sa-surface-2);
+  box-shadow: 0 0 0 1px var(--sa-trait);
+}
+.carte-tournages .maplibregl-ctrl-group button + button {
+  border-top-color: var(--sa-trait);
+}
+.carte-tournages .maplibregl-ctrl-icon {
+  filter: invert(1);
+}
+.carte-tournages .maplibregl-ctrl-attrib {
+  background: rgba(10, 10, 11, 0.75);
+  color: var(--sa-texte-2);
+}
+.carte-tournages .maplibregl-ctrl-attrib a {
+  color: var(--sa-texte-doux);
+}
+.carte-tournages .maplibregl-ctrl-attrib-button {
+  filter: invert(1);
+}
+.carte-tournages .maplibregl-ctrl-attrib.maplibregl-compact {
+  background: var(--sa-surface-2);
+}
+.carte-bulle .maplibregl-popup-content {
+  background: var(--sa-surface-2);
+  color: var(--sa-texte);
+  border: 1px solid var(--sa-trait);
+  border-radius: 10px;
+  padding: 12px 30px 12px 14px;
+  font-size: 14px;
+  line-height: 1.45;
+}
+.carte-bulle .maplibregl-popup-close-button {
+  color: var(--sa-texte-2);
+  font-size: 20px;
+  padding: 2px 8px;
+}
+.carte-bulle.maplibregl-popup-anchor-bottom .maplibregl-popup-tip,
+.carte-bulle.maplibregl-popup-anchor-bottom-left .maplibregl-popup-tip,
+.carte-bulle.maplibregl-popup-anchor-bottom-right .maplibregl-popup-tip {
+  border-top-color: var(--sa-surface-2);
+}
+.carte-bulle.maplibregl-popup-anchor-top .maplibregl-popup-tip,
+.carte-bulle.maplibregl-popup-anchor-top-left .maplibregl-popup-tip,
+.carte-bulle.maplibregl-popup-anchor-top-right .maplibregl-popup-tip {
+  border-bottom-color: var(--sa-surface-2);
+}
+.carte-bulle.maplibregl-popup-anchor-left .maplibregl-popup-tip {
+  border-right-color: var(--sa-surface-2);
+}
+.carte-bulle.maplibregl-popup-anchor-right .maplibregl-popup-tip {
+  border-left-color: var(--sa-surface-2);
+}
+.carte-bulle__nom {
+  font-weight: 700;
+}
+.carte-bulle__ex {
+  margin-top: 2px;
+  color: var(--sa-texte-doux);
+}
+.carte-bulle__lien {
+  display: inline-block;
+  margin-top: 6px;
+  color: var(--sa-accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.carte-tournages .maplibregl-cooperative-gesture-screen {
+  font-size: 16px;
+}

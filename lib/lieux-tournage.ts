@@ -142,3 +142,81 @@ export function grouperParRegion(
 export function nbTitresLocalises(titres: TitreTournage[], lieux: Record<string, LieuTournage>): number {
   return titres.filter((t) => t.lieux.some((q) => lieux[q]?.region)).length;
 }
+
+/**
+ * Lieux trop étendus pour un point (départements, régions, pays) : leur
+ * centre ne dit rien du tournage. Ils restent listés dans la page.
+ */
+const DEPARTEMENTS =
+  "Ain|Aisne|Allier|Alpes-de-Haute-Provence|Hautes-Alpes|Alpes-Maritimes|Ardèche|Ardennes|Ariège|Aube|Aude|Aveyron|Bouches-du-Rhône|Calvados|Cantal|Charente|Charente-Maritime|Cher|Corrèze|Corse-du-Sud|Haute-Corse|Côte-d'Or|Côtes-d'Armor|Creuse|Dordogne|Doubs|Drôme|Eure|Eure-et-Loir|Finistère|Gard|Haute-Garonne|Gers|Gironde|Hérault|Ille-et-Vilaine|Indre|Indre-et-Loire|Isère|Jura|Landes|Loir-et-Cher|Loire|Haute-Loire|Loire-Atlantique|Loiret|Lot|Lot-et-Garonne|Lozère|Maine-et-Loire|Manche|Marne|Haute-Marne|Mayenne|Meurthe-et-Moselle|Meuse|Morbihan|Moselle|Nièvre|Nord|Oise|Orne|Pas-de-Calais|Puy-de-Dôme|Pyrénées-Atlantiques|Hautes-Pyrénées|Pyrénées-Orientales|Bas-Rhin|Haut-Rhin|Rhône|Haute-Saône|Saône-et-Loire|Sarthe|Savoie|Haute-Savoie|Seine-Maritime|Seine-et-Marne|Yvelines|Deux-Sèvres|Somme|Tarn|Tarn-et-Garonne|Var|Vaucluse|Vendée|Vienne|Haute-Vienne|Vosges|Yonne|Territoire de Belfort|Essonne|Hauts-de-Seine|Seine-Saint-Denis|Val-de-Marne|Val-d'Oise";
+const ANCIENNES_REGIONS =
+  "Alsace|Aquitaine|Auvergne|Basse-Normandie|Haute-Normandie|Bourgogne|Champagne-Ardenne|Franche-Comté|Languedoc-Roussillon|Limousin|Lorraine|Midi-Pyrénées|Nord-Pas-de-Calais|Picardie|Poitou-Charentes|Rhône-Alpes|Périgord|France";
+const ETENDUS = new Set([...DEPARTEMENTS.split("|"), ...ANCIENNES_REGIONS.split("|")]);
+
+/**
+ * Lieu trop étendu pour être un point de la carte (département, région). En
+ * outre-mer, l'île entière est gardée : à l'échelle de la carte, c'est un point.
+ */
+export function lieuEtendu(l: LieuTournage): boolean {
+  if (l.commune || (l.region && OUTRE_MER.includes(l.region))) return false;
+  return ETENDUS.has(l.nom) || l.nom === l.region || l.nom === "Corse";
+}
+
+/** Point de la carte : une commune (ou un lieu sans commune) et ses titres */
+export interface PointCarte {
+  nom: string;
+  /** [longitude, latitude] */
+  coord: [number, number];
+  nbTitres: number;
+  /** Les plus connus, pour la bulle */
+  exemples: string[];
+  /** Ancre de la section de la page où le lieu est listé */
+  ancre: string;
+  outreMer: boolean;
+}
+
+/**
+ * Points de la carte : un par commune (ou par lieu quand il n'a pas de commune
+ * mais des coordonnées). L'ancre mène au sous-titre de la commune quand elle a sa
+ * propre liste (même `seuil` que grouperParRegion), sinon à la région.
+ */
+export function pointsCarte(
+  titres: TitreTournage[],
+  lieux: Record<string, LieuTournage>,
+  seuil = 3
+): PointCarte[] {
+  const points = new Map<string, { nom: string; coord: [number, number]; region: string; titres: Map<string, TitreTournage> }>();
+  for (const t of titres) {
+    for (const q of t.lieux) {
+      const l = lieux[q];
+      if (!l?.region || lieuEtendu(l)) continue;
+      const ileEntiere = !l.commune && OUTRE_MER.includes(l.region);
+      const [cle, nom, coord]: [string, string, [number, number] | null] = l.commune
+        ? [l.commune.id, l.commune.nom, l.commune.coord ?? l.coord]
+        : ileEntiere
+          ? // « La Réunion » et « île de la Réunion » : un seul point
+            [l.region, l.region, l.coord]
+          : [q, l.nom, l.coord];
+      if (!coord) continue;
+      const p = points.get(cle) ?? points.set(cle, { nom, coord, region: l.region, titres: new Map() }).get(cle)!;
+      p.titres.set(`${t.type}-${t.id}`, t);
+    }
+  }
+  // Une commune a sa liste si elle compte `seuil` titres, coordonnées ou non : on recompte comme grouperParRegion
+  const grandes = new Set(
+    grouperParRegion(titres, lieux, seuil).flatMap((r) => r.communes.map((c) => c.id))
+  );
+  return [...points]
+    .map(([cle, p]) => {
+      const liste = [...p.titres.values()].sort(parVotes);
+      return {
+        nom: p.nom,
+        coord: p.coord,
+        nbTitres: liste.length,
+        exemples: liste.slice(0, 3).map((t) => t.titre),
+        ancre: grandes.has(cle) ? ancre(`${p.region}-${p.nom}`) : ancre(p.region),
+        outreMer: OUTRE_MER.includes(p.region),
+      };
+    })
+    .sort((a, b) => b.nbTitres - a.nbTitres || a.nom.localeCompare(b.nom, "fr"));
+}

@@ -167,7 +167,12 @@ export default function AProposPage() {
               <a href="https://www.wikidata.org" target="_blank" rel="noopener noreferrer" className={classeLien}>
                 Wikidata
               </a>{" "}
-              (domaine public), après contrôle de l&apos;identifiant TMDB de l&apos;œuvre. Le
+              (domaine public), après contrôle de l&apos;identifiant TMDB de l&apos;œuvre, comme les
+              lieux de la carte des{" "}
+              <Link href="/lieux-de-tournage" className={classeLien}>
+                tournages en France
+              </Link>{" "}
+              (fond de carte : Plan IGN). Le
               lien « notice BnF » mène au catalogue de la Bibliothèque nationale de France.
               Chaque page plateforme indique si l&apos;offre figure dans la{" "}
               <a href={ARCOM_PORTAIL} target="_blank" rel="noopener noreferrer" className={classeLien}>

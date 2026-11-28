@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { Fragment } from "react";
 import type { Serie, Film } from "@/types";
 import { formatDuree, formatDateFR, formatJourSemaineFR, toISO } from "@/lib/utils";
 import { calendrierSerie, phraseCalendrier } from "@/lib/episodes";
@@ -10,6 +11,7 @@ import type { VisaCNC } from "@/lib/visas";
 import type { SourceVisas } from "@/lib/visas-donnees";
 import { libelleArrondissement, type TournagesParis } from "@/lib/tournages";
 import type { SourceTournages } from "@/lib/tournages-donnees";
+import type { RegionDeTournage } from "@/lib/lieux-tournage-donnees";
 import { formatMillions, phraseEntrees, type EntreesFrance } from "@/lib/entrees";
 import type { SourceEntrees } from "@/lib/entrees-donnees";
 import { PLATEFORME_PAR_ID, plateformesDepuisFournisseurs } from "@/lib/plateformes";
@@ -45,6 +47,8 @@ interface FicheDetailProps {
   paris?: { tournages: TournagesParis; source: SourceTournages } | null;
   /** Entrées en salle en France (CNC, films ayant dépassé le million), si le rapprochement est sûr */
   entrees?: { entrees: EntreesFrance; source: SourceEntrees } | null;
+  /** Régions de tournage en France (Wikidata), pour le lien vers /lieux-de-tournage */
+  regionsTournage?: RegionDeTournage[];
 }
 
 /** « 13/11/2025 » */
@@ -70,6 +74,7 @@ export default function FicheDetail({
   visa = null,
   paris = null,
   entrees = null,
+  regionsTournage = [],
 }: FicheDetailProps) {
   // Lieux Wikidata : « Paris » seul est redondant avec le bloc détaillé de la Ville
   const tournageWikidata = (faits?.tournage ?? []).filter((l) => !(paris && l === "Paris"));
@@ -573,10 +578,29 @@ export default function FicheDetail({
                       </dd>
                     </div>
                   )}
-                  {tournageWikidata.length > 0 && (
+                  {(tournageWikidata.length > 0 || regionsTournage.length > 0) && (
                     <div className="grid grid-cols-[140px_minmax(0,1fr)] gap-3.5 border-t border-trait py-[13px] max-[860px]:grid-cols-[110px_minmax(0,1fr)]">
                       <dt className="text-texte-2">Tournage</dt>
-                      <dd>{tournageWikidata.join(", ")}</dd>
+                      <dd>
+                        {tournageWikidata.join(", ")}
+                        {regionsTournage.length > 0 && (
+                          <span className={tournageWikidata.length > 0 ? "mt-1 block text-texte-2" : "text-texte-2"}>
+                            Autres tournages{" "}
+                            {regionsTournage.map((r, i) => (
+                              <Fragment key={r.ancre}>
+                                {i > 0 && " et "}
+                                {/^(La Réunion|Mayotte)$/.test(r.region) ? "à " : "en "}
+                                <Link
+                                  href={`/lieux-de-tournage#${r.ancre}`}
+                                  className="underline decoration-ambre/60 underline-offset-[3px] hover:text-ambre"
+                                >
+                                  {r.region}
+                                </Link>
+                              </Fragment>
+                            ))}
+                          </span>
+                        )}
+                      </dd>
                     </div>
                   )}
                   {paris && (

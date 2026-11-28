@@ -8,6 +8,7 @@ import { ancre, type RegionTournage, type TitreGroupe } from "@/lib/lieux-tourna
 import { donneesLieuxTournage, type DonneesLieuxTournage } from "@/lib/lieux-tournage-donnees";
 import EnTeteNouveautes from "@/components/EnTeteNouveautes";
 import PastillePlateforme from "@/components/PastillePlateforme";
+import CarteTournages from "@/components/carte/CarteTournages";
 
 // Plateformes relues une fois par jour ; lieux importés chaque trimestre
 export const revalidate = 86400;
@@ -179,6 +180,8 @@ export default async function LieuxDeTournagePage() {
             </a>
           )}
         </nav>
+
+        <CarteTournages points={d.points} parRegion={Object.fromEntries(d.regions.map((r) => [r.region, r.nbTitres]))} />
 
         {metropole.map((r) => (
           <SectionRegion key={r.region} r={r} d={d} niveau="h2" />

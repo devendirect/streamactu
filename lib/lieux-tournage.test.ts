@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { brotliDecompressSync } from "node:zlib";
 import { describe, expect, it } from "vitest";
-import { ancre, grouperParRegion, nbTitresLocalises, type FichierTournagesFrance, type LieuTournage, type TitreTournage } from "./lieux-tournage";
+import { ancre, grouperParRegion, lieuEtendu, nbTitresLocalises, pointsCarte, type FichierTournagesFrance, type LieuTournage, type TitreTournage } from "./lieux-tournage";
 
 const lieu = (nom: string, region: string | null, commune?: [string, string]): LieuTournage => ({
   nom,
@@ -75,6 +75,40 @@ describe("grouperParRegion", () => {
   });
 });
 
+describe("pointsCarte", () => {
+  const LIEUX_C: Record<string, LieuTournage> = {
+    ...LIEUX,
+    Q2: { ...LIEUX.Q2, coord: [5.45, 43.2] },
+    Q17070: { ...LIEUX.Q17070, coord: [55.5, -21.1] },
+    Q12789: { nom: "Var", coord: [6.2, 43.4], commune: null, region: "Provence-Alpes-Côte d'Azur" },
+  };
+  const titres = [...TITRES, t(8, 1, ["Q12789"])];
+  const p = pointsCarte(titres, LIEUX_C);
+
+  it("un point par commune, avec le nombre de titres distincts et les plus connus", () => {
+    const m = p.find((x) => x.nom === "Marseille");
+    expect(m).toMatchObject({ nbTitres: 3, exemples: ["Titre 2", "Titre 1", "Titre 3"] });
+  });
+
+  it("l'ancre mène à la commune quand elle a sa liste, sinon à la région", () => {
+    expect(p.find((x) => x.nom === "Marseille")?.ancre).toBe("provence-alpes-cote-d-azur-marseille");
+    expect(p.find((x) => x.nom === "Nice")?.ancre).toBe("provence-alpes-cote-d-azur");
+  });
+
+  it("un lieu sans commune mais avec coordonnées a son point ; ni département ni région de métropole", () => {
+    expect(p.find((x) => x.nom === "Massif des Calanques")?.nbTitres).toBe(2);
+    expect(p.find((x) => x.nom === "La Réunion")).toMatchObject({ outreMer: true, ancre: "la-reunion" });
+    expect(p.find((x) => x.nom === "Var")).toBeUndefined();
+    expect(lieuEtendu(LIEUX_C.Q12789)).toBe(true);
+    expect(lieuEtendu(LIEUX_C.Q2)).toBe(false);
+  });
+
+  it("sans coordonnées, pas de point", () => {
+    expect(p.find((x) => x.nom === "Lyon")).toBeDefined();
+    expect(pointsCarte([t(9, 1, ["Q2"])], LIEUX)).toEqual([]);
+  });
+});
+
 describe("ancre", () => {
   it("sans accents ni apostrophes", () => {
     expect(ancre("Provence-Alpes-Côte d'Azur")).toBe("provence-alpes-cote-d-azur");
@@ -91,6 +125,13 @@ describe("fichier importé", () => {
     expect(r[0].region).toBe("Île-de-France");
     expect(r[0].communes[0].nom).toBe("Paris");
     expect(r.find((x) => x.region === "Provence-Alpes-Côte d'Azur")?.communes[0].nom).toBe("Marseille");
+  });
+
+  it("Paris est le plus gros point de la carte, et l'outre-mer y figure", () => {
+    const p = pointsCarte(f.titres, f.lieux);
+    expect(p[0].nom).toBe("Paris");
+    expect(p[0].ancre).toBe("ile-de-france-paris");
+    expect(p.some((x) => x.outreMer)).toBe(true);
   });
 
   it("chaque lieu cité par un titre existe dans le fichier", () => {
