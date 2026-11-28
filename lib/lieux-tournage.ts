@@ -178,11 +178,28 @@ export interface PointCarte {
   /** [longitude, latitude] */
   coord: [number, number];
   nbTitres: number;
-  /** Les plus connus, pour la bulle */
-  exemples: string[];
+  /** Titres du lieu (clés « film-123 »), du plus connu au moins connu, pour le panneau */
+  cles: string[];
+  region: string;
   /** Ancre de la section de la page où le lieu est listé */
   ancre: string;
+  /** Le lieu a son chapitre « Tourné à … » (sinon : « Ailleurs en France ») */
+  chapitre: boolean;
   outreMer: boolean;
+}
+
+/** Titre affiché dans le panneau de la carte : le strict nécessaire (données envoyées au navigateur) */
+export interface TitreCarte {
+  titre: string;
+  annee: number | null;
+  type: "film" | "serie";
+  href: string;
+  /** Chemin TMDB de l'affiche (le panneau y ajoute l'adresse) */
+  affiche: string | null;
+  origine: Origine;
+  /** « États-Unis », « Coprod. FR », ou rien pour une production française */
+  etiquette: string | null;
+  pfs: number[];
 }
 
 /**
@@ -224,8 +241,10 @@ export function pointsCarte(
         nom: p.nom,
         coord: p.coord,
         nbTitres: liste.length,
-        exemples: liste.slice(0, 3).map((t) => t.titre),
+        cles: liste.map((t) => `${t.type}-${t.id}`),
+        region: p.region,
         ancre: grandes.has(cle) ? ancre(`${p.region}-${p.nom}`) : ancreAilleurs(p.region),
+        chapitre: grandes.has(cle),
         outreMer: OUTRE_MER.includes(p.region),
       };
     })
@@ -253,6 +272,14 @@ export function paysPrincipal(t: Pick<TitreTournage, "pays">): string | null {
 }
 
 const NOMS_PAYS = new Intl.DisplayNames(["fr"], { type: "region" });
+/** Étiquette d'origine d'une affiche : pays principal d'une production étrangère, « Coprod. FR », ou rien */
+export function etiquetteOrigine(t: Pick<TitreTournage, "pays">): string | null {
+  const o = origineTitre(t);
+  if (o === "copro") return "Coprod. FR";
+  const pays = o === "etr" ? paysPrincipal(t) : null;
+  return pays ? nomPays(pays) : null;
+}
+
 /** « US » → « États-Unis » */
 export function nomPays(code: string): string {
   try {

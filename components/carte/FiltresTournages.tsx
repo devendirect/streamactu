@@ -13,6 +13,10 @@ export interface DetailFiltreTournages {
   pfs: number[];
 }
 
+/** Dernier filtre appliqué : la carte, chargée plus tard, part de celui-ci */
+let dernierFiltre: DetailFiltreTournages = { origine: "tous", pfs: [] };
+export const filtreCourant = () => dernierFiltre;
+
 /** Une carte passe-t-elle le filtre ? (`origine` : fr, copro ou etr) */
 export function passeFiltre(origine: string, pfsCarte: number[], f: DetailFiltreTournages): boolean {
   if (f.origine === "francaises" && origine === "etr") return false;
@@ -44,6 +48,7 @@ export default function FiltresTournages({ nombres }: { nombres: Record<FiltreOr
 
   useEffect(() => {
     const f: DetailFiltreTournages = { origine, pfs };
+    dernierFiltre = f;
     const zone = document.querySelector("[data-tournages]");
     if (zone) {
       zone.querySelectorAll<HTMLElement>("[data-carte]").forEach((c) => {

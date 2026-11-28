@@ -14,7 +14,7 @@ import {
   prepositionLieu,
   productionsEtrangeres,
   villesClassees,
-  pointsCarte, type FichierTournagesFrance, type LieuTournage, type TitreTournage } from "./lieux-tournage";
+  pointsCarte, etiquetteOrigine, type FichierTournagesFrance, type LieuTournage, type TitreTournage } from "./lieux-tournage";
 
 const lieu = (nom: string, region: string | null, commune?: [string, string]): LieuTournage => ({
   nom,
@@ -99,7 +99,8 @@ describe("pointsCarte", () => {
 
   it("un point par commune, avec le nombre de titres distincts et les plus connus", () => {
     const m = p.find((x) => x.nom === "Marseille");
-    expect(m).toMatchObject({ nbTitres: 3, exemples: ["Titre 2", "Titre 1", "Titre 3"] });
+    expect(m).toMatchObject({ nbTitres: 3, cles: ["film-2", "film-1", "film-3"], chapitre: true });
+    expect(p.find((x) => x.nom === "Nice")).toMatchObject({ chapitre: false, region: "Provence-Alpes-Côte d'Azur" });
   });
 
   it("l'ancre mène à la commune quand elle a sa liste, sinon à la région", () => {
@@ -134,6 +135,9 @@ describe("origine et pays", () => {
     expect(paysPrincipal({ pays: ["DE", "GB"] })).toBe("DE");
     expect(paysPrincipal({ pays: ["FR"] })).toBeNull();
     expect(nomPays("US")).toBe("États-Unis");
+    expect(etiquetteOrigine({ pays: ["GB", "US"] })).toBe("États-Unis");
+    expect(etiquetteOrigine({ pays: ["BE", "FR"] })).toBe("Coprod. FR");
+    expect(etiquetteOrigine({ pays: ["FR"] })).toBeNull();
     expect(nomPays("GB")).toBe("Royaume-Uni");
   });
 

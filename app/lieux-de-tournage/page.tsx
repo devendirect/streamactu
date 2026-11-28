@@ -12,6 +12,7 @@ import {
   ancre,
   ancreAilleurs,
   bilanTitres,
+  etiquetteOrigine,
   nomPays,
   origineTitre,
   paysPrincipal,
@@ -19,6 +20,7 @@ import {
   productionsEtrangeres,
   villesClassees,
   type RegionTournage,
+  type TitreCarte,
   type TitreTournage,
   type VilleTournage,
 } from "@/lib/lieux-tournage";
@@ -81,7 +83,7 @@ function contenuDe(t: TitreTournage, pf: Plateforme[]): Contenu {
 function Affiche({ t, d, i, ou }: { t: TitreTournage; d: DonneesLieuxTournage; i: number; ou?: string[] }) {
   const pf = d.plateformes.get(`${t.type}-${t.id}`) ?? [];
   const origine = origineTitre(t);
-  const pays = paysPrincipal(t);
+  const etiquette = etiquetteOrigine(t);
   const meta = [t.type === "serie" ? "Série" : "Film", t.annee, ou?.slice(0, 2).join(", ")].filter(Boolean).join(" · ");
   return (
     <CarteAffiche
@@ -89,13 +91,7 @@ function Affiche({ t, d, i, ou }: { t: TitreTournage; d: DonneesLieuxTournage; i
       plateformes={pf.map((p) => p.id)}
       meta={meta}
       differee={i >= CARTES_IMMEDIATES}
-      etiquette={
-        origine === "etr" && pays
-          ? { texte: nomPays(pays), accent: true }
-          : origine === "copro"
-            ? { texte: "Coprod. FR" }
-            : undefined
-      }
+      etiquette={etiquette ? { texte: etiquette, accent: origine === "etr" } : undefined}
       attributs={{ "data-origine": origine }}
       apercu={false}
     />
@@ -159,6 +155,31 @@ function RangeeTitres({
         </details>
       )}
     </>
+  );
+}
+
+/** Titres des points de la carte, pour son panneau : le strict nécessaire, envoyé au navigateur */
+function titresCarte(d: DonneesLieuxTournage): Record<string, TitreCarte> {
+  const cles = new Set(d.points.flatMap((p) => p.cles));
+  return Object.fromEntries(
+    d.titres
+      .filter((t) => cles.has(`${t.type}-${t.id}`))
+      .map((t) => {
+        const cle = `${t.type}-${t.id}`;
+        return [
+          cle,
+          {
+            titre: t.titre,
+            annee: t.annee,
+            type: t.type,
+            href: lienFiche(t),
+            affiche: t.affiche ?? null,
+            origine: origineTitre(t),
+            etiquette: etiquetteOrigine(t),
+            pfs: (d.plateformes.get(cle) ?? []).map((p) => p.id),
+          },
+        ];
+      })
   );
 }
 
@@ -381,6 +402,7 @@ export default async function LieuxDeTournagePage() {
         <div className="px-gouttiere pt-8">
           <CarteTournages
             points={d.points}
+            titres={titresCarte(d)}
             parRegion={Object.fromEntries(d.regions.map((r) => [r.region, r.nbTitres]))}
           />
         </div>
