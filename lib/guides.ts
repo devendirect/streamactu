@@ -15,6 +15,8 @@ import { GUIDE_FILMS_NOEL } from "./guides/films-noel-streaming";
 import { GUIDE_FILMS_HORREUR_HALLOWEEN } from "./guides/films-horreur-halloween-streaming";
 import { GUIDE_DUNE_ORDRE } from "./guides/dune-ordre";
 import { GUIDE_SERIES_TOURNEES_PARIS } from "./guides/series-tournees-paris";
+import { GUIDE_FILMS_TOURNES_COTE_D_AZUR } from "./guides/films-tournes-cote-d-azur";
+import { GUIDE_FILMS_TOURNES_MARSEILLE_PROVENCE } from "./guides/films-tournes-marseille-provence";
 
 /**
  * Guides éditoriaux (/guides/[slug]) : contenus durables, signés « l'éditeur
@@ -159,6 +161,8 @@ export const GUIDES: Guide[] = [
   GUIDE_FILMS_HORREUR_HALLOWEEN,
   GUIDE_DUNE_ORDRE,
   GUIDE_SERIES_TOURNEES_PARIS,
+  GUIDE_FILMS_TOURNES_COTE_D_AZUR,
+  GUIDE_FILMS_TOURNES_MARSEILLE_PROVENCE,
 ];
 
 /** En dessous, la page /guides reste en noindex : une liste d'un ou deux liens est trop maigre */

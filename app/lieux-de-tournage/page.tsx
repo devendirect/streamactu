@@ -567,6 +567,20 @@ export default async function LieuxDeTournagePage() {
               >
                 séries tournées à Paris
               </Link>
+              . Deux autres guides font une sélection commentée :{" "}
+              <Link
+                href="/guides/films-tournes-cote-d-azur"
+                className="text-white underline decoration-ambre/60 underline-offset-4"
+              >
+                la Côte d&apos;Azur
+              </Link>{" "}
+              et{" "}
+              <Link
+                href="/guides/films-tournes-marseille-provence"
+                className="text-white underline decoration-ambre/60 underline-offset-4"
+              >
+                Marseille et la Provence
+              </Link>
               . Pour corriger ou compléter un lieu, le plus utile est de le faire sur Wikidata : la page en tiendra
               compte à la mise à jour suivante. La méthode générale du site est décrite dans{" "}
               <Link href="/a-propos#methode" className="underline underline-offset-[3px]">
