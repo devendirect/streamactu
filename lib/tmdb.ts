@@ -25,6 +25,7 @@ import type {
 } from "@/types";
 import { PLATEFORMES, PLATEFORME_PAR_ID, filtreFournisseurs, plateformesDepuisFournisseurs } from "@/lib/plateformes";
 import { compositeursFilm, compositeursSerie } from "@/lib/compositeurs";
+import { candidatsFilmographie, type CreditPersonne } from "@/lib/filmographie";
 import { RESEAUX_PAR_PLATEFORME, plateformeDepuisNote, serieAnnonceeCredible } from "@/lib/calendrier";
 import { calendrierSerie, saisonADetailler, type CalendrierSaison } from "@/lib/episodes";
 import { classificationFilm, dureesSerie, normaliserClassification, statutSerie } from "@/lib/faits";
@@ -602,6 +603,54 @@ export async function getProvidersFR(
     return [];
   }
 }
+
+/** Titre d'une personne disponible en streaming en France (panneau acteur) */
+export interface TitrePersonne {
+  type: "film" | "serie";
+  id: number;
+  titre: string;
+  annee: number | null;
+  href: string;
+  affiche: string | null;
+  personnage: string | null;
+  plateformes: { nom: string; slug: string; couleur: string }[];
+}
+
+/** Au plus, dans le panneau acteur */
+const MAX_TITRES_PERSONNE = 10;
+
+/**
+ * Films et séries d'une personne disponibles aujourd'hui sur une plateforme
+ * suivie, du plus connu au moins connu (hors titre de la fiche, filtré par
+ * l'appelant). Plateformes relues au plus toutes les 12 h.
+ */
+export const getTitresPersonne = unstable_cache(
+  async (personne: number): Promise<TitrePersonne[]> => {
+    const credits = await tmdbGet<{ cast?: CreditPersonne[] }>(`/person/${personne}/combined_credits`);
+    const candidats = candidatsFilmographie(credits.cast, null);
+    const avecPlateformes = await Promise.all(
+      candidats.map(async (c) => ({
+        c,
+        plateformes: plateformesDepuisFournisseurs(await getProvidersFR(c.type === "film" ? "movie" : "tv", c.id)),
+      }))
+    );
+    return avecPlateformes
+      .filter((x) => x.plateformes.length > 0)
+      .slice(0, MAX_TITRES_PERSONNE + 1) // + 1 : le titre de la fiche, retiré ensuite
+      .map(({ c, plateformes }) => ({
+        type: c.type,
+        id: c.id,
+        titre: c.titre,
+        annee: c.annee,
+        href: `/${c.type}/${slugify(c.titre)}-${c.id}`,
+        affiche: posterUrl(c.affiche, "w185"),
+        personnage: c.personnage,
+        plateformes: plateformes.map((p) => ({ nom: p.nom, slug: p.slug, couleur: p.couleur })),
+      }));
+  },
+  ["titres-personne"],
+  { revalidate: 43200 }
+);
 
 /**
  * Disponibilité d'un titre de Ma liste pour « Quel abonnement ce mois-ci ? » :

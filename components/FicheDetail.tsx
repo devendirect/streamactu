@@ -26,6 +26,7 @@ import Icone from "@/components/Icone";
 import SousNavFiche from "@/components/fiche/SousNavFiche";
 import EpisodesFiche from "@/components/fiche/EpisodesFiche";
 import BandeAnnonce from "@/components/fiche/BandeAnnonce";
+import DistributionFiche from "@/components/fiche/DistributionFiche";
 import type { SuggestionsFiche } from "@/lib/suggestions";
 import { phrasesPassages, type PassagesTop10 } from "@/lib/archive-top10";
 
@@ -509,21 +510,7 @@ export default function FicheDetail({
           <h2 id="h-distribution" className={TITRE}>
             Distribution principale
           </h2>
-          <ul className="grid grid-cols-[repeat(auto-fill,minmax(180px,1fr))] gap-x-3.5 gap-y-[18px]">
-            {contenu.casting.slice(0, 8).map((personne) => (
-              <li key={personne.id} className="flex min-w-0 items-center gap-3">
-                <span className="relative size-[60px] flex-none overflow-hidden rounded-full bg-surface-2">
-                  {personne.photo && (
-                    <Image src={personne.photo} alt={personne.nom} fill sizes="60px" className="object-cover" />
-                  )}
-                </span>
-                <span className="min-w-0">
-                  <strong className="block truncate text-[15px]">{personne.nom}</strong>
-                  <span className="block truncate text-[13.5px] text-texte-2">{personne.personnage}</span>
-                </span>
-              </li>
-            ))}
-          </ul>
+          <DistributionFiche casting={contenu.casting} fiche={{ type: contenu.type, id: contenu.id }} />
         </section>
       )}
 
