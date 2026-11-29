@@ -78,8 +78,10 @@ const style = {
   sources: {
     [Object.keys(ign.sources)[0]]: {
       ...Object.values(ign.sources)[0],
+      // Licence Ouverte 2.0 (fiche IGNF_PLAN-IGN de la Géoplateforme) : la source et
+      // la date de dernière mise à jour ; le flux est mis à jour en continu
       attribution:
-        '<a href="https://cartes.gouv.fr/" target="_blank" rel="noopener noreferrer">Plan IGN</a> © IGN, Licence Ouverte 2.0',
+        '<a href="https://cartes.gouv.fr/rechercher-une-donnee/dataset/IGNF_PLAN-IGN" target="_blank" rel="noopener noreferrer">Plan IGN</a> © IGN, mis à jour en continu · <a href="https://www.etalab.gouv.fr/licence-ouverte-open-licence/" target="_blank" rel="noopener noreferrer">Licence Ouverte 2.0</a>',
     },
   },
   layers: [{ id: "fond", type: "background", paint: { "background-color": EAU } }, ...couches],

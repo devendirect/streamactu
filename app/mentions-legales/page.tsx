@@ -127,10 +127,24 @@ export default function MentionsLegalesPage() {
                 lieux de tournage
               </Link>{" "}
               est le{" "}
-              <a href="https://cartes.gouv.fr/" target="_blank" rel="noopener noreferrer" className={classeLien}>
+              <a
+                href="https://cartes.gouv.fr/rechercher-une-donnee/dataset/IGNF_PLAN-IGN"
+                target="_blank"
+                rel="noopener noreferrer"
+                className={classeLien}
+              >
                 Plan IGN
               </a>{" "}
-              (© IGN, Licence Ouverte 2.0), recoloré ; la carte est affichée avec la bibliothèque libre MapLibre.
+              de l&apos;IGN (© IGN, données mises à jour en continu,{" "}
+              <a
+                href="https://www.etalab.gouv.fr/licence-ouverte-open-licence/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className={classeLien}
+              >
+                Licence Ouverte 2.0
+              </a>
+              ), recoloré ; la carte est affichée avec la bibliothèque libre MapLibre.
             </p>
           </section>
 

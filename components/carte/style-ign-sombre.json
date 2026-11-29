@@ -9,7 +9,7 @@
     "https://data.geopf.fr/tms/1.0.0/PLAN.IGN/{z}/{x}/{y}.pbf"
    ],
    "scheme": "xyz",
-   "attribution": "<a href=\"https://cartes.gouv.fr/\" target=\"_blank\" rel=\"noopener noreferrer\">Plan IGN</a> © IGN, Licence Ouverte 2.0"
+   "attribution": "<a href=\"https://cartes.gouv.fr/rechercher-une-donnee/dataset/IGNF_PLAN-IGN\" target=\"_blank\" rel=\"noopener noreferrer\">Plan IGN</a> © IGN, mis à jour en continu · <a href=\"https://www.etalab.gouv.fr/licence-ouverte-open-licence/\" target=\"_blank\" rel=\"noopener noreferrer\">Licence Ouverte 2.0</a>"
   }
  },
  "layers": [
