@@ -64,6 +64,8 @@ export interface Contenu {
   /** Identifiants externes (TMDB external_ids), renseignés sur les fiches détail */
   wikidataId?: string;
   imdbId?: string;
+  /** Compositeurs de la musique originale (crédits TMDB), renseignés sur les fiches détail */
+  compositeurs?: string[];
 }
 
 /** Fiche complète d'une série */
@@ -294,6 +296,14 @@ export interface TMDBCredits {
   crew?: {
     name: string;
     job: string;
+  }[];
+}
+
+/** Crédits cumulés d'une série (tous les épisodes) : seule l'équipe est lue */
+export interface TMDBAggregateCredits {
+  crew?: {
+    name: string;
+    jobs?: { job: string; episode_count: number }[];
   }[];
 }
 

@@ -16,6 +16,7 @@ import type {
   TMDBFilm,
   TMDBReleaseDates,
   TMDBFilmDetail,
+  TMDBAggregateCredits,
   TMDBCredits,
   TMDBVideos,
   TMDBGenreList,
@@ -23,6 +24,7 @@ import type {
   MediaType,
 } from "@/types";
 import { PLATEFORMES, PLATEFORME_PAR_ID, filtreFournisseurs, plateformesDepuisFournisseurs } from "@/lib/plateformes";
+import { compositeursFilm, compositeursSerie } from "@/lib/compositeurs";
 import { RESEAUX_PAR_PLATEFORME, plateformeDepuisNote, serieAnnonceeCredible } from "@/lib/calendrier";
 import { calendrierSerie, saisonADetailler, type CalendrierSaison } from "@/lib/episodes";
 import { classificationFilm, dureesSerie, normaliserClassification, statutSerie } from "@/lib/faits";
@@ -735,11 +737,13 @@ export const getImagesUne = unstable_cache(
 
 export const getDetailSerie = unstable_cache(
   async (id: number): Promise<Serie> => {
-    const [detail, credits, videos, dispo] = await Promise.all([
+    const [detail, credits, videos, dispo, cumules] = await Promise.all([
       tmdbGet<TMDBSerieDetail>(`/tv/${id}`, { append_to_response: "content_ratings,external_ids" }),
       tmdbGet<TMDBCredits>(`/tv/${id}/credits`),
       tmdbGet<TMDBVideos>(`/tv/${id}/videos`),
       getProvidersFR("tv", id),
+      // Compositeurs : un bonus, la fiche s'affiche sans
+      tmdbGet<TMDBAggregateCredits>(`/tv/${id}/aggregate_credits`).catch(() => null),
     ]);
 
     const trailer = trouverTrailer(videos.results);
@@ -786,6 +790,7 @@ export const getDetailSerie = unstable_cache(
         titreOriginal: detail.original_name && detail.original_name !== detail.name ? detail.original_name : null,
         createurs: detail.created_by?.length ? detail.created_by.map((c) => c.name) : null,
         societes: detail.production_companies?.length ? detail.production_companies.map((c) => c.name) : null,
+        compositeurs: nonVide(compositeursSerie(cumules?.crew)),
       }),
       ...(episodesSaison ? { episodesSaison } : {}),
       ...(durees && durees.parSaison.length > 0 ? { dureesSaisons: durees.parSaison } : {}),
@@ -913,6 +918,7 @@ export const getDetailFilm = unstable_cache(
         titreOriginal: detail.original_title && detail.original_title !== detail.title ? detail.original_title : null,
         anneeSalleFR: sortiesSalleFR.length > 0 ? Number(sortiesSalleFR[0].slice(0, 4)) : null,
         sortieSalleFR: sortiesSalleFR[0] ?? null,
+        compositeurs: nonVide(compositeursFilm(credits.crew)),
       }),
     };
   },
@@ -1318,6 +1324,11 @@ function trouverTrailer(
   const fallback = videos.find((v) => v.site === "YouTube");
   if (fallback) return { key: fallback.key, nom: fallback.name, type: fallback.type, site: fallback.site };
   return null;
+}
+
+/** null pour une liste vide : `optionnels` n'écrit alors pas la clé */
+function nonVide<T>(liste: T[]): T[] | null {
+  return liste.length > 0 ? liste : null;
 }
 
 function mapCasting(cast: TMDBCredits["cast"]): PersonneCasting[] {

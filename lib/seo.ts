@@ -105,6 +105,9 @@ export function jsonLdFiche(contenu: Serie | Film): string {
       name: nom,
     }));
   }
+  if (contenu.compositeurs?.length) {
+    data.musicBy = contenu.compositeurs.map((nom) => ({ "@type": "Person", name: nom }));
+  }
   if (contenu.casting.length > 0) {
     data.actor = contenu.casting
       .slice(0, 6)

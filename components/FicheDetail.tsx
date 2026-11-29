@@ -84,7 +84,8 @@ export default function FicheDetail({
   const tournageWikidata = (faits?.tournage ?? []).filter((l) => !(paris && l === "Paris"));
   const sourcesReperes = !!(faits || visa || paris || entrees);
   // Lignes de faits du bloc Repères : celles des sources, plus le Top 10 (classement du site, sans source)
-  const lignesFaits = sourcesReperes || !!top10;
+  const compositeurs = contenu.compositeurs ?? [];
+  const lignesFaits = sourcesReperes || !!top10 || compositeurs.length > 0;
   const phrasesTop10 = top10 ? phrasesPassages(top10) : null;
   const logo = images?.logo ?? null;
   const fond = images?.fond ?? contenu.backdrop;
@@ -582,6 +583,16 @@ export default function FicheDetail({
                             </span>
                           );
                         })}
+                      </dd>
+                    </div>
+                  )}
+                  {compositeurs.length > 0 && (
+                    <div className="grid grid-cols-[140px_minmax(0,1fr)] gap-3.5 border-t border-trait py-[13px] max-[860px]:grid-cols-[110px_minmax(0,1fr)]">
+                      <dt className="text-texte-2">Musique</dt>
+                      <dd>
+                        {compositeurs.length === 1
+                          ? compositeurs[0]
+                          : `${compositeurs.slice(0, -1).join(", ")} et ${compositeurs.at(-1)}`}
                       </dd>
                     </div>
                   )}
