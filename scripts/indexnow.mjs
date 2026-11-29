@@ -2,6 +2,11 @@
  * Soumission IndexNow quotidienne — à lancer par une tâche planifiée Plesk :
  *   node scripts/indexnow.mjs            envoi réel
  *   node scripts/indexnow.mjs --dry-run  affiche les URLs sans rien envoyer
+ *   node scripts/indexnow.mjs --urls /lieux-de-tournage /film/1726 …
+ *       envoi ponctuel de pages précises (adresse complète ou chemin) : chacune
+ *       est lue, écartée si elle n'est pas indexable, et c'est son adresse
+ *       canonique qui part (/film/1726 suffit pour une fiche). L'état n'est pas
+ *       touché. Pour une page dont le contenu a changé sans passer par le flux.
  *
  * Rejoue les fiches du flux RSS (7 derniers jours, déjà dédupliquées et sans
  * pages noindex), les guides du sitemap et les pages « chaudes » qui changent
@@ -20,6 +25,15 @@ const SITE = process.env.SITE_URL ?? "https://streamactu.fr";
 const KEY = process.env.INDEXNOW_KEY ?? "615ad73a360a4288acb578d4cc13bc34";
 const ETAT = new URL("./.indexnow-etat.json", import.meta.url);
 const DRY_RUN = process.argv.includes("--dry-run");
+/** Adresses données après --urls (null sans l'option) */
+const MANUELLES = (() => {
+  const i = process.argv.indexOf("--urls");
+  if (i < 0) return null;
+  return process.argv
+    .slice(i + 1)
+    .filter((a) => !a.startsWith("--"))
+    .map((a) => (a.startsWith("/") ? `${SITE}${a}` : a));
+})();
 
 const PLATEFORMES = [
   "netflix",
@@ -49,7 +63,7 @@ function pagesChaudes() {
  * introuvable répond 200 (soft 404) mais porte un noindex. Cas concret : les
  * tops de l'année font 404 début janvier, tant qu'ils ont moins de 5 titres.
  */
-async function pagesIndexables(urls) {
+async function pagesIndexables(urls, { canonique = false } = {}) {
   const verdicts = await Promise.all(
     urls.map(async (url) => {
       try {
@@ -58,6 +72,13 @@ async function pagesIndexables(urls) {
         const html = await res.text();
         if (/<meta name="robots" content="[^"]*noindex/.test(html)) {
           return { url, ok: false, raison: "noindex" };
+        }
+        if (canonique) {
+          // Envoi manuel : l'adresse canonique de la page (le slug exact d'une fiche)
+          const lien = html.match(/<link rel="canonical" href="([^"]+)"/)?.[1]?.replace(/&amp;/g, "&");
+          const adresse = lien ? new URL(lien, SITE).href : url;
+          if (!adresse.startsWith(`${SITE}/`)) return { url, ok: false, raison: `canonique hors du site : ${adresse}` };
+          return { url: adresse, ok: true };
         }
         return { url, ok: true };
       } catch (err) {
@@ -68,7 +89,7 @@ async function pagesIndexables(urls) {
   for (const v of verdicts) {
     if (!v.ok) console.warn(`[indexnow] écartée : ${v.url} (${v.raison})`);
   }
-  return verdicts.filter((v) => v.ok).map((v) => v.url);
+  return [...new Set(verdicts.filter((v) => v.ok).map((v) => v.url))];
 }
 
 /** URLs des fiches du flux RSS (liens des <item>, hors lien du canal) */
@@ -168,42 +189,10 @@ async function fichesCitees(articles) {
   return [...urls];
 }
 
-const fiches = [
-  ...new Set([
-    ...(await urlsDuFlux("/flux.xml", true)),
-    ...(await urlsDuFlux("/actu/flux.xml", false)),
-    ...(await urlsDesGuides()),
-  ]),
-];
-const dejaSoumises = await lireEtat();
-const nouvelles = fiches.filter((u) => !dejaSoumises.has(u));
-// Nouvel article Actu : l'adresse fixe de son format change de contenu (voir
-// ADRESSES_FIXES dans lib/actu.ts), on la soumet avec lui. Le format se lit au
-// début du slug daté.
-const ADRESSES_FIXES = [
-  ["que-regarder-ce-week-end-", "que-regarder-ce-week-end"],
-  ["nouveautes-streaming-", "nouveautes-streaming-du-mois"],
-];
-const fixes = ADRESSES_FIXES.filter(([prefixe]) => nouvelles.some((u) => u.startsWith(`${SITE}/actu/${prefixe}`))).map(
-  ([, slug]) => `${SITE}/actu/${slug}`
-);
-const citees = await fichesCitees(nouvelles.filter((u) => u.startsWith(`${SITE}/actu/`)));
-const chaudes = await pagesIndexables([...pagesChaudes(), ...fixes, ...citees]);
-const urlList = [...new Set([...chaudes, ...nouvelles])];
-
-console.log(
-  `[indexnow] flux : ${fiches.length} fiches (${nouvelles.length} nouvelles) — envoi de ${urlList.length} URLs`
-);
-
-if (DRY_RUN) {
-  console.log(urlList.join("\n"));
-} else {
-  const status = await soumettre(urlList);
-
+/** Suite donnée au code HTTP d'IndexNow ; `siAccepte` seulement en cas de succès */
+async function conclure(status, siAccepte) {
   if (status === 200 || status === 202) {
-    // On mémorise tout le flux courant : les absents d'aujourd'hui sortiront
-    // naturellement de l'état quand ils sortiront de la fenêtre des 7 jours
-    await writeFile(ETAT, JSON.stringify(fiches, null, 2));
+    await siAccepte();
     console.log(`[indexnow] accepté (HTTP ${status})`);
   } else if (status === 429) {
     console.warn("[indexnow] HTTP 429 — on n'insiste pas, reprise demain");
@@ -218,3 +207,59 @@ if (DRY_RUN) {
     process.exitCode = 1;
   }
 }
+
+/** Envoi ponctuel (--urls) : pages vérifiées, adresses canoniques, état inchangé */
+async function envoiManuel(urls) {
+  if (urls.length === 0) {
+    console.error("[indexnow] --urls sans adresse. Exemple : --urls /lieux-de-tournage /film/1726");
+    process.exitCode = 1;
+    return;
+  }
+  const urlList = await pagesIndexables(urls, { canonique: true });
+  console.log(`[indexnow] envoi ponctuel : ${urlList.length} URL(s) sur ${urls.length}`);
+  if (DRY_RUN || urlList.length === 0) {
+    console.log(urlList.join("\n"));
+    return;
+  }
+  await conclure(await soumettre(urlList), async () => console.log(urlList.join("\n")));
+}
+
+async function envoiQuotidien() {
+  const fiches = [
+    ...new Set([
+      ...(await urlsDuFlux("/flux.xml", true)),
+      ...(await urlsDuFlux("/actu/flux.xml", false)),
+      ...(await urlsDesGuides()),
+    ]),
+  ];
+  const dejaSoumises = await lireEtat();
+  const nouvelles = fiches.filter((u) => !dejaSoumises.has(u));
+  // Nouvel article Actu : l'adresse fixe de son format change de contenu (voir
+  // ADRESSES_FIXES dans lib/actu.ts), on la soumet avec lui. Le format se lit au
+  // début du slug daté.
+  const ADRESSES_FIXES = [
+    ["que-regarder-ce-week-end-", "que-regarder-ce-week-end"],
+    ["nouveautes-streaming-", "nouveautes-streaming-du-mois"],
+  ];
+  const fixes = ADRESSES_FIXES.filter(([prefixe]) => nouvelles.some((u) => u.startsWith(`${SITE}/actu/${prefixe}`))).map(
+    ([, slug]) => `${SITE}/actu/${slug}`
+  );
+  const citees = await fichesCitees(nouvelles.filter((u) => u.startsWith(`${SITE}/actu/`)));
+  const chaudes = await pagesIndexables([...pagesChaudes(), ...fixes, ...citees]);
+  const urlList = [...new Set([...chaudes, ...nouvelles])];
+
+  console.log(
+    `[indexnow] flux : ${fiches.length} fiches (${nouvelles.length} nouvelles) — envoi de ${urlList.length} URLs`
+  );
+
+  if (DRY_RUN) {
+    console.log(urlList.join("\n"));
+    return;
+  }
+  // On mémorise tout le flux courant : les absents d'aujourd'hui sortiront
+  // naturellement de l'état quand ils sortiront de la fenêtre des 7 jours
+  await conclure(await soumettre(urlList), () => writeFile(ETAT, JSON.stringify(fiches, null, 2)));
+}
+
+if (MANUELLES) await envoiManuel(MANUELLES);
+else await envoiQuotidien();
