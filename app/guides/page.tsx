@@ -21,7 +21,7 @@ export const metadata: Metadata = metadonnees(
 
 export default async function GuidesPage() {
   const guides = [...GUIDES].sort((a, b) => b.misAJour.localeCompare(a.misAJour));
-  // Sagas (guides d'ordre de visionnage) en grandes cartes, guides pratiques en liste
+  // Guides à listes de titres (ordres de visionnage, sélections) en grandes cartes, guides pratiques en liste
   const sagas = guides.filter(estGuideOrdre);
   const pratiques = guides.filter((g) => !estGuideOrdre(g));
   const images = await Promise.all(
@@ -50,10 +50,7 @@ export default async function GuidesPage() {
 
       <div className="space-y-section px-gouttiere pt-4 pb-10">
         {sagas.length > 0 && (
-          <section aria-labelledby="sagas">
-            <h2 id="sagas" className="mb-3.5 text-[clamp(19px,1.6vw,23px)] font-bold tracking-[-0.01em]">
-              Dans quel ordre regarder
-            </h2>
+          <section aria-label="Guides avec des listes de films et séries">
             <ul className="grid grid-cols-[repeat(auto-fill,minmax(min(340px,100%),1fr))] gap-3.5">
               {sagas.map((g, i) => (
                 <li key={g.slug}>
