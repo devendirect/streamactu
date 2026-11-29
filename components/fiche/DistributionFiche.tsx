@@ -102,7 +102,7 @@ export default function DistributionFiche({ casting, fiche }: Props) {
           <div className="mt-5 rounded-[14px] border border-trait bg-surface p-[clamp(16px,2vw,22px)]">
             <div className="mb-3.5 flex items-start justify-between gap-4">
               <h3 className="text-[clamp(17px,1.4vw,19px)] font-bold">
-                {choisi.nom} dans d&apos;autres titres en streaming
+                {`${choisi.nom} dans d'autres titres en streaming`}
               </h3>
               <button
                 type="button"
@@ -128,7 +128,7 @@ export default function DistributionFiche({ casting, fiche }: Props) {
 
             {etat?.etat === "ok" && etat.titres.length === 0 && (
               <p className="text-[15px] text-texte-doux">
-                Aucun autre film ou série avec {choisi.nom} n&apos;est disponible aujourd&apos;hui sur les plateformes suivies en France.
+                {`Aucun autre film ou série avec ${choisi.nom} n'est disponible aujourd'hui sur les plateformes suivies en France.`}
               </p>
             )}
 
