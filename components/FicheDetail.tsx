@@ -27,6 +27,7 @@ import SousNavFiche from "@/components/fiche/SousNavFiche";
 import EpisodesFiche from "@/components/fiche/EpisodesFiche";
 import BandeAnnonce from "@/components/fiche/BandeAnnonce";
 import type { SuggestionsFiche } from "@/lib/suggestions";
+import { phrasesPassages, type PassagesTop10 } from "@/lib/archive-top10";
 
 /** Au-delà, les articles les plus anciens ne sont pas listés (les guides le sont tous) */
 const MAX_ARTICLES_CITES = 5;
@@ -49,6 +50,8 @@ interface FicheDetailProps {
   entrees?: { entrees: EntreesFrance; source: SourceEntrees } | null;
   /** Régions de tournage en France (Wikidata), pour le lien vers /lieux-de-tournage */
   regionsTournage?: RegionDeTournage[];
+  /** Semaines passées dans le Top 10 StreamActu des séries (archive en base), si disponibles */
+  top10?: PassagesTop10 | null;
 }
 
 /** « 13/11/2025 » */
@@ -75,10 +78,14 @@ export default function FicheDetail({
   paris = null,
   entrees = null,
   regionsTournage = [],
+  top10 = null,
 }: FicheDetailProps) {
   // Lieux Wikidata : « Paris » seul est redondant avec le bloc détaillé de la Ville
   const tournageWikidata = (faits?.tournage ?? []).filter((l) => !(paris && l === "Paris"));
   const sourcesReperes = !!(faits || visa || paris || entrees);
+  // Lignes de faits du bloc Repères : celles des sources, plus le Top 10 (classement du site, sans source)
+  const lignesFaits = sourcesReperes || !!top10;
+  const phrasesTop10 = top10 ? phrasesPassages(top10) : null;
   const logo = images?.logo ?? null;
   const fond = images?.fond ?? contenu.backdrop;
   const isSerie = contenu.type === "serie";
@@ -201,7 +208,7 @@ export default function FicheDetail({
     ...(serie && calendrier ? [{ id: "episodes", label: "Épisodes" }] : []),
     { id: "a-propos", label: "À propos" },
     ...(contenu.casting.length > 0 ? [{ id: "distribution", label: "Distribution" }] : []),
-    ...(sourcesReperes || liensExternes.length > 0 || saisonsListe.length > 0 ? [{ id: "reperes", label: "Repères" }] : []),
+    ...(lignesFaits || liensExternes.length > 0 || saisonsListe.length > 0 ? [{ id: "reperes", label: "Repères" }] : []),
     ...(contenu.trailer ? [{ id: "bande-annonce", label: "Bande-annonce" }] : []),
     ...(suggestions ? [{ id: "similaires", label: "Dans le même genre" }] : []),
   ];
@@ -520,13 +527,13 @@ export default function FicheDetail({
       )}
 
       {/* ── Repères : prix, adaptation, tournage (Wikidata), autres sites ; saisons ── */}
-      {(sourcesReperes || liensExternes.length > 0 || saisonsListe.length > 0) && (
+      {(lignesFaits || liensExternes.length > 0 || saisonsListe.length > 0) && (
         <section id="reperes" aria-labelledby="h-reperes" className={SECTION}>
           <h2 id="h-reperes" className={TITRE}>
             Repères
           </h2>
           <div className="grid grid-cols-2 gap-[clamp(24px,4vw,56px)] max-[860px]:grid-cols-1">
-            {(sourcesReperes || liensExternes.length > 0) && (
+            {(lignesFaits || liensExternes.length > 0) && (
               <div>
                 <dl className="text-[15px]">
                   {faits && faits.prix.length > 0 && (
@@ -650,6 +657,21 @@ export default function FicheDetail({
                             ({entrees.entrees.parAnnee.map((a) => `${formatMillions(a.entrees)} en ${a.annee}`).join(", ")})
                           </span>
                         )}
+                      </dd>
+                    </div>
+                  )}
+                  {phrasesTop10 && (
+                    <div className="grid grid-cols-[140px_minmax(0,1fr)] gap-3.5 border-t border-trait py-[13px] max-[860px]:grid-cols-[110px_minmax(0,1fr)]">
+                      <dt className="text-texte-2">Top 10 StreamActu</dt>
+                      <dd>
+                        {phrasesTop10.principale}
+                        <span className="mt-1 block text-texte-2">
+                          {phrasesTop10.detail}. Classement du site, publié chaque semaine sur{" "}
+                          <Link href="/" className="underline underline-offset-[3px] transition-colors duration-200 hover:text-ambre">
+                            l&apos;accueil
+                          </Link>
+                          .
+                        </span>
                       </dd>
                     </div>
                   )}

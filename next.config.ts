@@ -18,6 +18,8 @@ const nextConfig: NextConfig = {
     "/serie/*": ["./data/publiques/tournages-paris.json.br", "./data/publiques/tournages-france.json.br"],
     "/lieux-de-tournage": ["./data/publiques/tournages-france.json.br"],
   },
+  // Pilote MariaDB (lib/db.ts) chargé tel quel depuis node_modules, sans passer par le bundler
+  serverExternalPackages: ["mysql2"],
   // Pas d'en-tête « X-Powered-By: Next.js » (inutile, et renseigne sur la pile)
   poweredByHeader: false,
 
