@@ -1,4 +1,5 @@
 import { SITE_URL } from "@/lib/site";
+import Icone from "@/components/Icone";
 
 /**
  * « Ajouter à mon agenda » : abonnement par adresse à un calendrier
@@ -14,6 +15,7 @@ export default function AjouterAgenda({ chemin, texte }: { chemin: string; texte
       <p className="text-[15px] font-semibold text-texte">{texte}</p>
       <div className="mt-2.5 flex flex-wrap gap-2">
         <a href={webcal} className="puce">
+          <Icone nom="agenda" taille={18} />
           Ajouter à mon agenda
         </a>
         <a

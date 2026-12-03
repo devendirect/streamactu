@@ -32,7 +32,7 @@ export default function PartagerResultat({ texte }: Props) {
 
   return (
     <button type="button" onClick={partager} className="btn-blanc w-full justify-center">
-      <Icone nom={copie ? "coche" : "externe"} taille={20} />
+      <Icone nom={copie ? "coche" : "partager"} taille={20} />
       {copie ? "Copié dans le presse-papiers" : "Partager le résultat"}
     </button>
   );

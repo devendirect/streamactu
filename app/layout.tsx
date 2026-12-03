@@ -151,6 +151,7 @@ export default function RootLayout({
             { href: "/genre/policier", label: "Genres", icone: "grille" },
             ...(ACTU_PUBLIEE ? [{ href: "/actu", label: "Actu", icone: "actu" as const }] : []),
             { href: "/guides", label: "Guides", icone: "livre" },
+            { href: "/lieux-de-tournage", label: "Lieux de tournage", icone: "carte" },
           ]}
           plaisir={[
             { href: "/jeux", label: "Jeux", icone: "jeu" },
