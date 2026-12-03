@@ -1,5 +1,5 @@
 import { convaincseMoiStream } from "@/lib/anthropic";
-import { getCached, setCached, streamFromCache } from "@/lib/pitch-cache";
+import { enregistrerPitch, lirePitch, streamFromCache } from "@/lib/pitch-cache";
 import { checkRateLimit, getIp, plafondIAAtteint } from "@/lib/rate-limit";
 import { getDetailFilm, getDetailSerie } from "@/lib/tmdb";
 import { idDepuisSlug } from "@/lib/utils";
@@ -55,7 +55,8 @@ export async function POST(request: Request) {
   // Clé par type + id : les ids TMDB films et séries se chevauchent, et
   // toutes les variantes de slug d'un même contenu partagent le cache
   const cle = `${type}:${id}`;
-  const cached = getCached(cle);
+  // Mémoire puis base (30 jours) ; base injoignable → comme absent
+  const cached = await lirePitch(cle);
   // Plafond global du jour : un pitch déjà en cache ne coûte rien et reste servi
   if (!cached && plafondIAAtteint("convaincs")) {
     return new Response("Convaincs-moi fait une pause pour aujourd'hui : trop de demandes. Réessayez demain.", {
@@ -64,7 +65,7 @@ export async function POST(request: Request) {
   }
   const stream = cached
     ? streamFromCache(cached)
-    : convaincseMoiStream(params, (texte) => setCached(cle, texte));
+    : convaincseMoiStream(params, (texte) => void enregistrerPitch(cle, texte));
 
   return new Response(stream, {
     headers: {
