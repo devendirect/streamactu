@@ -48,11 +48,19 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   const description = descriptionFiche(film);
   const titre = titreFiche(film.titre, "film");
+  // Donnée propre au site : la fiche reste indexée même sans plateforme (lib/seo.ts)
+  const donneePropre = !!(
+    visaFilm(film) ||
+    entreesFilm(film) ||
+    sortieSalleFilm(film, null) ||
+    tournagesParis(film) ||
+    regionsDeTournage("film", film.id).length
+  );
   return {
     title: titreMeta(titre),
     description,
     alternates: { canonical: `/film/${film.slug}` },
-    ...(fichePauvre(film) ? { robots: { index: false, follow: true } } : {}),
+    ...(fichePauvre(film, donneePropre) ? { robots: { index: false, follow: true } } : {}),
     openGraph: {
       ...OG_BASE,
       type: "video.movie",

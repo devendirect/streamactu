@@ -65,15 +65,36 @@ function annonceEpisodes(contenu: Serie | Film, aujourdhui: string): string {
   return phraseCalendrier(cal, PLATEFORME_PAR_ID[cal.plateforme].nom).split(". ")[0].replace(/\.?$/, ". ");
 }
 
+/** Une sortie de moins de 60 jours peut ne pas encore avoir sa plateforme chez TMDB */
+const DELAI_PLATEFORME_JOURS = 60;
+
 /**
- * Fiche sans rien à montrer : ni résumé en français, ni plateforme en France,
- * ni vote. La route rend n'importe quel identifiant TMDB (liens de la
- * recherche), y compris des entrées annexes presque vides — « Locker Diaries:
- * Coven Academy », mini-série verticale homonyme de « Sorcières Academy ».
- * Accessible, mais pas indexée.
+ * Fiche accessible mais pas indexée (`noindex, follow`) :
+ * - fiche vide : ni résumé en français, ni plateforme en France, ni vote. La
+ *   route rend n'importe quel identifiant TMDB (liens de la recherche), y
+ *   compris des entrées annexes presque vides — « Locker Diaries: Coven
+ *   Academy », mini-série verticale homonyme de « Sorcières Academy » ;
+ * - titre sur aucune plateforme d'abonnement en France, sauf s'il sort ou est
+ *   sorti il y a moins de 60 jours, si c'est une série en cours de diffusion
+ *   (annonces et prochaines sorties), ou si la fiche a une donnée propre au
+ *   site (`donneePropre` : visa, entrées, sortie en salle ou budget du CNC,
+ *   tournage en France ou à Paris) — Un p'tit truc en plus, Parasite, Flow
+ *   n'ont aucune plateforme d'abonnement et restent indexés. Un site de streaming français n'a rien à
+ *   en dire, et Google refusait ces pages (diagnostic d'indexation du
+ *   2026-12-03, docs/seo-geo/diagnostic-indexation-2026-12-03.md). GA4 sur
+ *   90 jours : aucune fiche qui amène des visites n'est dans ce cas.
  */
-export function fichePauvre(contenu: Serie | Film): boolean {
-  return !contenu.synopsis?.trim() && !(contenu.dispo ?? []).length && contenu.nbVotes === 0;
+export function fichePauvre(contenu: Serie | Film, donneePropre = false, aujourdhui: Date = new Date()): boolean {
+  const sansPlateforme = !(contenu.dispo ?? []).length;
+  if (!contenu.synopsis?.trim() && sansPlateforme && contenu.nbVotes === 0) return true;
+  if (!sansPlateforme || donneePropre) return false;
+  if (contenu.type === "serie" && contenu.episodesSaison) return false;
+  if (contenu.dateSortie) {
+    const limite = new Date(aujourdhui);
+    limite.setUTCDate(limite.getUTCDate() - DELAI_PLATEFORME_JOURS);
+    if (contenu.dateSortie >= toISO(limite)) return false;
+  }
+  return true;
 }
 
 /**
