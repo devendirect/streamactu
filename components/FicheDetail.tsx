@@ -341,11 +341,9 @@ export default function FicheDetail({
             )}
           </p>
 
-          {contenu.synopsis && (
-            <p className="mt-3.5 line-clamp-3 max-w-[58ch] text-[clamp(15.5px,1.2vw,17px)] leading-[1.6] text-[#E2E2E6]">
-              {contenu.synopsis}
-            </p>
-          )}
+          {/* Pas de synopsis ici : il est dans « À propos ». Affiché deux fois, c'était le
+              seul texte long de la fiche, et c'est celui de TMDB (diagnostic d'indexation du
+              2026-12-03, docs/seo-geo/diagnostic-indexation-2026-12-03.md) */}
 
           <div className="mt-[26px] flex flex-wrap gap-2.5">
             {plateformesSuivies.map((pf) => (

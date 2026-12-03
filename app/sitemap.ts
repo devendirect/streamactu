@@ -1,7 +1,6 @@
 import type { MetadataRoute } from "next";
 import type { NouveautesParPlateforme } from "@/types";
 import {
-  getCompteJour,
   getNouveautesMois,
   getNouveautesSemaine,
   getSortiesAVenir,
@@ -12,17 +11,14 @@ import { GUIDES, MIN_GUIDES_INDEX, horodatageGuide } from "@/lib/guides";
 import { ARTICLES, EDITIONS_COURANTES, MIN_ARTICLES_INDEX, NB_PAGES_ACTU, cheminFixe, horodatageArticle } from "@/lib/actu";
 import {
   decalerSemaineISO,
-  formatDateURL,
   formatMoisURL,
   formatSemaineURL,
   getISOWeek,
-  toISO,
+  slugify,
 } from "@/lib/utils";
+import { donneesLieuxTournage } from "@/lib/lieux-tournage-donnees";
 
 const BASE = process.env.SITE_URL ?? "https://streamactu.fr";
-// En dessous de ce nombre de sorties, une page jour est jugée trop maigre
-// pour être poussée à Google
-const MIN_SORTIES_JOUR = 3;
 
 // Régénération quotidienne garantie, indépendamment des déploiements :
 // les fenêtres (30 jours, semaines, mois) doivent glisser chaque jour.
@@ -40,27 +36,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     lastModified: now,
   });
 
-  // ── 30 derniers jours — les jours creux sont écartés ──
-  // (2 appels légers par jour, cache 24h ; en cas d'échec du comptage,
-  // le jour est inclus quand même — on préfère une page maigre à un trou)
-  const jours = await Promise.all(
-    Array.from({ length: 30 }, (_, k) => {
-      const d = new Date(now);
-      d.setUTCDate(d.getUTCDate() - (k + 1));
-      return getCompteJour(toISO(d))
-        .catch(() => MIN_SORTIES_JOUR)
-        .then((compte) => ({ d, position: k + 1, compte }));
-    })
-  );
-  for (const { d, position, compte } of jours) {
-    if (compte < MIN_SORTIES_JOUR) continue;
-    entries.push({
-      url: `${BASE}/${formatDateURL(d)}`,
-      changeFrequency: "weekly",
-      priority: position <= 7 ? 0.9 : 0.7,
-      lastModified: d,
-    });
-  }
+  // ── Pages jour : plus au sitemap (diagnostic d'indexation du 2026-12-03,
+  // docs/seo-geo/diagnostic-indexation-2026-12-03.md) ──
+  // ≈ 190 mots dont 40 % communs aux autres jours, et les mêmes titres que la
+  // semaine et le mois. Elles restent en ligne, indexables et reliées depuis
+  // l'accueil et les semaines : seul le signal « page importante » disparaît.
 
   // ── 12 dernières semaines ──
   const { semaine: semCur, annee: anneeCur } = getISOWeek(now);
@@ -278,7 +258,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     });
   }
 
-  // ── Fiches des sorties récentes (4 dernières semaines) ──
+  // ── Fiches ──
+  // Seulement celles qui apportent quelque chose en plus de TMDB (diagnostic
+  // d'indexation du 2026-12-03) :
+  // - séries sorties ces 4 dernières semaines : dates des épisodes en France ;
+  // - titres tournés en France et disponibles en streaming (/lieux-de-tournage).
+  // Les films des sorties récentes n'y sont plus : synopsis, distribution et
+  // plateformes, comme partout ailleurs. Ils restent indexables, et IndexNow
+  // les envoie toujours (flux RSS).
+  const vues = new Set<string>();
   // Réutilise le cache des pages semaine ; en cas d'échec TMDB, le sitemap
   // de base reste servi.
   try {
@@ -287,10 +275,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       semaines.map((s) => getNouveautesSemaine(s.semaine, s.annee))
     );
 
-    const vues = new Set<string>();
     for (const plateformes of donnees) {
       for (const pf of plateformes) {
-        for (const contenu of [...pf.series, ...pf.films]) {
+        for (const contenu of pf.series) {
           const url = `${BASE}/${contenu.type}/${contenu.slug}`;
           if (vues.has(url)) continue;
           vues.add(url);
@@ -301,6 +288,20 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   } catch (err) {
     // TMDB indisponible — on n'ajoute pas les fiches cette fois-ci.
     console.error("[sitemap] fiches récentes indisponibles :", err instanceof Error ? err.message : err);
+  }
+
+  // Titres tournés en France, disponibles aujourd'hui (mêmes données et même
+  // cache que /lieux-de-tournage ; même adresse que les liens de cette page)
+  try {
+    const tournages = await donneesLieuxTournage();
+    for (const t of tournages?.titres ?? []) {
+      const url = `${BASE}/${t.type}/${slugify(t.titre)}-${t.id}`;
+      if (vues.has(url)) continue;
+      vues.add(url);
+      entries.push({ url, changeFrequency: "monthly", priority: 0.6 });
+    }
+  } catch (err) {
+    console.error("[sitemap] fiches des lieux de tournage indisponibles :", err instanceof Error ? err.message : err);
   }
 
   return entries;
