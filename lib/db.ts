@@ -39,7 +39,9 @@ export async function requete<T>(sql: string, valeurs: unknown[]): Promise<T[] |
   const db = reserve();
   if (!db) return null;
   try {
-    const [lignes] = await db.query<RowDataPacket[]>(sql, valeurs);
+    // Délai de la requête elle-même : une base qui accepte la connexion puis ne
+    // répond plus ne doit pas garder une connexion de la réserve indéfiniment
+    const [lignes] = await db.query<RowDataPacket[]>({ sql, values: valeurs, timeout: 5000 });
     return lignes as T[];
   } catch (err) {
     console.error("[db]", err instanceof Error ? err.message : err);

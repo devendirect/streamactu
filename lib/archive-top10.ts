@@ -4,6 +4,7 @@
  */
 
 import { requete } from "./db";
+import { requeteBornee } from "./db-borne";
 
 export interface SemaineTop10 {
   rang: number;
@@ -56,9 +57,10 @@ export function phrasesPassages(p: PassagesTop10): { principale: string; detail:
   return { principale, detail };
 }
 
-/** Passages d'une série, ou null (jamais classée, ou base indisponible) */
+/** Passages d'une série, ou null (jamais classée, ou base indisponible ou lente : la fiche s'affiche sans) */
 export async function passagesTop10Serie(id: number): Promise<PassagesTop10 | null> {
-  const lignes = await requete<SemaineTop10>(
+  const lignes = await requeteBornee<SemaineTop10>(
+    requete,
     "SELECT rang, lundi FROM top10_semaine WHERE type = 'serie' AND tmdb_id = ? ORDER BY lundi",
     [id]
   );
