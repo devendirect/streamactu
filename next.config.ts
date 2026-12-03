@@ -13,6 +13,8 @@ const nextConfig: NextConfig = {
       "./data/publiques/visas-cnc.json.br",
       "./data/publiques/tournages-paris.json.br",
       "./data/publiques/entrees-cnc.json.br",
+      "./data/publiques/sorties-cnc.json.br",
+      "./data/publiques/agrees-cnc.json.br",
       "./data/publiques/tournages-france.json.br",
     ],
     "/serie/*": ["./data/publiques/tournages-paris.json.br", "./data/publiques/tournages-france.json.br"],

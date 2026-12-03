@@ -254,7 +254,8 @@ export default function CarteTournages({ points, parRegion, titres }: Props) {
     if (etat !== "prete" || !m || montre < 0) return;
     m.setFeatureState({ source: "lieux", id: montre }, { choisi: true });
     return () => {
-      if (m.getSource("lieux")) m.setFeatureState({ source: "lieux", id: montre }, { choisi: false });
+      // En quittant la page, la carte est déjà détruite (effet de création, nettoyé avant)
+      if (carte.current === m && m.getSource("lieux")) m.setFeatureState({ source: "lieux", id: montre }, { choisi: false });
     };
   }, [etat, montre, visibles]);
 

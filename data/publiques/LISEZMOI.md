@@ -7,6 +7,8 @@ Ils ne relèvent pas de la licence MIT du code : chacun garde la licence de sa s
 |---|---|---|---|---|
 | `visas-cnc.json.br` | [Liste des visas d'exploitations cinématographiques](https://www.data.gouv.fr/datasets/6311c164ebfb165ddc828ded) | Centre national du cinéma et de l'image animée (CNC) | [Licence Ouverte v2.0 (Etalab)](https://www.etalab.gouv.fr/licence-ouverte-open-licence/) | `import-visas-cnc.mjs` |
 | `entrees-cnc.json.br` | [Films ayant réalisé plus d'un million d'entrées](https://www.data.gouv.fr/datasets/films-ayant-realise-plus-dun-million-dentrees) | CNC | [Licence Ouverte (Etalab)](https://www.etalab.gouv.fr/licence-ouverte-open-licence/) | `import-entrees-cnc.mjs` |
+| `agrees-cnc.json.br` | [Liste des films cinématographiques agréés](https://www.data.gouv.fr/datasets/liste-des-films-cinematographiques-agrees) | CNC | [Licence Ouverte (Etalab)](https://www.etalab.gouv.fr/licence-ouverte-open-licence/) | `import-agrees-cnc.mjs` |
+| `sorties-cnc.json.br` | [Liste des films en première exclusivité](https://www.data.gouv.fr/datasets/liste-des-films-en-premiere-exclusivite) | CNC / ministère de la Culture | [Licence Ouverte (Etalab)](https://www.etalab.gouv.fr/licence-ouverte-open-licence/) | `import-sorties-cnc.mjs` |
 | `tournages-france.json.br` | [Wikidata, lieu de tournage (P915)](https://www.wikidata.org/wiki/Property:P915), titres et disponibilités TMDB | Contributeurs de Wikidata | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) (lieux) | `import-tournages-france.mjs` |
 | `tournages-paris.json.br` | [Lieux de tournage à Paris](https://opendata.paris.fr/explore/dataset/lieux-de-tournage-a-paris/) | Ville de Paris | [Open Database License (ODbL) 1.0](https://opendatacommons.org/licenses/odbl/1-0/) | `import-tournages-paris.mjs` |
 
@@ -31,6 +33,24 @@ compression Brotli. Date de mise à jour de la source : voir `source.maj` dans l
 2003, Licence Ouverte). Modifications : une ligne par film et par année (titre, date de
 sortie convertie en AAAA-MM-JJ, année, entrées, nationalité) ; en-têtes et rangs retirés ;
 rangement par colonne ; compression Brotli.
+
+## Sorties en salle du CNC
+
+`sorties-cnc.json.br` est tiré du classeur Excel du CNC (une feuille par année depuis
+1996, Licence Ouverte). Modifications : une ligne par film (n° de visa, titre,
+distributeur, date de sortie convertie en AAAA-MM-JJ, label Art et essai, nombre
+d'établissements la première semaine) ; colonnes n° CNC, genre, nationalité et
+classification retirées ; espaces en trop retirés ; rangement par colonne ; compression
+Brotli.
+
+## Films agréés du CNC
+
+`agrees-cnc.json.br` est tiré du classeur Excel du CNC (une feuille par année d'agrément
+depuis 2001, Licence Ouverte). Modifications : une ligne par film (n° de visa, titre,
+réalisateur, devis arrondi à l'euro, nationalités, année d'agrément, chaînes payantes et en
+clair telles que saisies, aides SOFICA / crédit d'impôt / aide régionale réduites à des
+mots-clés) ; colonnes producteurs délégués, genre, EOF, rang, bonus parité et avance sur
+recettes retirées ; espaces en trop retirés ; rangement par colonne ; compression Brotli.
 
 ## Fond de la carte des lieux de tournage
 

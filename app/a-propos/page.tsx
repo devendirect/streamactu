@@ -141,7 +141,27 @@ export default function AProposPage() {
               >
                 films ayant dépassé le million d&apos;entrées
               </a>{" "}
-              sur une année, depuis 2003 (les autres films n&apos;ont pas de chiffre). Les lieux
+              sur une année, depuis 2003 (les autres films n&apos;ont pas de chiffre), la date de
+              sortie, le distributeur et le nombre de cinémas de la première semaine de sa{" "}
+              <a
+                href="https://www.data.gouv.fr/datasets/liste-des-films-en-premiere-exclusivite"
+                target="_blank"
+                rel="noopener noreferrer"
+                className={classeLien}
+              >
+                liste des films en première exclusivité
+              </a>{" "}
+              (films sortis depuis 1996), et le budget prévu (devis) et les pays coproducteurs de sa{" "}
+              <a
+                href="https://www.data.gouv.fr/datasets/liste-des-films-cinematographiques-agrees"
+                target="_blank"
+                rel="noopener noreferrer"
+                className={classeLien}
+              >
+                liste des films agréés
+              </a>{" "}
+              (films d&apos;initiative française agréés depuis 2001 ; le devis est le budget annoncé
+              avant le tournage, pas le coût final). Les lieux
               de tournage à Paris viennent de la base{" "}
               <a
                 href="https://opendata.paris.fr/explore/dataset/lieux-de-tournage-a-paris/"
@@ -157,8 +177,8 @@ export default function AProposPage() {
               </a>
               . Ces bases n&apos;ont pas d&apos;identifiant commun avec TMDB : un titre n&apos;est
               relié que si le titre, l&apos;année et le réalisateur (pour une série, le
-              créateur ou la société de production ; pour les entrées, la date de sortie en
-              salle) concordent. Dans le doute, rien n&apos;est
+              créateur ou la société de production ; pour les entrées et la sortie en salle, la date de
+              sortie et le numéro de visa ; pour le budget, le numéro de visa et le réalisateur) concordent. Dans le doute, rien n&apos;est
               affiché. Les adresses de tournage sont données sans numéro de rue.
             </P>
             <P>

@@ -14,6 +14,8 @@ import type { SourceTournages } from "@/lib/tournages-donnees";
 import type { RegionDeTournage } from "@/lib/lieux-tournage-donnees";
 import { formatMillions, phraseEntrees, type EntreesFrance } from "@/lib/entrees";
 import type { SourceEntrees } from "@/lib/entrees-donnees";
+import { formatDistributeur, phraseEtablissements, type SortieSalle } from "@/lib/sorties";
+import type { SourceSorties } from "@/lib/sorties-donnees";
 import { PLATEFORME_PAR_ID, plateformesDepuisFournisseurs } from "@/lib/plateformes";
 import { slugPourGenreId } from "@/lib/genres";
 import { hauteurLogo } from "@/lib/logo";
@@ -28,6 +30,8 @@ import EpisodesFiche from "@/components/fiche/EpisodesFiche";
 import BandeAnnonce from "@/components/fiche/BandeAnnonce";
 import DistributionFiche from "@/components/fiche/DistributionFiche";
 import type { SuggestionsFiche } from "@/lib/suggestions";
+import { formatDevis, phraseCoproduction, type Agrement } from "@/lib/agrees";
+import type { SourceAgrees } from "@/lib/agrees-donnees";
 import { phrasesPassages, type PassagesTop10 } from "@/lib/archive-top10";
 
 /** Au-delà, les articles les plus anciens ne sont pas listés (les guides le sont tous) */
@@ -49,6 +53,10 @@ interface FicheDetailProps {
   paris?: { tournages: TournagesParis; source: SourceTournages } | null;
   /** Entrées en salle en France (CNC, films ayant dépassé le million), si le rapprochement est sûr */
   entrees?: { entrees: EntreesFrance; source: SourceEntrees } | null;
+  /** Sortie en salle en France (CNC, films en première exclusivité depuis 1996), si le rapprochement est sûr */
+  sortieSalle?: { sortie: SortieSalle; source: SourceSorties } | null;
+  /** Devis et coproduction (CNC, films agréés depuis 2001), si le rapprochement est sûr */
+  agrement?: { agrement: Agrement; source: SourceAgrees } | null;
   /** Régions de tournage en France (Wikidata), pour le lien vers /lieux-de-tournage */
   regionsTournage?: RegionDeTournage[];
   /** Semaines passées dans le Top 10 StreamActu des séries (archive en base), si disponibles */
@@ -78,12 +86,18 @@ export default function FicheDetail({
   visa = null,
   paris = null,
   entrees = null,
+  sortieSalle = null,
+  agrement: agrementBrut = null,
   regionsTournage = [],
   top10 = null,
 }: FicheDetailProps) {
   // Lieux Wikidata : « Paris » seul est redondant avec le bloc détaillé de la Ville
   const tournageWikidata = (faits?.tournage ?? []).filter((l) => !(paris && l === "Paris"));
-  const sourcesReperes = !!(faits || visa || paris || entrees);
+  const coproduction = phraseCoproduction(agrementBrut?.agrement.nationalites ?? null);
+  const devis = agrementBrut?.agrement.devis ?? null;
+  // Agrément sans devis ni coproduction à afficher : pas de ligne, pas de source
+  const agrement = devis || coproduction ? agrementBrut : null;
+  const sourcesReperes = !!(faits || visa || paris || entrees || sortieSalle || agrement);
   // Lignes de faits du bloc Repères : celles des sources, plus le Top 10 (classement du site, sans source)
   const compositeurs = contenu.compositeurs ?? [];
   const lignesFaits = sourcesReperes || !!top10 || compositeurs.length > 0;
@@ -644,6 +658,21 @@ export default function FicheDetail({
                       </dd>
                     </div>
                   )}
+                  {sortieSalle && (
+                    <div className="grid grid-cols-[140px_minmax(0,1fr)] gap-3.5 border-t border-trait py-[13px] max-[860px]:grid-cols-[110px_minmax(0,1fr)]">
+                      <dt className="text-texte-2">Sortie en salle</dt>
+                      <dd>
+                        <span className="tabular">{formatDateFR(sortieSalle.sortie.date)}</span>
+                        {sortieSalle.sortie.distributeur && (
+                          <span className="text-texte-2"> · distribué par {formatDistributeur(sortieSalle.sortie.distributeur)}</span>
+                        )}
+                        {sortieSalle.sortie.etablissements && (
+                          <span className="tabular text-texte-2"> · {phraseEtablissements(sortieSalle.sortie.etablissements)}</span>
+                        )}
+                        {sortieSalle.sortie.artEssai && <span className="text-texte-2"> · Art et essai</span>}
+                      </dd>
+                    </div>
+                  )}
                   {entrees && (
                     <div className="grid grid-cols-[140px_minmax(0,1fr)] gap-3.5 border-t border-trait py-[13px] max-[860px]:grid-cols-[110px_minmax(0,1fr)]">
                       <dt className="text-texte-2">Box-office France</dt>
@@ -656,6 +685,24 @@ export default function FicheDetail({
                           </span>
                         )}
                       </dd>
+                    </div>
+                  )}
+                  {agrement && devis && (
+                    <div className="grid grid-cols-[140px_minmax(0,1fr)] gap-3.5 border-t border-trait py-[13px] max-[860px]:grid-cols-[110px_minmax(0,1fr)]">
+                      <dt className="text-texte-2">Budget</dt>
+                      <dd title={`${devis.toLocaleString("fr-FR")} € (devis)`}>
+                        <span className="tabular">{formatDevis(devis)}</span>
+                        <span className="text-texte-2">
+                          {" "}
+                          · budget prévu (devis agréé par le CNC en <span className="tabular">{agrement.agrement.annee}</span>), pas le coût final
+                        </span>
+                      </dd>
+                    </div>
+                  )}
+                  {agrement && coproduction && (
+                    <div className="grid grid-cols-[140px_minmax(0,1fr)] gap-3.5 border-t border-trait py-[13px] max-[860px]:grid-cols-[110px_minmax(0,1fr)]">
+                      <dt className="text-texte-2">Coproduction</dt>
+                      <dd className="tabular">{coproduction}</dd>
                     </div>
                   )}
                   {phrasesTop10 && (
@@ -694,7 +741,7 @@ export default function FicheDetail({
                 </dl>
                 {sourcesReperes && (
                   <p className="mt-2.5 text-[13.5px] text-texte-2">
-                    {[faits, visa, paris, entrees].filter(Boolean).length > 1 ? "Sources :" : "Source :"}{" "}
+                    {[faits, visa, paris, entrees, sortieSalle, agrement].filter(Boolean).length > 1 ? "Sources :" : "Source :"}{" "}
                     {[
                       faits && (
                         <a key="wd" href="https://www.wikidata.org/" target="_blank" rel="noopener noreferrer" className="underline underline-offset-[3px]">
@@ -708,6 +755,22 @@ export default function FicheDetail({
                             CNC, liste des visas d&apos;exploitation
                           </a>
                           {visa.source.maj && ` (mise à jour du ${formatDateNumerique(visa.source.maj)})`}
+                        </span>
+                      ),
+                      sortieSalle && (
+                        <span key="sorties">
+                          <a href={sortieSalle.source.page} target="_blank" rel="noopener noreferrer" className="underline underline-offset-[3px]">
+                            CNC, films en première exclusivité
+                          </a>
+                          {sortieSalle.source.maj && ` (mise à jour du ${formatDateNumerique(sortieSalle.source.maj)})`}
+                        </span>
+                      ),
+                      agrement && (
+                        <span key="agrees">
+                          <a href={agrement.source.page} target="_blank" rel="noopener noreferrer" className="underline underline-offset-[3px]">
+                            CNC, films agréés
+                          </a>
+                          {agrement.source.maj && ` (mise à jour du ${formatDateNumerique(agrement.source.maj)})`}
                         </span>
                       ),
                       entrees && (

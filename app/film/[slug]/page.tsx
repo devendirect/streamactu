@@ -11,6 +11,8 @@ import { visaFilm } from "@/lib/visas-donnees";
 import { tournagesParis } from "@/lib/tournages-donnees";
 import { regionsDeTournage } from "@/lib/lieux-tournage-donnees";
 import { entreesFilm } from "@/lib/entrees-donnees";
+import { sortieSalleFilm } from "@/lib/sorties-donnees";
+import { agrementFilm } from "@/lib/agrees-donnees";
 
 export const revalidate = 3600;
 
@@ -76,6 +78,9 @@ export default async function FilmPage({ params }: Props) {
   const visa = visaFilm(film);
   const paris = tournagesParis(film);
   const entrees = entreesFilm(film);
+  const sortieSalle = sortieSalleFilm(film, visa?.visa.numero ?? null);
+  // Agrément : par le visa (fichier des visas, ou ligne de sortie pour les films récents)
+  const agrement = agrementFilm(film, [visa?.visa.numero, sortieSalle?.sortie.visa]);
 
   return (
     <>
@@ -83,7 +88,7 @@ export default async function FilmPage({ params }: Props) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: jsonLdFiche(film) }}
       />
-      <FicheDetail contenu={film} suggestions={suggestions} faits={faits} images={images} visa={visa} paris={paris} entrees={entrees} regionsTournage={regionsDeTournage("film", film.id)} />
+      <FicheDetail contenu={film} suggestions={suggestions} faits={faits} images={images} visa={visa} paris={paris} entrees={entrees} sortieSalle={sortieSalle} agrement={agrement} regionsTournage={regionsDeTournage("film", film.id)} />
     </>
   );
 }
