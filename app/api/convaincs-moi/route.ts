@@ -58,7 +58,7 @@ export async function POST(request: Request) {
   // Mémoire puis base (30 jours) ; base injoignable → comme absent
   const cached = await lirePitch(cle);
   // Plafond global du jour : un pitch déjà en cache ne coûte rien et reste servi
-  if (!cached && plafondIAAtteint("convaincs")) {
+  if (!cached && await plafondIAAtteint("convaincs")) {
     return new Response("Convaincs-moi fait une pause pour aujourd'hui : trop de demandes. Réessayez demain.", {
       status: 429,
     });

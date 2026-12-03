@@ -4,12 +4,14 @@
  * pour ne pas repayer un appel Anthropic par fiche à chaque redémarrage.
  *
  * La base est un bonus : non configurée, injoignable ou lente → on fait comme
- * si le texte n'existait pas (nouvel appel Anthropic, cache mémoire seul).
- * Après un échec, elle est laissée de côté une minute pour ne pas faire
- * attendre chaque visiteur.
+ * si le texte n'existait pas (nouvel appel Anthropic, cache mémoire seul) ;
+ * délai et pause après échec : lib/db-borne.ts.
  */
 
 import { requete as requeteDb } from "./db";
+import { reinitialiserPauseBase, requeteBornee, type Requete } from "./db-borne";
+
+export type { Requete };
 
 interface EntreeCache {
   texte: string;
@@ -22,9 +24,6 @@ const MAX_ENTREES = 500;
 const TTL_MEMOIRE_MS = 24 * 60 * 60_000;
 // En base : la note et le casting TMDB bougent peu en un mois
 export const TTL_BASE_JOURS = 30;
-// Au-delà, on n'attend plus la base (la page n'attend pas un texte déjà payé)
-const DELAI_BASE_MS = 1500;
-const PAUSE_APRES_ECHEC_MS = 60_000;
 
 const cache = new Map<string, EntreeCache>();
 
@@ -52,34 +51,10 @@ export function setCached(cle: string, texte: string): void {
   cache.set(cle, { texte, expireAt: Date.now() + TTL_MEMOIRE_MS });
 }
 
-/** Signature de lib/db.ts `requete`, remplaçable dans les tests */
-export type Requete = <T>(sql: string, valeurs: unknown[]) => Promise<T[] | null>;
-
-let baseEnPauseJusqua = 0;
-
 /** Pour les tests */
 export function reinitialiser(): void {
   cache.clear();
-  baseEnPauseJusqua = 0;
-}
-
-/** Requête avec délai maximal ; null (et base en pause une minute) si échec ou trop lente */
-async function requeteBornee<T>(requete: Requete, sql: string, valeurs: unknown[]): Promise<T[] | null> {
-  if (Date.now() < baseEnPauseJusqua) return null;
-  let minuteur: ReturnType<typeof setTimeout> | undefined;
-  const delai = new Promise<"delai">((r) => {
-    minuteur = setTimeout(() => r("delai"), DELAI_BASE_MS);
-  });
-  try {
-    const res = await Promise.race([requete<T>(sql, valeurs).catch(() => null), delai]);
-    if (res === "delai" || res === null) {
-      baseEnPauseJusqua = Date.now() + PAUSE_APRES_ECHEC_MS;
-      return null;
-    }
-    return res;
-  } finally {
-    clearTimeout(minuteur);
-  }
+  reinitialiserPauseBase();
 }
 
 function cleBase(cle: string): [string, number] | null {

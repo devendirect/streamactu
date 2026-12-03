@@ -1,3 +1,5 @@
+import { requete as requeteDb } from "./db";
+import { requeteBornee, type Requete } from "./db-borne";
 import { PLAFONDS_IA_JOUR } from "./plafonds-ia";
 const store = new Map<string, { n: number; resetAt: number }>();
 
@@ -29,13 +31,46 @@ export function checkRateLimit(key: string, max: number, windowMs: number): bool
 
 const JOUR_MS = 24 * 60 * 60_000;
 
-// Plafonds définis dans lib/plafonds-ia.ts. Compteurs en mémoire : ils
-// repartent de zéro au redémarrage du serveur.
+// Plafonds définis dans lib/plafonds-ia.ts
 export { PLAFONDS_IA_JOUR };
 
-/** Compte un appel à l'IA ; true si le plafond du jour est déjà atteint (l'appel ne doit pas partir) */
-export function plafondIAAtteint(fonction: keyof typeof PLAFONDS_IA_JOUR): boolean {
-  return !checkRateLimit(`ia-global:${fonction}`, PLAFONDS_IA_JOUR[fonction], JOUR_MS);
+/** Jour civil à Paris, AAAA-MM-JJ : le compteur en base repart à minuit */
+export function jourParis(date = new Date()): string {
+  return new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Paris" }).format(date);
+}
+
+/**
+ * Compte un appel à l'IA ; true si le plafond du jour est déjà atteint (l'appel ne doit pas partir).
+ *
+ * Compteur du jour en base (table ia_compteur_jour), partagé par tous les
+ * processus et conservé au redémarrage. Repli si la base ne répond pas
+ * (lib/db-borne.ts) : compteur en mémoire sur 24 h glissantes, remis à zéro au
+ * redémarrage. Le compteur mémoire avance toujours, pour être à jour en cas de
+ * panne en cours de journée.
+ */
+export async function plafondIAAtteint(
+  fonction: keyof typeof PLAFONDS_IA_JOUR,
+  requete: Requete = requeteDb
+): Promise<boolean> {
+  const plafond = PLAFONDS_IA_JOUR[fonction];
+  const atteintEnMemoire = !checkRateLimit(`ia-global:${fonction}`, plafond, JOUR_MS);
+  const jour = jourParis();
+  // Deux requêtes : l'ordre suffit (deux appels simultanés lisent au pire un compte trop haut, jamais trop bas)
+  const ecrit = await requeteBornee(
+    requete,
+    "INSERT INTO ia_compteur_jour (jour, fonction, n) VALUES (?, ?, 1) ON DUPLICATE KEY UPDATE n = n + 1",
+    [jour, fonction]
+  );
+  if (!ecrit) return atteintEnMemoire;
+  const lignes = await requeteBornee<{ n: number }>(
+    requete,
+    "SELECT n FROM ia_compteur_jour WHERE jour = ? AND fonction = ?",
+    [jour, fonction]
+  );
+  const n = lignes?.[0]?.n;
+  if (typeof n !== "number") return atteintEnMemoire;
+  // Le compteur compte l'appel en cours : atteint si on dépasse le plafond
+  return n > plafond;
 }
 
 /**

@@ -48,7 +48,7 @@ export async function POST(request: Request) {
   }
 
   // Plafond global du jour : compté seulement pour une requête valide qui partirait vers l'IA
-  if (plafondIAAtteint("retrouver")) {
+  if (await plafondIAAtteint("retrouver")) {
     return new Response(
       JSON.stringify({ error: "Le Retrouveur a atteint sa limite du jour, tous visiteurs confondus. Réessayez demain." }),
       { status: 429, headers: { "Content-Type": "application/json" } }
