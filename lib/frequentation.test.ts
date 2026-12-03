@@ -20,16 +20,16 @@ describe("données", () => {
 });
 
 describe("phraseFrequentation", () => {
-  it("dernier mois connu : octobre 2026", () => {
+  it("dernier mois connu : novembre 2026", () => {
     expect(phraseFrequentation(dernierMois()!)).toBe(
-      "En octobre 2026, les salles de cinéma françaises ont enregistré 14,66 millions d'entrées, en hausse de 17,1 % sur un an (estimation du CNC)."
+      "En novembre 2026, les salles de cinéma françaises ont enregistré 13,35 millions d'entrées, en baisse de 2 % sur un an (estimation du CNC)."
     );
   });
 
   it("baisse, et meilleur mois de l'année", () => {
     expect(phraseFrequentation(m("2026-09", 8.88, -7.3))).toContain("en baisse de 7,3 % sur un an");
     expect(phraseFrequentation(FREQUENTATION_MOIS.find((x) => x.mois === "2026-08")!)).toBe(
-      "En août 2026, les salles de cinéma françaises ont enregistré 20,4 millions d'entrées, en hausse de 104,8 % sur un an, le meilleur mois de l'année (estimation du CNC)."
+      "En août 2026, les salles de cinéma françaises ont enregistré 20,41 millions d'entrées, en hausse de 104,9 % sur un an, le meilleur mois de l'année (estimation du CNC)."
     );
   });
 
