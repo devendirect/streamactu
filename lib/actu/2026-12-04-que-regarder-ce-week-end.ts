@@ -28,10 +28,10 @@ import type { Article } from "../actu";
  * - Jumpers : Disney+ le vendredi 4 (vérifié le 27/11) ; pas encore de
  *   plateforme FR sur TMDB ce matin.
  * - Bad Monkey saison 2 : mercredi 2, un épisode par semaine (vérifié le 27/11).
- * - Obsession (Curry Barker) : TMDB donne Canal+ le jeudi 3 (types 4 et 6) et
- *   Canal+ comme plateforme FR ; aucune source presse lue ne confirme
- *   (une parle de novembre, une autre du 30 décembre sans plateforme).
- *   À CONFIRMER par l'éditeur, sinon retirer la ligne.
+ * - Obsession (Curry Barker) : vérifié le 4/12. Diffusé sur Canal+ dans la nuit
+ *   du 28 au 29 novembre, à la demande pour les abonnés depuis, rediffusé le
+ *   jeudi 3 et dans la nuit du 6 au 7 décembre à 2 h 21 (jechange.fr du 1/12).
+ *   Pas une sortie de la semaine : gardé en « Et aussi », retiré du short.
  * - The Gilded Age : épisode 6 le dimanche 6 aux États-Unis, HBO Max le lundi 7.
  * - Écartés : Selling Sunset saison 10 (téléréalité), Strike saison 7 (BBC le
  *   6, date HBO Max France inconnue), Tulsa King (épisode 8 seulement).
@@ -103,7 +103,7 @@ export const ARTICLE_2026_12_04_WEEKEND: Article = {
             "[Jumpers](/film/jumpers-1327819) (Disney+, vendredi 4 décembre) : le film Pixar sorti au cinéma en mars ; Mabel transfère sa conscience dans un robot-castor pour parler aux animaux (1 h 44).",
             "[Le Journal d'un dégonflé Noël : Sauve qui peut !](/film/le-journal-d-un-degonfle-noel-sauve-qui-peut-1519780) (Disney+, vendredi 4 décembre) : la famille Heffley fuit le stress des fêtes dans un hôtel « tout compris » sur une île.",
             "[Bad Monkey](/serie/carl-hiaasen-s-bad-monkey-130853), saison 2 (Apple TV, mercredi 2 décembre) : Vince Vaughn revient, un épisode chaque mercredi jusqu'au 3 février.",
-            "[Obsession](/film/obsession-1339713) (Canal+, jeudi 3 décembre) : le film d'horreur de Curry Barker, où un jeune homme trouve un objet qui exauce les vœux ; la fille qu'il aime tombe amoureuse de lui, jusqu'à l'obsession (1 h 48).",
+            "[Obsession](/film/obsession-1339713) (Canal+, à la demande depuis le 29 novembre, rediffusion dans la nuit du 6 au 7 décembre à 2 h 21) : le film d'horreur de Curry Barker, où un jeune homme trouve un objet qui exauce les vœux ; la fille qu'il aime tombe amoureuse de lui, jusqu'à l'obsession (1 h 48).",
             "[The Gilded Age](/serie/the-gilded-age-81723), saison 4 (HBO Max) : épisode 6 le lundi 7 décembre.",
           ],
         },
