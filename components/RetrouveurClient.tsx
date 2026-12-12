@@ -217,8 +217,8 @@ export default function RetrouveurClient() {
                   {state.criteres.map(([label, valeur], i) => (
                     <div
                       key={i}
-                      className="inline-flex items-baseline gap-2 rounded-full bg-surface px-3.5 py-2 opacity-0"
-                      style={{ animation: "sa-monte 0.5s var(--ease-salle) forwards", animationDelay: `${i * 80}ms` }}
+                      className="inline-flex items-baseline gap-2 rounded-full bg-surface px-3.5 py-2"
+                      style={{ animation: "sa-monte 0.5s var(--ease-salle) both", animationDelay: `${i * 80}ms` }}
                     >
                       <span className="text-xs font-bold tracking-[0.06em] text-texte-2 uppercase">{label}</span>
                       <span className="text-sm font-semibold">{valeur}</span>
@@ -265,8 +265,8 @@ function ResultatCard({ resultat: r, idx }: { resultat: RetrouveurResultat; idx:
   const plateformes = plateformesDepuisFournisseurs(r.dispo);
   return (
     <article
-      className="flex gap-[22px] rounded-[14px] bg-linear-135 from-velours to-velours-sombre p-5 opacity-0"
-      style={{ animation: "sa-monte 0.6s var(--ease-salle) forwards", animationDelay: `${idx * 100}ms` }}
+      className="flex gap-[22px] rounded-[14px] bg-linear-135 from-velours to-velours-sombre p-5"
+      style={{ animation: "sa-monte 0.6s var(--ease-salle) both", animationDelay: `${idx * 100}ms` }}
     >
       <Link href={`/${r.type}/${r.slug}`} className="shrink-0">
         <span className="relative block h-[126px] w-[84px] overflow-hidden rounded-lg bg-velours-sombre shadow-[0_14px_24px_-12px_rgba(0,0,0,0.9)]">
