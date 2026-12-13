@@ -119,7 +119,7 @@ npm run build
 Copy-Item -Recurse public .nextstandaloneCopy-Item -Recurse .nextstatic .nextstandalone.nextRemove-Item -Recurse -Force .nextstandalone-ancien   # après le redémarrage
 ```
 
-- `NEXT_PUBLIC_GA_ID` est intégré au moment du build : il doit être défini avant `npm run build`.
+- `NEXT_PUBLIC_GA_ID`, `NEXT_PUBLIC_MATOMO_URL` et `NEXT_PUBLIC_MATOMO_SITE_ID` sont intégrés au moment du build : ils doivent être définis avant `npm run build`.
 - Sur Plesk, l'adresse `/icons/` est réservée par Apache (404) : les icônes du site sont dans `public/icones/`.
 - Revenir à la version d'avant la refonte : `git switch -c retour avant-refonte`, puis build et copie comme ci-dessus.
 

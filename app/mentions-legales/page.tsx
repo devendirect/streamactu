@@ -4,6 +4,7 @@ import { CONTACT_EMAIL, HEBERGEUR, REPO_URL } from "@/lib/site";
 import { metadonnees } from "@/lib/meta";
 import TeteLecture from "@/components/lecture/TeteLecture";
 import SommaireLecture from "@/components/lecture/SommaireLecture";
+import RefusMatomo from "@/components/RefusMatomo";
 
 export const metadata: Metadata = metadonnees(
   "Mentions légales",
@@ -159,6 +160,16 @@ export default function MentionsLegalesPage() {
               maximale : 13 mois) et les données sont conservées 14 mois. Vous pouvez retirer
               votre consentement à tout moment via le lien « Gérer les cookies » en pied de
               page : les cookies de mesure sont alors supprimés.
+            </p>
+            <p className={classeProse}>
+              <strong className="text-texte">Statistiques Matomo.</strong> Le site compte aussi
+              ses visites avec Matomo, hébergé par l&apos;éditeur, configuré selon les
+              recommandations de la CNIL pour être exempté de consentement : aucun cookie
+              n&apos;est déposé, les adresses IP sont anonymisées, les données servent
+              uniquement aux statistiques de fréquentation du site, ne sont ni croisées ni
+              transmises à des tiers, et sont conservées 13 mois au plus. Vous pouvez vous y
+              opposer :{" "}
+              <RefusMatomo className={classeLien} />
             </p>
             <p className={classeProse}>
               <strong className="text-texte">Texte saisi dans le Retrouveur.</strong> Il est

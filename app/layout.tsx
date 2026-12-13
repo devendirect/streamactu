@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { Suspense } from "react";
 import { Big_Shoulders, Onest } from "next/font/google";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -7,6 +8,7 @@ import ApercuSurvol from "@/components/ApercuSurvol";
 import Annonce from "@/components/Annonce";
 import { ACTU_PUBLIEE } from "@/lib/actu";
 import ConsentAnalytics from "@/components/ConsentAnalytics";
+import Matomo from "@/components/Matomo";
 import NeigeNoel from "@/components/noel/NeigeNoel";
 import GestionEffets from "@/components/saison/GestionEffets";
 import { CONTACT_EMAIL, ORG_ID, REPO_URL, SITE_URL } from "@/lib/site";
@@ -166,6 +168,15 @@ export default function RootLayout({
         {/* GA4 derrière consentement CNIL — inerte si NEXT_PUBLIC_GA_ID absent */}
         {process.env.NEXT_PUBLIC_GA_ID && (
           <ConsentAnalytics gaId={process.env.NEXT_PUBLIC_GA_ID} />
+        )}
+        {/* Matomo sans cookie, hors consentement — inerte si les variables sont absentes */}
+        {process.env.NEXT_PUBLIC_MATOMO_URL && process.env.NEXT_PUBLIC_MATOMO_SITE_ID && (
+          <Suspense fallback={null}>
+            <Matomo
+              url={process.env.NEXT_PUBLIC_MATOMO_URL}
+              siteId={process.env.NEXT_PUBLIC_MATOMO_SITE_ID}
+            />
+          </Suspense>
         )}
       </body>
     </html>

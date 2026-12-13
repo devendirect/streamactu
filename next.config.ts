@@ -76,13 +76,13 @@ const nextConfig: NextConfig = {
               // 'unsafe-inline' : Next écrit les données React en scripts dans la page. Testé le
               // 29/10 : avec experimental.sri et sans 'unsafe-inline', 119 scripts bloqués et
               // React cassé ; les nonces imposent un rendu dynamique de toutes les pages.
-              `script-src 'self' 'unsafe-inline' https://www.googletagmanager.com${isDev ? " 'unsafe-eval'" : ""}`,
+              `script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://stats.devendirect.com${isDev ? " 'unsafe-eval'" : ""}`,
               "style-src 'self' 'unsafe-inline'",
               "font-src 'self'",
               // blob: et data.geopf.fr : carte de /lieux-de-tournage (MapLibre, tuiles du Plan IGN)
-              "img-src 'self' https://image.tmdb.org data: blob:",
+              "img-src 'self' https://image.tmdb.org https://stats.devendirect.com data: blob:",
               "frame-src https://www.youtube-nocookie.com",
-              "connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://data.geopf.fr",
+              "connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://stats.devendirect.com https://data.geopf.fr",
               // MapLibre lance son worker depuis une URL blob:
               "worker-src 'self' blob:",
               "frame-ancestors 'none'",
