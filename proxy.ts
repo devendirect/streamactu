@@ -1,6 +1,15 @@
 import { NextResponse } from "next/server";
 import type { NextFetchEvent, NextRequest } from "next/server";
 import { cheminSansAccents } from "@/lib/url-accents";
+import { SITE_URL } from "@/lib/site";
+
+/**
+ * Adresse publique d'un chemin. Derrière nginx, request.nextUrl porte l'adresse
+ * d'écoute de Next (http://0.0.0.0:3001), pas le domaine du site.
+ */
+function adressePublique(chemin: string, request: NextRequest): URL {
+  return new URL(chemin + request.nextUrl.search, SITE_URL);
+}
 
 /**
  * Assistants IA qui lisent une page à la demande d'un utilisateur
@@ -26,7 +35,7 @@ function suivreAssistantIa(request: NextRequest, event: NextFetchEvent, httpStat
     rec: "1",
     recMode: "1",
     ua,
-    url: request.nextUrl.href,
+    url: adressePublique(request.nextUrl.pathname, request).href,
     source: "StreamActu",
   });
   if (httpStatus) params.set("http_status", String(httpStatus));
@@ -47,9 +56,7 @@ export function proxy(request: NextRequest, event: NextFetchEvent) {
   const cible = cheminSansAccents(request.nextUrl.pathname);
   suivreAssistantIa(request, event, cible ? 308 : undefined);
   if (!cible) return NextResponse.next();
-  const url = request.nextUrl.clone();
-  url.pathname = cible;
-  return NextResponse.redirect(url, 308);
+  return NextResponse.redirect(adressePublique(cible, request), 308);
 }
 
 export const config = {
