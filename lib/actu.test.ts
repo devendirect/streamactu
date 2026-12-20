@@ -25,7 +25,7 @@ const PLATEFORMES_SLUGS = new Set(PLATEFORMES.map((p) => p.slug));
 /** Routes vers lesquelles un article peut pointer (forme seulement) */
 function routeConnue(lien: string): boolean {
   const chemin = lien.split("#")[0];
-  if (["/", "/prochaines-sorties", "/actu", "/guides", "/retrouver"].includes(chemin)) return true;
+  if (["/", "/prochaines-sorties", "/sorties-cinema", "/actu", "/guides", "/retrouver"].includes(chemin)) return true;
   const [, a, b] = chemin.split("/");
   if (a === "film" || a === "serie") return /^[a-z0-9-]+-\d+$/.test(b ?? "");
   if (a === "guides" || a === "actu" || a === "genre") return Boolean(b);
