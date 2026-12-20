@@ -16,7 +16,19 @@ import type { Guide, OeuvreGuide } from "../guides";
  * making-of, X-Men '97 (hors continuité), Votre fidèle serviteur Spider-Man
  * (sans plateforme française chez TMDB au relevé).
  *
- * Révision : trimestrielle, et à chaque nouveau film ou série.
+ * Mise à jour du 2026-12-20 : VisionQuest ajoutée à la liste (diffusée du
+ * 14 octobre au 25 novembre 2026), Avengers : Doomsday ajouté « au cinéma » :
+ * sortie en salle en France le mercredi 16 décembre 2026 (TMDB, type 3 ;
+ * Disney France et Pathé, deux jours avant les États-Unis), le même jour que
+ * Dune : Troisième partie. Robert Downey Jr. y joue Fatalis (sortiraparis.com).
+ * Durée non citée : 2 h 45 chez TMDB, 2 h 31 chez Cinefil. Dates d'arrivée :
+ * achat et location à partir de 4 mois, Disney+ à partir de 9 mois (accord du
+ * 29 janvier 2025, voir le guide film-quitte-plateforme) ; aucune date
+ * annoncée par Disney au 20/12, donc « au plus tôt ».
+ *
+ * Révision : trimestrielle, et à chaque nouveau film ou série ; à l'arrivée
+ * d'Avengers : Doomsday sur Disney+ (pas avant mi-septembre 2027), retirer
+ * `auCinema`.
  */
 
 const f = (id: number, titre: string): OeuvreGuide => ({ type: "film", id, titre, repere: "" });
@@ -51,11 +63,11 @@ export const GUIDE_MARVEL_ORDRE: Guide = {
   slug: "marvel-ordre",
   titre: "Marvel dans l'ordre : films, séries et plateformes",
   description:
-    "Les films et séries Marvel dans l'ordre de sortie et dans l'ordre de l'histoire, de Iron Man à VisionQuest, avec la plateforme de chaque titre en France.",
+    "Les films et séries Marvel dans l'ordre de sortie et de l'histoire, d'Iron Man à Avengers : Doomsday, avec la plateforme de chaque titre en France.",
   chapo:
     "En France, les films et séries Marvel Studios sont sur Disney+, à l'exception des films sortis trop récemment en salle. Pour une première fois, suivez l'ordre de sortie : les 23 films de la saga de l'Infini, d'Iron Man (2008) à Spider-Man : Far From Home (2019), puis les films et séries sortis depuis, qui se suivent presque dans l'ordre de l'histoire.",
   publie: "2026-10-09",
-  misAJour: "2026-10-09",
+  misAJour: "2026-12-20",
   sections: [
     {
       titre: "La saga de l'Infini dans l'ordre de sortie",
@@ -180,6 +192,12 @@ export const GUIDE_MARVEL_ORDRE: Guide = {
               auCinema: true,
               repere: "Sorti en salle le 29 juillet 2026. Film Sony Pictures.",
             },
+            { ...s(213375, "VisionQuest"), repere: "Octobre 2026. Paul Bettany en Vision : conclut l'histoire de WandaVision et d'Agatha All Along." },
+            {
+              ...f(1003596, "Avengers : Doomsday"),
+              auCinema: true,
+              repere: "Sorti en salle le 16 décembre 2026. Les Avengers face à Fatalis, joué par Robert Downey Jr.",
+            },
           ],
         },
       ],
@@ -199,10 +217,19 @@ export const GUIDE_MARVEL_ORDRE: Guide = {
       ],
     },
     {
-      titre: "Ce qui arrive",
+      titre: "Avengers : Doomsday, quand en streaming ?",
       blocs: [
         {
-          p: "VisionQuest, avec Paul Bettany en Vision, arrive sur Disney+ le mercredi 14 octobre 2026 avec deux épisodes, puis un épisode chaque mercredi jusqu'au 25 novembre. Elle conclut l'histoire ouverte par WandaVision et poursuivie par Agatha All Along. [Avengers : Doomsday](/film/avengers-doomsday-1003596) sort au cinéma le 16 décembre 2026 ; Disney+ ne peut proposer ses films que neuf mois après la salle (voir le guide [pourquoi un film quitte une plateforme](/guides/film-quitte-plateforme)). Les nouveautés sont suivies chaque jour sur la page [Disney+](/disney-plus) et dans le [calendrier des sorties](/prochaines-sorties).",
+          p: "[Avengers : Doomsday](/film/avengers-doomsday-1003596) est sorti au cinéma en France le mercredi 16 décembre 2026, deux jours avant les États-Unis, et le même jour que [Dune : Troisième partie](/guides/dune-ordre). En France, la chronologie des médias fixe le délai avant chaque mode de diffusion (voir le guide [pourquoi un film quitte une plateforme](/guides/film-quitte-plateforme)). Pour ce film :",
+        },
+        {
+          ul: [
+            "En achat ou en location en vidéo à la demande : à partir de 4 mois, soit pas avant la mi-avril 2027.",
+            "Sur Disney+ : à partir de 9 mois, soit pas avant la mi-septembre 2027. C'est le délai accordé à Disney+ pour ses propres films par l'accord du 29 janvier 2025.",
+          ],
+        },
+        {
+          p: "Ce sont des dates au plus tôt : Disney n'a annoncé aucune date au 20 décembre 2026. En attendant, la série VisionQuest, diffusée d'octobre à novembre, est le dernier titre sorti sur Disney+. Les nouveautés sont suivies chaque jour sur la page [Disney+](/disney-plus) et dans le [calendrier des sorties](/prochaines-sorties).",
         },
       ],
     },
@@ -221,6 +248,10 @@ export const GUIDE_MARVEL_ORDRE: Guide = {
       r: "Pas pour la saga de l'Infini, qui se suit avec les seuls films. Depuis 2021, certaines séries comptent : WandaVision avant Doctor Strange in the Multiverse of Madness, Loki pour le multivers, Miss Marvel avant The Marvels.",
     },
     {
+      q: "Quand Avengers : Doomsday arrivera-t-il sur Disney+ ?",
+      r: "Pas avant la mi-septembre 2027 : sorti au cinéma en France le 16 décembre 2026, le film ne peut arriver sur Disney+ que neuf mois après. L'achat et la location en vidéo à la demande sont possibles dès quatre mois, vers la mi-avril 2027. Disney n'a pas encore annoncé de date.",
+    },
+    {
       q: "Combien de films Marvel faut-il voir avant Avengers : Endgame ?",
       r: "La saga de l'Infini compte 23 films, dont 21 sortis avant Endgame. Pour un parcours court : Iron Man, Captain America : First Avenger, Avengers, Captain America : Le Soldat de l'hiver, Les Gardiens de la Galaxie, Captain America : Civil War, Doctor Strange, Black Panther, Thor : Ragnarok, Captain Marvel, puis Infinity War et Endgame.",
     },
@@ -230,5 +261,6 @@ export const GUIDE_MARVEL_ORDRE: Guide = {
     { titre: "Mental Floss, « How to Watch the Marvel Movies and TV Shows in Order »", url: "https://mentalfloss.com/article/648285/watch-marvel-movies-in-order" },
     { titre: "KultureGeek, « VisionQuest, la prochaine série Marvel, a maintenant une date de sortie », 2026", url: "https://kulturegeek.fr/news-352028/visionquest-marvel-date-sortie" },
     { titre: "Selectra, « Disney+ : les nouveautés d'octobre 2026 »", url: "https://selectra.info/telecom/actualites/marche/disney-plus-nouveautes-octobre-2026-calendrier" },
+    { titre: "Sortiraparis, « Avengers : Doomsday sort aujourd'hui au cinéma avec Robert Downey Jr. en Fatalis », décembre 2026", url: "https://www.sortiraparis.com/en/what-to-do-in-paris/cinema-series/articles/322454-avengers-doomsday-sort-aujourd-hui-au-cinema-avec-robert-downey-jr-en-fatalis-notre-critique" },
   ],
 };
