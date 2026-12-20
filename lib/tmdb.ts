@@ -28,6 +28,7 @@ import { compositeursFilm, compositeursSerie } from "@/lib/compositeurs";
 import { candidatsFilmographie, type CreditPersonne } from "@/lib/filmographie";
 import { RESEAUX_PAR_PLATEFORME, plateformeDepuisNote, serieAnnonceeCredible } from "@/lib/calendrier";
 import { calendrierSerie, saisonADetailler, type CalendrierSaison } from "@/lib/episodes";
+import { sortieFrDansSemaine } from "@/lib/sorties-cinema";
 import { classificationFilm, dureesSerie, normaliserClassification, statutSerie } from "@/lib/faits";
 import {
   slugify,
@@ -1144,6 +1145,58 @@ export const getSortiesAVenir = unstable_cache(
     );
   },
   ["sorties-a-venir-v2"],
+  { revalidate: 21600 }
+);
+
+// ──────────────────────────────────────────────
+// Sorties en salle de la semaine en France (cache 6h)
+// Semaine de cinéma et règles de date : lib/sorties-cinema.ts. La recherche
+// par région remonte aussi des séances isolées : chaque film est relu dans
+// ses dates de sortie françaises.
+// ──────────────────────────────────────────────
+
+/** Films lus pour une semaine (une semaine compte en général 15 à 20 sorties) */
+const MAX_FILMS_SALLE = 60;
+
+export const getSortiesCinemaSemaine = unstable_cache(
+  async (debut: string, fin: string): Promise<Contenu[]> => {
+    const semaine = { debut, fin };
+    const [genresFilm, candidats] = await Promise.all([
+      getGenresFilm(),
+      (async () => {
+        const films: TMDBFilm[] = [];
+        for (let page = 1; page <= 3 && films.length < MAX_FILMS_SALLE; page++) {
+          const data = await tmdbGet<ReponseTMDB<TMDBFilm>>("/discover/movie", {
+            region: "FR",
+            with_release_type: "2|3",
+            sort_by: "popularity.desc",
+            "release_date.gte": debut,
+            "release_date.lte": fin,
+            page,
+          }, 21600);
+          films.push(...data.results);
+          if (page >= data.total_pages) break;
+        }
+        return films.slice(0, MAX_FILMS_SALLE);
+      })(),
+    ]);
+
+    const retenus = await Promise.all(
+      candidats.map(async (film) => {
+        try {
+          const rd = await tmdbGet<TMDBReleaseDates>(`/movie/${film.id}/release_dates`, {}, 21600);
+          const date = sortieFrDansSemaine(rd, semaine);
+          return date ? { ...mapFilm(film, genresFilm), dateSortie: date } : null;
+        } catch (err) {
+          console.error(`[tmdb] dates de sortie du film ${film.id} indisponibles :`, err instanceof Error ? err.message : err);
+          return null;
+        }
+      })
+    );
+    // ordre de popularité de TMDB conservé
+    return retenus.filter((c): c is Contenu & { dateSortie: string } => c !== null);
+  },
+  ["sorties-cinema-semaine"],
   { revalidate: 21600 }
 );
 
