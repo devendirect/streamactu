@@ -1,6 +1,14 @@
 import { describe, expect, it } from "vitest";
 import type { TMDBReleaseDates } from "@/types";
-import { semaineCinema, sortieFrDansSemaine } from "./sorties-cinema";
+import {
+  choisirLies,
+  ordonnerCandidats,
+  semaineCinema,
+  sortieFrDansSemaine,
+  titresDesGroupes,
+  trierSorties,
+  type LigneGroupe,
+} from "./sorties-cinema";
 
 type Date_ = { type: number; release_date: string; note?: string };
 
@@ -81,5 +89,90 @@ describe("sortieFrDansSemaine", () => {
       { type: 6, release_date: j("2026-12-20") },
     ]);
     expect(sortieFrDansSemaine(r, SEMAINE)).toBeNull();
+  });
+});
+
+describe("titresDesGroupes", () => {
+  const franchiseDune: LigneGroupe[] = [
+    { groupe: "Q18011049", oeuvre: "Q1", type: "film", tmdbId: 841 },
+    { groupe: "Q18011049", oeuvre: "Q2", type: "film", tmdbId: 438631 },
+    { groupe: "Q18011049", oeuvre: "Q3", type: "serie", tmdbId: 90228 },
+  ];
+  const univers = (n: number): LigneGroupe[] =>
+    Array.from({ length: n }, (_, i) => ({ groupe: "Q642878", oeuvre: `QM${i}`, type: "film" as const, tmdbId: 1000 + i }));
+
+  it("garde les titres d'un petit groupe", () => {
+    expect(titresDesGroupes(franchiseDune)).toEqual([
+      { type: "film", id: 841 },
+      { type: "film", id: 438631 },
+      { type: "serie", id: 90228 },
+    ]);
+  });
+
+  it("écarte un groupe trop large, mais garde le titre qu'un petit groupe ramène", () => {
+    const phase: LigneGroupe[] = [{ groupe: "Q113281347", oeuvre: "QM3", type: "film", tmdbId: 1003 }];
+    expect(titresDesGroupes([...univers(81), ...phase])).toEqual([{ type: "film", id: 1003 }]);
+  });
+
+  it("compte un élément Wikidata une fois, même avec deux identifiants TMDB", () => {
+    const doubles = univers(15).flatMap((l) => [l, { ...l, tmdbId: l.tmdbId + 5000 }]);
+    expect(titresDesGroupes(doubles)).toHaveLength(30); // 15 éléments : sous le plafond
+    expect(titresDesGroupes(univers(16))).toEqual([]);
+  });
+
+  it("retire les doublons d'un groupe à l'autre", () => {
+    const deux = [...franchiseDune, { groupe: "Q109300883", oeuvre: "Q2", type: "film" as const, tmdbId: 438631 }];
+    expect(titresDesGroupes(deux)).toHaveLength(3);
+  });
+});
+
+describe("ordonnerCandidats", () => {
+  const dune3 = { id: 1170608, dateSortie: "2026-12-16" };
+  const saga = [
+    { id: 438631, date: "2021-09-15" },
+    { id: 693134, date: "2024-02-27" },
+    { id: 1170608, date: "2026-12-15" },
+  ];
+
+  it("saga avant le film, du plus récent au plus ancien, puis séries, puis autres films", () => {
+    const univers = [
+      { type: "film" as const, id: 841 },
+      { type: "serie" as const, id: 90228 },
+      { type: "film" as const, id: 438631 },
+    ];
+    expect(ordonnerCandidats(dune3, saga, univers)).toEqual([
+      { type: "film", id: 693134, origine: "saga" },
+      { type: "film", id: 438631, origine: "saga" },
+      { type: "serie", id: 90228, origine: "univers" },
+      { type: "film", id: 841, origine: "univers" },
+    ]);
+  });
+
+  it("retire le film lui-même, la suite à venir et les dates absentes", () => {
+    const avecSuite = [...saga, { id: 1003598, date: "2027-12-15" }, { id: 5, date: "" }];
+    expect(ordonnerCandidats(dune3, avecSuite, [{ type: "film", id: 1170608 }]).map((c) => c.id)).toEqual([693134, 438631]);
+  });
+
+  it("ne confond pas un film et une série de même identifiant", () => {
+    const r = ordonnerCandidats({ id: 7, dateSortie: "2026-12-16" }, [], [{ type: "serie", id: 7 }]);
+    expect(r).toEqual([{ type: "serie", id: 7, origine: "univers" }]);
+  });
+
+  it("plafonne le nombre de candidats", () => {
+    const beaucoup = Array.from({ length: 20 }, (_, i) => ({ type: "serie" as const, id: i + 1 }));
+    expect(ordonnerCandidats(dune3, [], beaucoup, 10)).toHaveLength(10);
+  });
+});
+
+describe("choisirLies et trierSorties", () => {
+  it("garde les titres disponibles, dans l'ordre, au plus 4", () => {
+    const t = (id: number, plateformes: number[]) => ({ id, plateformes });
+    const r = choisirLies([t(1, [8]), null, t(2, []), t(3, [337]), t(4, [8]), t(5, [8]), t(6, [8])]);
+    expect(r.map((x) => x.id)).toEqual([1, 3, 4, 5]);
+  });
+
+  it("met les films liés en tête sans changer l'ordre de popularité", () => {
+    const f = (id: number, lies: number) => ({ id, lies: Array(lies).fill(0) });
+    expect(trierSorties([f(1, 0), f(2, 2), f(3, 0), f(4, 1)]).map((x) => x.id)).toEqual([2, 4, 1, 3]);
   });
 });

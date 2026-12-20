@@ -1159,7 +1159,7 @@ export const getSortiesAVenir = unstable_cache(
 const MAX_FILMS_SALLE = 60;
 
 export const getSortiesCinemaSemaine = unstable_cache(
-  async (debut: string, fin: string): Promise<Contenu[]> => {
+  async (debut: string, fin: string): Promise<(Contenu & { dateSortie: string })[]> => {
     const semaine = { debut, fin };
     const [genresFilm, candidats] = await Promise.all([
       getGenresFilm(),
@@ -1198,6 +1198,81 @@ export const getSortiesCinemaSemaine = unstable_cache(
   },
   ["sorties-cinema-semaine"],
   { revalidate: 21600 }
+);
+
+/**
+ * Saga TMDB (collection) et identifiant Wikidata d'un film, pour les titres
+ * liés des sorties cinéma (lib/sorties-cinema-donnees.ts). Cache 24 h ; une
+ * erreur : rien, le film s'affiche sans titres liés.
+ */
+export const getSagaFilm = unstable_cache(
+  async (id: number): Promise<{ saga: { id: number; date: string }[]; wikidataId: string | null }> => {
+    try {
+      const film = await tmdbGet<{
+        belongs_to_collection?: { id: number } | null;
+        external_ids?: { wikidata_id?: string | null };
+      }>(`/movie/${id}`, { append_to_response: "external_ids" }, 86400);
+      const wikidataId = film.external_ids?.wikidata_id || null;
+      if (!film.belongs_to_collection) return { saga: [], wikidataId };
+      const collection = await tmdbGet<{ parts?: { id: number; release_date?: string }[] }>(
+        `/collection/${film.belongs_to_collection.id}`,
+        {},
+        86400
+      );
+      const saga = (collection.parts ?? []).map((p) => ({ id: p.id, date: p.release_date ?? "" }));
+      return { saga, wikidataId };
+    } catch (err) {
+      console.error(`[tmdb] saga du film ${id} :`, err instanceof Error ? err.message : err);
+      return { saga: [], wikidataId: null };
+    }
+  },
+  ["saga-film"],
+  { revalidate: 86400 }
+);
+
+/** Titre lié à une sortie cinéma : de quoi l'afficher, et ses plateformes suivies en France (abonnement) */
+export interface TitreLie {
+  type: MediaType;
+  id: number;
+  titre: string;
+  slug: string;
+  poster: string | null;
+  annee: number;
+  plateformes: number[];
+}
+
+/** Un appel par titre (fiche + plateformes), cache 12 h ; une erreur : null, le titre est ignoré */
+export const getTitreLie = unstable_cache(
+  async (type: MediaType, id: number): Promise<TitreLie | null> => {
+    try {
+      const d = await tmdbGet<{
+        title?: string;
+        name?: string;
+        poster_path: string | null;
+        release_date?: string;
+        first_air_date?: string;
+        "watch/providers"?: TMDBProviders;
+      }>(`/${type === "serie" ? "tv" : "movie"}/${id}`, { append_to_response: "watch/providers" }, 43200);
+      const titre = (type === "serie" ? d.name : d.title) ?? "";
+      if (!titre) return null;
+      const date = (type === "serie" ? d.first_air_date : d.release_date) || "";
+      const noms = d["watch/providers"]?.results?.FR?.flatrate?.map((p) => p.provider_name) ?? [];
+      return {
+        type,
+        id,
+        titre,
+        slug: `${slugify(titre)}-${id}`,
+        poster: posterUrl(d.poster_path, "w185"),
+        annee: date ? Number(date.slice(0, 4)) : 0,
+        plateformes: plateformesDepuisFournisseurs(noms).map((p) => p.id),
+      };
+    } catch (err) {
+      console.error(`[tmdb] titre lié ${type}/${id} :`, err instanceof Error ? err.message : err);
+      return null;
+    }
+  },
+  ["titre-lie"],
+  { revalidate: 43200 }
 );
 
 // ──────────────────────────────────────────────

@@ -72,3 +72,103 @@ export function sortieFrDansSemaine(rd: TMDBReleaseDates, semaine: SemaineCinema
     .sort();
   return dansLaSemaine[0] ?? null;
 }
+
+// ──────────────────────────────────────────────
+// Titres liés en streaming (groupe 2)
+// Sources : la saga TMDB du film (collection), puis les groupes Wikidata du
+// film (franchise P8345, série d'œuvres P179) qui comptent au plus
+// MAX_TITRES_GROUPE titres avec un identifiant TMDB : la franchise Dune
+// (7 titres) relie Dune 3 à Dune : Prophecy ; l'univers Marvel (81 titres) est
+// écarté, la « Phase 6 » (7 titres) gardée. Rapprochement par identifiant TMDB
+// seulement, jamais par titre.
+// ──────────────────────────────────────────────
+
+/** Au-delà, un groupe Wikidata est trop large pour dire « lié » (univers Marvel : 81) */
+export const MAX_TITRES_GROUPE = 15;
+/** Titres liés affichés par film */
+export const MAX_LIES = 4;
+/** Titres dont on lit la disponibilité, par film (un appel TMDB chacun) */
+export const MAX_CANDIDATS = 10;
+
+export type TypeTitre = "film" | "serie";
+
+export interface RefTitre {
+  type: TypeTitre;
+  id: number;
+}
+
+export interface Candidat extends RefTitre {
+  origine: "saga" | "univers";
+}
+
+/** Ligne de la requête SPARQL : un titre d'un groupe, avec son identifiant TMDB */
+export interface LigneGroupe {
+  groupe: string;
+  /** Élément Wikidata du titre (deux identifiants TMDB pour un même titre comptent une fois) */
+  oeuvre: string;
+  type: TypeTitre;
+  tmdbId: number;
+}
+
+/**
+ * Titres des groupes assez petits pour être « liés ». Un groupe trop large est
+ * écarté entier, même si un de ses titres est aussi dans un petit groupe :
+ * celui-ci le ramène alors de lui-même.
+ */
+export function titresDesGroupes(lignes: LigneGroupe[], max = MAX_TITRES_GROUPE): RefTitre[] {
+  const oeuvresParGroupe = new Map<string, Set<string>>();
+  for (const l of lignes) {
+    const s = oeuvresParGroupe.get(l.groupe) ?? new Set<string>();
+    s.add(l.oeuvre);
+    oeuvresParGroupe.set(l.groupe, s);
+  }
+  const vus = new Set<string>();
+  const titres: RefTitre[] = [];
+  for (const l of lignes) {
+    if ((oeuvresParGroupe.get(l.groupe)?.size ?? 0) > max) continue;
+    const cle = `${l.type}-${l.tmdbId}`;
+    if (vus.has(cle)) continue;
+    vus.add(cle);
+    titres.push({ type: l.type, id: l.tmdbId });
+  }
+  return titres;
+}
+
+/**
+ * Titres à examiner pour un film, dans l'ordre d'affichage voulu :
+ * 1. la saga TMDB, films sortis avant lui, du plus récent au plus ancien ;
+ * 2. les séries des groupes Wikidata ;
+ * 3. les autres films des groupes Wikidata.
+ * Le film lui-même et les doublons sont retirés ; MAX_CANDIDATS au plus.
+ */
+export function ordonnerCandidats(
+  film: { id: number; dateSortie: string },
+  saga: { id: number; date: string }[],
+  univers: RefTitre[],
+  max = MAX_CANDIDATS
+): Candidat[] {
+  const vus = new Set<string>([`film-${film.id}`]);
+  const garder = (c: Candidat) => {
+    const cle = `${c.type}-${c.id}`;
+    if (vus.has(cle)) return false;
+    vus.add(cle);
+    return true;
+  };
+  const deLaSaga = saga
+    .filter((p) => p.date && p.date < film.dateSortie)
+    .sort((a, b) => b.date.localeCompare(a.date))
+    .map((p): Candidat => ({ type: "film", id: p.id, origine: "saga" }));
+  const series = univers.filter((t) => t.type === "serie").map((t): Candidat => ({ ...t, origine: "univers" }));
+  const films = univers.filter((t) => t.type === "film").map((t): Candidat => ({ ...t, origine: "univers" }));
+  return [...deLaSaga, ...series, ...films].filter(garder).slice(0, max);
+}
+
+/** Les MAX_LIES premiers candidats disponibles en streaming en France, dans l'ordre reçu */
+export function choisirLies<T extends { plateformes: number[] }>(detailles: (T | null)[], max = MAX_LIES): T[] {
+  return detailles.filter((t): t is T => t !== null && t.plateformes.length > 0).slice(0, max);
+}
+
+/** Films avec des titres liés d'abord, l'ordre d'origine (popularité) conservé dans chaque groupe */
+export function trierSorties<T extends { lies: unknown[] }>(films: T[]): T[] {
+  return [...films.filter((f) => f.lies.length > 0), ...films.filter((f) => f.lies.length === 0)];
+}

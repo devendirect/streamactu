@@ -9,6 +9,7 @@
  */
 
 import { unstable_cache } from "next/cache";
+import type { LigneGroupe } from "./sorties-cinema";
 
 const API = "https://www.wikidata.org/w/api.php";
 // Wikimedia demande un User-Agent qui identifie le client et un moyen de contact
@@ -302,5 +303,83 @@ export async function getFaitsWikidata(
   } catch (err) {
     console.error(`[wikidata] ${depart ?? "-"} (TMDB ${type} ${tmdbId}) :`, err);
     return null;
+  }
+}
+
+// ──────────────────────────────────────────────
+// Groupes d'un film (sorties cinéma, plan-sorties-cinema.md groupe 2) :
+// franchise (P8345) et série d'œuvres (P179), avec les titres de chaque
+// groupe qui ont un identifiant TMDB. Le tri des groupes trop larges est fait
+// par lib/sorties-cinema.ts (titresDesGroupes).
+// ──────────────────────────────────────────────
+
+const SPARQL = "https://query.wikidata.org/sparql";
+const PROPRIETES_GROUPE = ["P8345", "P179"];
+
+/** Groupes d'un élément (franchise, série d'œuvres), sans doublon */
+export function groupesDeclares(claims: Declarations): string[] {
+  return [...new Set(PROPRIETES_GROUPE.flatMap((p) => valeurs(claims, p).map(idEntite)).filter((q): q is string => !!q))];
+}
+
+interface LigneSparql {
+  groupe: { value: string };
+  oeuvre: { value: string };
+  film?: { value: string };
+  serie?: { value: string };
+}
+
+const qDepuisUri = (uri: string) => uri.slice(uri.lastIndexOf("/") + 1);
+
+/** Lignes SPARQL → une ligne par identifiant TMDB valide */
+export function lignesGroupes(bindings: LigneSparql[]): LigneGroupe[] {
+  return bindings.flatMap((b) => {
+    const base = { groupe: qDepuisUri(b.groupe.value), oeuvre: qDepuisUri(b.oeuvre.value) };
+    const lignes: LigneGroupe[] = [];
+    if (b.film && /^\d+$/.test(b.film.value)) lignes.push({ ...base, type: "film", tmdbId: Number(b.film.value) });
+    if (b.serie && /^\d+$/.test(b.serie.value)) lignes.push({ ...base, type: "serie", tmdbId: Number(b.serie.value) });
+    return lignes;
+  });
+}
+
+const groupesEnCache = unstable_cache(
+  async (qid: string, tmdbId: number): Promise<LigneGroupe[]> => {
+    const claims = await declarations(qid);
+    // Rien de sûr si l'élément ne porte pas cet identifiant TMDB de film
+    if (identiteTmdb(claims, "film", tmdbId) !== "confirme") return [];
+    const groupes = groupesDeclares(claims).filter((q) => /^Q\d+$/.test(q));
+    if (groupes.length === 0) return [];
+    const requete = `SELECT DISTINCT ?groupe ?oeuvre ?film ?serie WHERE {
+  VALUES ?groupe { ${groupes.map((q) => `wd:${q}`).join(" ")} }
+  { ?oeuvre wdt:P8345 ?groupe } UNION { ?oeuvre wdt:P179 ?groupe }
+  OPTIONAL { ?oeuvre wdt:P4947 ?film }
+  OPTIONAL { ?oeuvre wdt:P4983 ?serie }
+  FILTER(BOUND(?film) || BOUND(?serie))
+} LIMIT 1000`;
+    const url = new URL(SPARQL);
+    url.searchParams.set("query", requete);
+    const res = await fetch(url, {
+      headers: { "User-Agent": USER_AGENT, Accept: "application/sparql-results+json" },
+      signal: AbortSignal.timeout(10000),
+    });
+    if (!res.ok) throw new Error(`Wikidata SPARQL ${res.status}`);
+    const json = (await res.json()) as { results: { bindings: LigneSparql[] } };
+    return lignesGroupes(json.results.bindings);
+  },
+  ["groupes-wikidata-v1"],
+  { revalidate: 604800 }
+);
+
+/**
+ * Titres des groupes Wikidata d'un film, ou [] (identifiant absent ou non
+ * confirmé, aucun groupe, Wikidata en panne). Pas de recherche de repli par
+ * identifiant TMDB ici : sans élément sûr, pas de lien.
+ */
+export async function getGroupesWikidata(qid: string | null | undefined, tmdbId: number): Promise<LigneGroupe[]> {
+  if (!qid || !/^Q\d+$/.test(qid)) return [];
+  try {
+    return await groupesEnCache(qid, tmdbId);
+  } catch (err) {
+    console.error(`[wikidata] groupes de ${qid} (TMDB film ${tmdbId}) :`, err);
+    return [];
   }
 }

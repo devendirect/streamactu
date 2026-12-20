@@ -9,6 +9,8 @@ import {
   extraireFaits,
   faitsVides,
   identiteTmdb,
+  groupesDeclares,
+  lignesGroupes,
   lienBnf,
   phraseOeuvreSource,
 } from "./wikidata";
@@ -148,5 +150,30 @@ describe("œuvres adaptées", () => {
     expect(
       phraseOeuvreSource({ libelle: "Les Enfants de la Résistance", auteurs: ["Vincent Dugomier", "Benoît Ers"], annee: null, bnf: null })
     ).toBe("Les Enfants de la Résistance, de Vincent Dugomier et Benoît Ers");
+  });
+});
+
+describe("groupes d'un film (sorties cinéma)", () => {
+  const entite = (id: string) => ({ mainsnak: { datavalue: { value: { id } } } });
+
+  it("lit la franchise et la série d'œuvres, sans doublon ni déclaration obsolète", () => {
+    const claims: Declarations = {
+      P8345: [entite("Q642878")],
+      P179: [entite("Q642878"), entite("Q20021634"), { ...entite("Q1"), rank: "deprecated" }],
+    };
+    expect(groupesDeclares(claims)).toEqual(["Q642878", "Q20021634"]);
+  });
+
+  it("transforme les lignes SPARQL, une par identifiant TMDB valide", () => {
+    const uri = (q: string) => ({ value: `http://www.wikidata.org/entity/${q}` });
+    expect(
+      lignesGroupes([
+        { groupe: uri("Q18011049"), oeuvre: uri("Q64969653"), serie: { value: "90228" } },
+        { groupe: uri("Q18011049"), oeuvre: uri("Q2"), film: { value: "438631" }, serie: { value: "abc" } },
+      ])
+    ).toEqual([
+      { groupe: "Q18011049", oeuvre: "Q64969653", type: "serie", tmdbId: 90228 },
+      { groupe: "Q18011049", oeuvre: "Q2", type: "film", tmdbId: 438631 },
+    ]);
   });
 });
