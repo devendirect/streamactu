@@ -166,9 +166,19 @@ describe("ordonnerCandidats", () => {
 
 describe("choisirLies et trierSorties", () => {
   it("garde les titres disponibles, dans l'ordre, au plus 4", () => {
-    const t = (id: number, plateformes: number[]) => ({ id, plateformes });
+    const t = (id: number, plateformes: number[]) => ({ id, type: "film", plateformes });
     const r = choisirLies([t(1, [8]), null, t(2, []), t(3, [337]), t(4, [8]), t(5, [8]), t(6, [8])]);
     expect(r.map((x) => x.id)).toEqual([1, 3, 4, 5]);
+  });
+
+  it("réserve la dernière place à une série disponible", () => {
+    const t = (id: number, type: string, plateformes: number[] = [337]) => ({ id, type, plateformes });
+    const saga = [t(1, "film"), t(2, "film"), t(3, "film"), t(4, "film")];
+    expect(choisirLies([...saga, t(5, "serie", []), t(6, "serie"), t(7, "film")]).map((x) => x.id)).toEqual([1, 2, 3, 6]);
+    // série déjà dans les places : rien ne change
+    expect(choisirLies([t(1, "film"), t(6, "serie"), t(2, "film"), t(3, "film"), t(4, "film")]).map((x) => x.id)).toEqual([1, 6, 2, 3]);
+    // moins de 4 titres disponibles : la série est déjà dans la liste
+    expect(choisirLies([t(1, "film"), t(6, "serie")]).map((x) => x.id)).toEqual([1, 6]);
   });
 
   it("met les films liés en tête sans changer l'ordre de popularité", () => {

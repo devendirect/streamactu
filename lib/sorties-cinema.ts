@@ -163,9 +163,19 @@ export function ordonnerCandidats(
   return [...deLaSaga, ...series, ...films].filter(garder).slice(0, max);
 }
 
-/** Les MAX_LIES premiers candidats disponibles en streaming en France, dans l'ordre reçu */
-export function choisirLies<T extends { plateformes: number[] }>(detailles: (T | null)[], max = MAX_LIES): T[] {
-  return detailles.filter((t): t is T => t !== null && t.plateformes.length > 0).slice(0, max);
+/**
+ * Les MAX_LIES premiers candidats disponibles en streaming en France, dans
+ * l'ordre reçu. Une place est réservée à une série (décision du 2026-12-20) :
+ * si aucune n'entre dans les premières places alors qu'il y en a une de
+ * disponible, elle prend la dernière (Doomsday : VisionQuest à la place du
+ * premier Avengers, le plus ancien de la saga).
+ */
+export function choisirLies<T extends { type: string; plateformes: number[] }>(detailles: (T | null)[], max = MAX_LIES): T[] {
+  const dispo = detailles.filter((t): t is T => t !== null && t.plateformes.length > 0);
+  const choisis = dispo.slice(0, max);
+  const serie = dispo.find((t) => t.type === "serie");
+  if (serie && max > 0 && !choisis.includes(serie)) choisis[choisis.length - 1] = serie;
+  return choisis;
 }
 
 /** Films avec des titres liés d'abord, l'ordre d'origine (popularité) conservé dans chaque groupe */

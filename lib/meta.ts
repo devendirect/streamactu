@@ -434,6 +434,15 @@ export function metaTop(type: "serie" | "film", periode: PeriodeTop, contenus: C
   };
 }
 
+/** Sorties cinéma de la semaine (/sorties-cinema), plan-sorties-cinema.md */
+export function metaSortiesCinema(): TitreDescription {
+  return {
+    titre: "Sorties cinéma de la semaine et que revoir en streaming",
+    description:
+      "Les films qui sortent au cinéma en France cette semaine et, pour chacun, les films et séries de la même saga à revoir avant en streaming.",
+  };
+}
+
 export function metaProchainesSorties(): TitreDescription {
   return {
     titre: "Prochaines sorties streaming : les 4 semaines à venir",

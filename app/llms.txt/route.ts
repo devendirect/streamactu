@@ -61,6 +61,7 @@ ${recapsAnnuels}
 
 - [Accueil](${SITE_URL}/) : les sorties du jour, plateforme par plateforme
 - [Prochaines sorties](${SITE_URL}/prochaines-sorties) : le calendrier des sorties à venir
+- [Sorties cinéma de la semaine](${SITE_URL}/sorties-cinema) : les films qui sortent en salle en France du mercredi au mardi, et pour chacun les films et séries de la même saga à revoir en streaming
 - [Lieux de tournage en France](${SITE_URL}/lieux-de-tournage) : les films et séries disponibles en streaming, classés par région et par ville de tournage (Wikidata)
 - [Retrouveur](${SITE_URL}/retrouver) : retrouver un film ou une série à partir d'une description (IA)
 - [Sitemap](${SITE_URL}/sitemap.xml) : toutes les fiches films et séries

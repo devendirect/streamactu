@@ -77,6 +77,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.8,
     lastModified: now,
   });
+  // Sorties en salle de la semaine (change chaque mercredi)
+  entries.push({
+    url: `${BASE}/sorties-cinema`,
+    changeFrequency: "weekly",
+    priority: 0.7,
+  });
 
   // ── Tops (3 derniers mois révolus + année en cours) ──
   for (let i = 1; i <= 3; i++) {

@@ -29,6 +29,7 @@ export default function Footer() {
       liens: [
         { href: "/", label: "Accueil" },
         { href: "/prochaines-sorties", label: "À venir" },
+        { href: "/sorties-cinema", label: "Au cinéma" },
         { href: "/recherche", label: "Recherche" },
         { href: "/ma-liste", label: "Ma liste" },
       ],

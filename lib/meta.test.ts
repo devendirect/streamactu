@@ -15,6 +15,7 @@ import {
   metaMois,
   metaMoisPlateforme,
   metaProchainesSorties,
+  metaSortiesCinema,
   metaProchainesSortiesPlateforme,
   metaSemaine,
   metaSeriesOuFilms,
@@ -107,6 +108,7 @@ describe("longueurs de chaque gabarit", () => {
   it("accueil, prochaines sorties", () => {
     verifier("accueil", metaAccueil());
     verifier("prochaines sorties", metaProchainesSorties());
+    verifier("sorties cinéma", metaSortiesCinema());
   });
 
   it("pages plateforme", () => {

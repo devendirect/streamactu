@@ -74,6 +74,7 @@ export default async function ProchainesSortiesPage() {
           ]}
           liens={[
             { href: "/", label: "Les sorties du jour" },
+            { href: "/sorties-cinema", label: "Les sorties cinéma de la semaine" },
             { href: "/guides/choisir-plateforme", label: "Quelle plateforme choisir" },
             ...(frequentation ? [{ href: frequentation.source, label: "Fréquentation des salles (CNC)" }] : []),
           ]}

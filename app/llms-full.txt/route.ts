@@ -77,6 +77,7 @@ ${PLATEFORMES.map((pf) => `- [Nouveautés ${pf.nom} ${annee}](${SITE_URL}/${pf.s
 
 - [Sitemap](${SITE_URL}/sitemap.xml) : toutes les fiches films et séries
 - [Flux RSS](${SITE_URL}/flux.xml) : les nouveautés des 7 derniers jours
+- [Sorties cinéma de la semaine](${SITE_URL}/sorties-cinema) : les films qui sortent en salle en France du mercredi au mardi (dates françaises de TMDB, sans avant-premières, séances isolées ni ressorties) ; pour chacun, jusqu'à 4 films et séries de la même saga (TMDB) ou du même univers (Wikidata, groupes de 15 titres au plus) disponibles en streaming par abonnement en France
 - [Lieux de tournage en France](${SITE_URL}/lieux-de-tournage) : films et séries disponibles en streaming tournés en France, par région et par ville (Paris, Marseille, Nice, Lyon…), outre-mer compris, avec une carte (fond Plan IGN), les villes les plus filmées et l'origine des titres (productions françaises ou tournages étrangers, surtout américains) ; lieux tirés de Wikidata, plateformes relues chaque jour
 - [Calendrier des sorties](${SITE_URL}/calendrier/prochaines-sorties.ics) : les sorties à venir au format iCalendar, à ajouter à son agenda ; une adresse par plateforme (${SITE_URL}/calendrier/netflix.ics, …)
 - [À propos](${SITE_URL}/a-propos) : éditeur, sources, méthode de classement, limites, financement
