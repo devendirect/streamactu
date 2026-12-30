@@ -26,19 +26,6 @@ import type { Article } from "../actu";
  *   semaine jusqu'au 16/04 (actuanews.fr d'après la bande-annonce HBO Max
  *   France, sortiraparis.com). TMDB donne aussi Canal+ en France : non repris.
  *
- * Vérifications de l'éditeur du 30/12 (sources officielles) :
- * - Hit Point le 11/01 : calendrier officiel Canal+.
- * - Le Jumeau le 1er/01, 6 épisodes : Netflix (about.netflix.com). La fiche
- *   du site dit encore « The Twin » (titre TMDB).
- * - La Femme la plus riche du monde le 29/01 et Des grandes personnes le
- *   14/01 : calendrier Netflix publié par Canal+. Des grandes personnes =
- *   Grown Ups sur TMDB (8 épisodes le 14/01).
- * - She's Fine le 27/01 : fiche Apple TV (TMDB dit 26/01, date américaine).
- * - Écartés : documentaire Manu Payet (megazap.fr seul), Bienvenue chez les
- *   Ch'tis (TF1 le 10/01, Netflix non confirmé), Le Palais des secrets
- *   (22/01 probable, non confirmé), High Potential saison 3 et The Rookie
- *   saison 9 (pas de date française), Unforgotten saison 7 et Black Snow
- *   saison 3 (dates d'origine seulement).
  */
 export const ARTICLE_2026_12_30_JANVIER: Article = {
   slug: "nouveautes-streaming-janvier-2027",
