@@ -50,7 +50,7 @@ export const ARTICLE_2026_12_30_JANVIER: Article = {
     "En janvier 2027, Netflix lance La Part du mal le 6, la saison 2 du Problème à 3 corps le 14 et le film The Take, avec Denzel Washington et Robert Pattinson, le 15. HBO Max reprend The Pitt le 8, Prime Video lance Criminal le 13, Disney+ la saison 2 d'Ahsoka le 20, et Apple TV+ ouvre l'année avec Hugh Laurie dans The Wanted Man.",
   publie: "2026-12-30",
   misAJour: "2026-12-30",
-  brouillon: true,
+  brouillon: false,
   sections: [
     // ── Netflix ──
     {
