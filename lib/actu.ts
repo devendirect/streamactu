@@ -16,6 +16,7 @@ import { ARTICLE_2026_12_04_WEEKEND } from "./actu/2026-12-04-que-regarder-ce-we
 import { ARTICLE_2026_12_11_WEEKEND } from "./actu/2026-12-11-que-regarder-ce-week-end";
 import { ARTICLE_2026_12_18_WEEKEND } from "./actu/2026-12-18-que-regarder-ce-week-end";
 import { ARTICLE_2026_12_25_WEEKEND } from "./actu/2026-12-25-que-regarder-ce-week-end";
+import { ARTICLE_2026_12_30_JANVIER } from "./actu/2026-12-30-nouveautes-streaming-janvier-2027";
 
 /**
  * Rubrique Actu (/actu/[slug]) : un article « Que regarder ce week-end »
@@ -84,6 +85,7 @@ export interface Article {
 
 /** Tous les articles, brouillons compris (tests) */
 export const TOUS_LES_ARTICLES: Article[] = [
+  ARTICLE_2026_12_30_JANVIER,
   ARTICLE_2026_12_18_WEEKEND,
   ARTICLE_2026_12_25_WEEKEND,
   ARTICLE_2026_12_11_WEEKEND,
