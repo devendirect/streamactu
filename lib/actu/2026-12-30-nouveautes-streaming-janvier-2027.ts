@@ -26,21 +26,19 @@ import type { Article } from "../actu";
  *   semaine jusqu'au 16/04 (actuanews.fr d'après la bande-annonce HBO Max
  *   France, sortiraparis.com). TMDB donne aussi Canal+ en France : non repris.
  *
- * À vérifier à la relecture :
- * - Canal+ : UNE seule source (tv.fr du 27/12) pour Hit Point le lundi 11/01 ;
- *   la série britannique est cofinancée par Canal+ (StudioCanal la vend), ce
- *   qui rend la date plausible, mais rien d'officiel lu. Documentaire Manu
- *   Payet le 19/01 à 22 h 40 : megazap.fr seul. Retirer la section si doute.
- * - La Femme la plus riche du monde sur Netflix le 29/01 : listes seulement
- *   (pas encore sur TMDB).
- * - Bienvenue chez les Ch'tis sur Netflix le 10/01 : TMDB seul.
- * - Le Jumeau (The Twin sur TMDB) : 6 épisodes le 1er janvier ; le titre
- *   français vient des listes, la fiche du site dit encore « The Twin ».
- * - Écartés : She's Fine (Apple TV+, TMDB seul), High Potential saison 3 et
- *   The Rookie saison 9 (dates américaines, diffusion française non
- *   confirmée), Unforgotten saison 7 et Black Snow saison 3 (dates TMDB
- *   d'origine, pas de date Canal+ lue), Le Palais des secrets et Des grandes
- *   personnes (dates divergentes, pas sur TMDB).
+ * Vérifications de l'éditeur du 30/12 (sources officielles) :
+ * - Hit Point le 11/01 : calendrier officiel Canal+.
+ * - Le Jumeau le 1er/01, 6 épisodes : Netflix (about.netflix.com). La fiche
+ *   du site dit encore « The Twin » (titre TMDB).
+ * - La Femme la plus riche du monde le 29/01 et Des grandes personnes le
+ *   14/01 : calendrier Netflix publié par Canal+. Des grandes personnes =
+ *   Grown Ups sur TMDB (8 épisodes le 14/01).
+ * - She's Fine le 27/01 : fiche Apple TV (TMDB dit 26/01, date américaine).
+ * - Écartés : documentaire Manu Payet (megazap.fr seul), Bienvenue chez les
+ *   Ch'tis (TF1 le 10/01, Netflix non confirmé), Le Palais des secrets
+ *   (22/01 probable, non confirmé), High Potential saison 3 et The Rookie
+ *   saison 9 (pas de date française), Unforgotten saison 7 et Black Snow
+ *   saison 3 (dates d'origine seulement).
  */
 export const ARTICLE_2026_12_30_JANVIER: Article = {
   slug: "nouveautes-streaming-janvier-2027",
@@ -95,8 +93,9 @@ export const ARTICLE_2026_12_30_JANVIER: Article = {
             "[Blue Eye Samurai](/serie/blue-eye-samurai-225180), saison 2 (mardi 19 janvier) : la série d'animation sur une guerrière en quête de vengeance dans le Japon d'Edo revient avec six épisodes.",
             "[Ginny & Georgia](/serie/ginny-georgia-117581), saison 4 (jeudi 21 janvier) : dix épisodes.",
             "[Chien 51](/film/chien-51-1266798) (jeudi 21 janvier) : le thriller d'anticipation de Cédric Jimenez, d'après le roman de Laurent Gaudé, avec Gilles Lellouche et Adèle Exarchopoulos, dans un Paris divisé en trois zones et surveillé par une intelligence artificielle (1 h 46).",
+            "[Des grandes personnes](/serie/grown-ups-342613) (jeudi 14 janvier) : mini-série irlandaise en huit épisodes, d'après le roman de Marian Keyes, sur une famille dont les secrets éclatent pendant un dîner d'anniversaire, avec Sarah Greene, Aisling Bea et Robert Sheehan.",
             "[Pax Massilia](/serie/pax-massilia-216985), saison 3 (mercredi 27 janvier) : la série policière marseillaise d'Olivier Marchal revient avec six épisodes.",
-            "[Bienvenue chez les Ch'tis](/film/bienvenue-chez-les-ch-tis-8265) (dimanche 10 janvier) : la comédie de Dany Boon avec Kad Merad.",
+            "[La Femme la plus riche du monde](/film/la-femme-la-plus-riche-du-monde-1309725) (vendredi 29 janvier) : le film de Thierry Klifa, librement inspiré de l'affaire Bettencourt, avec Isabelle Huppert, Laurent Lafitte et Marina Foïs (2 h 03).",
           ],
         },
         {
@@ -180,6 +179,7 @@ export const ARTICLE_2026_12_30_JANVIER: Article = {
         {
           ul: [
             "[Neuromancien](/serie/neuromancien-215528) (vendredi 22 janvier) : l'adaptation du roman culte de William Gibson, avec Callum Turner en hacker tombé en disgrâce et Briana Middleton en tueuse, recrutés pour voler une dynastie toute-puissante ; dix épisodes.",
+            "[She's Fine](/serie/she-s-fine-320582) (mercredi 27 janvier) : comédie en dix épisodes avec Elizabeth Banks en divorcée qui se lie d'amitié avec un célibataire endurci, avec Ted Danson et Katey Sagal.",
           ],
         },
         {
@@ -209,7 +209,7 @@ export const ARTICLE_2026_12_30_JANVIER: Article = {
       titre: "Hit Point",
       blocs: [
         {
-          p: "Série policière britannique inédite en France à partir du lundi 11 janvier, écrite par Howard Overman et coproduite par Canal+. Nick Blood, Saffron Hocking et Peter Serafinowicz mènent la distribution. Le mardi 19 janvier à 22 h 40, Canal+ diffuse aussi un documentaire inédit sur l'humoriste Manu Payet.",
+          p: "Série policière britannique inédite en France à partir du lundi 11 janvier, écrite par Howard Overman et coproduite par Canal+. Nick Blood, Saffron Hocking et Peter Serafinowicz mènent la distribution.",
         },
         {
           p: "La liste complète, complétée au fil du mois : [nouveautés Canal+ de janvier 2027](/canal-plus/janvier-2027).",
