@@ -5,6 +5,11 @@ import type { Guide } from "../guides";
  * des médias : accord du 24 janvier 2022, avenant Disney+ du 29 janvier 2025,
  * fin de l'accord Netflix à 15 mois le 31 décembre 2025, avenant sur la
  * coexploitation télé/plateforme du 25 septembre 2023 (JO du 6 octobre 2023).
+ * Revérifié le 2027-01-02 : délais inchangés (Canal+ 6, Disney+ 9, Netflix et
+ * Prime Video 17, chaînes gratuites 22 mois). Aucun nouvel accord signé pour
+ * Netflix ni Prime Video ; recours de Netflix au Conseil d'État contre l'arrêté
+ * de février 2025, sans décision connue (Selectra ; septieme-art.fr ;
+ * streaminginfos.com).
  */
 export const GUIDE_FILM_QUITTE_PLATEFORME: Guide = {
   slug: "film-quitte-plateforme",
@@ -14,7 +19,7 @@ export const GUIDE_FILM_QUITTE_PLATEFORME: Guide = {
   chapo:
     "Un film quitte une plateforme de streaming pour deux raisons principales : la licence qui lui permettait de le diffuser arrive à son terme et n'est pas renouvelée, ou les règles françaises de la chronologie des médias l'obligent à le retirer, par exemple quand une chaîne gratuite le diffuse. Les films produits par la plateforme elle-même partent beaucoup plus rarement.",
   publie: "2026-09-26",
-  misAJour: "2026-09-26",
+  misAJour: "2027-01-02",
   sections: [
     {
       titre: "Une plateforme loue la plupart de ses films",

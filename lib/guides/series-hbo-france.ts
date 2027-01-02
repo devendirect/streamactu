@@ -6,6 +6,9 @@ import type { Guide } from "../guides";
  * Pass Warner sur Prime Video le 16 mars 2023 ; lancement de Max le 11 juin
  * 2024 (accord avec Canal+) ; retour au nom HBO Max le 9 juillet 2025.
  * Disponibilité actuelle : fiche StreamActu.fr (JustWatch via TMDB) du jour.
+ * Revérifié le 2027-01-02 : offre Canal+ avec HBO Max Standard vendue jusqu'au
+ * 31 janvier 2027, engagement de 24 mois, nouveaux abonnés (ariase.com du
+ * 10/12/2026, selectra.info du 13/12/2026). À actualiser en février 2027.
  */
 export const GUIDE_SERIES_HBO_FRANCE: Guide = {
   slug: "series-hbo-france",
@@ -15,7 +18,7 @@ export const GUIDE_SERIES_HBO_FRANCE: Guide = {
   chapo:
     "En France, les séries HBO se regardent sur HBO Max, la plateforme de Warner Bros. Discovery lancée le 11 juin 2024 sous le nom de Max et rebaptisée HBO Max le 9 juillet 2025. Elle est aussi proposée en chaîne sur Prime Video. Avant elle, les séries HBO sont passées par OCS jusqu'à fin 2022, puis par Prime Video en 2023.",
   publie: "2026-09-26",
-  misAJour: "2026-09-26",
+  misAJour: "2027-01-02",
   sections: [
     {
       titre: "Aujourd'hui : HBO Max",
@@ -24,7 +27,7 @@ export const GUIDE_SERIES_HBO_FRANCE: Guide = {
           p: "HBO Max rassemble les séries HBO, récentes et anciennes, les films Warner Bros. et DC, et des programmes Discovery. Les nouvelles saisons HBO y sortent au rythme d'un épisode par semaine, en général peu après leur diffusion aux États-Unis.",
         },
         {
-          p: "On peut s'y abonner directement, ou l'ajouter à un abonnement Prime Video sous forme de chaîne. Au 26 septembre 2026, la fiche de [A Knight of the Seven Kingdoms](/serie/a-knight-of-the-seven-kingdoms-224372), la série de l'univers Game of Thrones sortie en 2026, indique ainsi deux accès : HBO Max et la chaîne HBO Max sur Prime Video. À son lancement, la plateforme était aussi incluse dans des offres Canal+ ; ces offres groupées évoluent, et le mieux est de vérifier auprès de son opérateur ou de Canal+.",
+          p: "On peut s'y abonner directement, ou l'ajouter à un abonnement Prime Video sous forme de chaîne. Au 26 septembre 2026, la fiche de [A Knight of the Seven Kingdoms](/serie/a-knight-of-the-seven-kingdoms-224372), la série de l'univers Game of Thrones sortie en 2026, indique ainsi deux accès : HBO Max et la chaîne HBO Max sur Prime Video. Canal+ la propose aussi dans certaines de ses formules : jusqu'au 31 janvier 2027, une offre réunit les chaînes Canal+ et HBO Max, avec un engagement de 24 mois et pour les nouveaux abonnés seulement. Ces offres groupées changent souvent, et l'abonnement direct reste le seul sans engagement.",
         },
         {
           p: "Les nouveautés de la plateforme sont suivies chaque jour sur la page [HBO Max](/hbo-max), avec les [nouvelles séries HBO Max](/hbo-max/series) et le [récap de l'année](/hbo-max/2026).",
@@ -86,5 +89,6 @@ export const GUIDE_SERIES_HBO_FRANCE: Guide = {
     { titre: "iGeneration, « Les séries HBO migrent sur Prime Video : The Last of Us disponible sans surcoût », janvier 2023", url: "https://www.igen.fr/services/2023/01/les-series-hbo-migrent-sur-prime-video-last-us-disponible-sans-surcout-134897" },
     { titre: "Univers Freebox, « Max (HBO) débarquera en France le 11 juin, accord particulier avec Canal+ », 7 mai 2024", url: "https://www.universfreebox.com/article/565261/canal-annonce-le-lancement-de-max-hbo-dans-ses-offres-des-le-11-juin-prochain" },
     { titre: "Journal du Geek, « Max disparaît en France, voici HBO Max », 9 juillet 2025", url: "https://www.journaldugeek.com/2025/07/09/max-disparait-en-france-voici-hbo-max/" },
+    { titre: "Ariase, « Canal+ lance une nouvelle offre avec HBO Max et prolonge sa promo La Totale », 10 décembre 2026", url: "https://www.ariase.com/streaming/actualite/canal-lance-une-nouvelle-offre-avec-hbo-max-et-prolonge-sa-promo-la-totale-juste-a-temps-pour-harry-potter" },
   ],
 };
