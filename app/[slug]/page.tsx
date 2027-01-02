@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import { anneeRecap } from "@/lib/annee-liens";
 import type { Metadata } from "next";
 import {
   getNouveautesJour,
@@ -190,7 +191,7 @@ export default async function SlugPage({ params }: Props) {
   const pf = PLATEFORME_PAR_SLUG[slug];
   if (pf) {
     const { semaine, annee } = getISOWeek(new Date());
-    const toutes = await getNouveautesSemaine(semaine, annee);
+    const [toutes, anneeRecapPf] = await Promise.all([getNouveautesSemaine(semaine, annee), anneeRecap(pf.id)]);
     let data = toutes.find((p) => p.plateforme.id === pf.id);
     let periodeLabel = `Semaine du ${formatSemaineFR(semaine, annee)}`;
     let periodeIntro = "cette semaine";
@@ -244,7 +245,7 @@ export default async function SlugPage({ params }: Props) {
             titre={`${pf.nom} en France`}
             paragraphes={CONTENU_PLATEFORME[pf.slug]?.presentation ?? []}
             liens={[
-              { href: `/${pf.slug}/${new Date().getUTCFullYear()}`, label: `Récap ${pf.nom} ${new Date().getUTCFullYear()}` },
+              { href: `/${pf.slug}/${anneeRecapPf}`, label: `Récap ${pf.nom} ${anneeRecapPf}` },
               { href: "/a-propos#methode", label: "Comment sont faites ces listes" },
               pf.slug === "hbo-max"
                 ? { href: "/guides/series-hbo-france", label: "Où regarder les séries HBO en France" }
@@ -259,7 +260,7 @@ export default async function SlugPage({ params }: Props) {
             periodeIntro={periodeIntro}
             totaux={totaux}
           />
-          <ArchivesMoisPlateforme plateforme={pf} />
+          <ArchivesMoisPlateforme plateforme={pf} annee={anneeRecapPf} />
           <MaillagePlateformes actuelle={pf.id} />
         </div>
       </>

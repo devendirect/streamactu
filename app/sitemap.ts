@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import type { NouveautesParPlateforme } from "@/types";
+import { anneeTop, recapPret } from "@/lib/annee-liens";
 import {
   getNouveautesMois,
   getNouveautesSemaine,
@@ -95,11 +96,17 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       { url: `${BASE}/top/films-${mois}`, changeFrequency: "monthly", priority: i === 1 ? 0.7 : 0.5 }
     );
   }
+  // Tops annuels : l'année précédente (recherchée toute l'année) et l'année en
+  // cours dès que son top a de quoi remplir la page (la route 404 sinon ;
+  // début janvier, il faut plusieurs semaines). Voir lib/annee-liens.ts.
   const anneeCourante = now.getUTCFullYear();
-  entries.push(
-    { url: `${BASE}/top/series-${anneeCourante}`, changeFrequency: "weekly", priority: 0.7 },
-    { url: `${BASE}/top/films-${anneeCourante}`, changeFrequency: "weekly", priority: 0.7 }
-  );
+  const [anneeSeries, anneeFilms] = await Promise.all([anneeTop("serie", now), anneeTop("film", now)]);
+  for (const [type, anneeTopType] of [["series", anneeSeries], ["films", anneeFilms]] as const) {
+    if (anneeTopType === anneeCourante) {
+      entries.push({ url: `${BASE}/top/${type}-${anneeCourante}`, changeFrequency: "weekly", priority: 0.7 });
+    }
+    entries.push({ url: `${BASE}/top/${type}-${anneeCourante - 1}`, changeFrequency: "monthly", priority: 0.6 });
+  }
 
   // ── Pages plateforme (hub + types + prochaines sorties + archives + récaps) ──
   // Les prochaines-sorties d'une plateforme sans rien d'annoncé sont exclues
@@ -192,17 +199,19 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // sur l'année précédente, dont la fenêtre de 13 mois ne couvre pas le
     // début — on omet alors une page valide du sitemap, ce qui est moins
     // coûteux que d'en déclarer une qui 404.
-    for (const annee of [anneeCourante, anneeCourante - 1]) {
+    // Année en cours : même test que la route (sorties jusqu'à aujourd'hui).
+    // Les comptes mensuels incluent les sorties annoncées plus tard dans le
+    // mois : le 2/01/2027, ils déclaraient /apple-tv-plus/2027, qui répondait 404.
+    if (await recapPret(pf.id, anneeCourante)) {
+      entries.push({ url: `${BASE}/${pf.slug}/${anneeCourante}`, changeFrequency: "weekly", priority: 0.6 });
+    }
+    for (const annee of [anneeCourante - 1]) {
       const comptes = moisArchives
         .filter((e) => e.annee === annee)
         .map((e) => compteMois(e, pf.id));
       const connu = comptes.some((c) => c !== null);
       if (connu && !comptes.some((c) => c !== null && c > 0)) continue;
-      entries.push({
-        url: `${BASE}/${pf.slug}/${annee}`,
-        changeFrequency: annee === anneeCourante ? "weekly" : "monthly",
-        priority: annee === anneeCourante ? 0.6 : 0.5,
-      });
+      entries.push({ url: `${BASE}/${pf.slug}/${annee}`, changeFrequency: "monthly", priority: 0.5 });
     }
   }
 

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { metadonnees, metaAccueil } from "@/lib/meta";
 import { getNouveautesJour, getNouveautesSemaine, getSortiesAVenir } from "@/lib/tmdb";
+import { anneeTop } from "@/lib/annee-liens";
 import { aplatir, getUne, parScore, pourCarte, top10Series } from "@/lib/accueil";
 import { GENRES_SEO } from "@/lib/genres";
 import { getISOWeek, toISO, formatJourSemaineFR } from "@/lib/utils";
@@ -43,10 +44,11 @@ export default async function HomePage() {
   const aujourdhui = toISO(maintenant);
   const { semaine, annee } = getISOWeek(maintenant);
 
-  const [jour, semaineData, aVenir] = await Promise.all([
+  const [jour, semaineData, aVenir, anneeTopSeries] = await Promise.all([
     getNouveautesJour(aujourdhui),
     getNouveautesSemaine(semaine, annee),
     getSortiesAVenir(),
+    anneeTop("serie", maintenant),
   ]);
 
   const duJour = parScore(aplatir(jour));
@@ -161,7 +163,7 @@ export default async function HomePage() {
             ]}
             liens={[
               { href: "/prochaines-sorties", label: "Prochaines sorties" },
-              { href: `/top/series-${maintenant.getUTCFullYear()}`, label: `Top séries ${maintenant.getUTCFullYear()}` },
+              { href: `/top/series-${anneeTopSeries}`, label: `Top séries ${anneeTopSeries}` },
               { href: "/a-propos#methode", label: "Méthode et limites" },
             ]}
           />

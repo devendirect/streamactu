@@ -3,6 +3,7 @@ import { GUIDES } from "@/lib/guides";
 import { ACTU_PUBLIEE, ARTICLES, EDITIONS_COURANTES, cheminFixe } from "@/lib/actu";
 import { formatMoisFR, formatMoisURL } from "@/lib/utils";
 import { CHAINES_VIDEO } from "@/lib/site";
+import { anneeRecap, anneeTop } from "@/lib/annee-liens";
 
 // 24h : seuls les liens de classements (mois/année) changent
 export const revalidate = 86400;
@@ -27,9 +28,16 @@ export async function GET() {
   const moisURL = formatMoisURL(mois, anneeMois);
   const moisFR = formatMoisFR(mois, anneeMois);
 
-  const recapsAnnuels = PLATEFORMES.map(
-    (pf) => `- [Nouveautés ${pf.nom} ${annee}](${SITE_URL}/${pf.slug}/${annee}) : tout ce qui est sorti sur ${pf.nom} en ${annee}, mois par mois`
-  ).join("\n");
+  // Début janvier, l'année qui commence n'a ni top ni récap partout : année précédente (lib/annee-liens.ts)
+  const [anneeSeries, anneeFilms, anneesRecaps] = await Promise.all([
+    anneeTop("serie", now),
+    anneeTop("film", now),
+    Promise.all(PLATEFORMES.map((pf) => anneeRecap(pf.id, now))),
+  ]);
+  const recapsAnnuels = PLATEFORMES.map((pf, i) => {
+    const a = anneesRecaps[i];
+    return `- [Nouveautés ${pf.nom} ${a}](${SITE_URL}/${pf.slug}/${a}) : tout ce qui est sorti sur ${pf.nom} en ${a}, mois par mois`;
+  }).join("\n");
 
   const texte = `# StreamActu.fr
 
@@ -52,8 +60,8 @@ ${recapsAnnuels}
 
 ## Classements
 
-- [Top films ${annee}](${SITE_URL}/top/films-${annee}) : les films de ${annee} les mieux notés, mis à jour chaque jour
-- [Top séries ${annee}](${SITE_URL}/top/series-${annee}) : les séries de ${annee} les mieux notées, mis à jour chaque jour
+- [Top films ${anneeFilms}](${SITE_URL}/top/films-${anneeFilms}) : les films de ${anneeFilms} les mieux notés${anneeFilms === annee ? ", mis à jour chaque jour" : ""}
+- [Top séries ${anneeSeries}](${SITE_URL}/top/series-${anneeSeries}) : les séries de ${anneeSeries} les mieux notées${anneeSeries === annee ? ", mis à jour chaque jour" : ""}
 - [Top films ${moisFR}](${SITE_URL}/top/films-${moisURL}) : le classement du dernier mois écoulé
 - [Top séries ${moisFR}](${SITE_URL}/top/series-${moisURL}) : le classement du dernier mois écoulé
 

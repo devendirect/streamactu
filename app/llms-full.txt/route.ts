@@ -1,5 +1,6 @@
 import type { Contenu } from "@/types";
 import { getTopAnnee, getTopMois } from "@/lib/tmdb";
+import { anneeRecap, anneeTop } from "@/lib/annee-liens";
 import { ARCOM_PORTAIL, ARCOM_VERIFIE_LE, PLATEFORMES } from "@/lib/plateformes";
 import { GUIDES } from "@/lib/guides";
 import { ACTU_PUBLIEE, cheminFixe, editionCourante } from "@/lib/actu";
@@ -22,7 +23,6 @@ function section(titre: string, contenus: Contenu[]): string {
 
 export async function GET() {
   const now = new Date();
-  const annee = now.getUTCFullYear();
 
   // Dernier mois révolu — même choix que llms.txt et le footer
   const dernierMois = new Date(now);
@@ -32,14 +32,21 @@ export async function GET() {
   const anneeMois = dernierMois.getUTCFullYear();
   const moisFR = formatMoisFR(mois, anneeMois);
 
+  // Année dont le top existe (début janvier : l'année précédente)
+  const [anneeSeries, anneeFilms, anneesRecaps] = await Promise.all([
+    anneeTop("serie", now),
+    anneeTop("film", now),
+    Promise.all(PLATEFORMES.map((pf) => anneeRecap(pf.id, now))),
+  ]);
+
   let seriesAnnee: Contenu[] = [];
   let filmsAnnee: Contenu[] = [];
   let seriesMois: Contenu[] = [];
   let filmsMois: Contenu[] = [];
   try {
     [seriesAnnee, filmsAnnee, seriesMois, filmsMois] = await Promise.all([
-      getTopAnnee("serie", annee),
-      getTopAnnee("film", annee),
+      getTopAnnee("serie", anneeSeries),
+      getTopAnnee("film", anneeFilms),
       getTopMois("serie", mois, anneeMois),
       getTopMois("film", mois, anneeMois),
     ]);
@@ -54,8 +61,8 @@ export async function GET() {
 > Classements établis d'après la note des spectateurs sur TMDB, pondérée par le
 > nombre de votes. Mise à jour quotidienne. Version condensée : ${SITE_URL}/llms.txt
 
-${section(`Top séries ${annee}`, seriesAnnee)}
-${section(`Top films ${annee}`, filmsAnnee)}
+${section(`Top séries ${anneeSeries}`, seriesAnnee)}
+${section(`Top films ${anneeFilms}`, filmsAnnee)}
 ${section(`Top séries ${moisFR}`, seriesMois)}
 ${section(`Top films ${moisFR}`, filmsMois)}
 ## Récaps annuels par plateforme
@@ -63,7 +70,7 @@ ${section(`Top films ${moisFR}`, filmsMois)}
 Inventaire de l'année, mois par mois, à distinguer des classements ci-dessus,
 qui sont sélectifs et toutes plateformes confondues.
 
-${PLATEFORMES.map((pf) => `- [Nouveautés ${pf.nom} ${annee}](${SITE_URL}/${pf.slug}/${annee})`).join("\n")}
+${PLATEFORMES.map((pf, i) => `- [Nouveautés ${pf.nom} ${anneesRecaps[i]}](${SITE_URL}/${pf.slug}/${anneesRecaps[i]})`).join("\n")}
 
 ## Sources des données
 

@@ -7,6 +7,7 @@ import BarreMobile from "@/components/BarreMobile";
 import ApercuSurvol from "@/components/ApercuSurvol";
 import Annonce from "@/components/Annonce";
 import { ACTU_PUBLIEE } from "@/lib/actu";
+import { anneeTop } from "@/lib/annee-liens";
 import ConsentAnalytics from "@/components/ConsentAnalytics";
 import Matomo from "@/components/Matomo";
 import NeigeNoel from "@/components/noel/NeigeNoel";
@@ -123,9 +124,10 @@ export const viewport: Viewport = {
   themeColor: "#0A0A0B",
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
+  const anneeTopSeries = await anneeTop("serie");
   return (
     // suppressHydrationWarning : le script de saison pose data-saison avant l'hydratation
     <html
@@ -149,7 +151,7 @@ export default function RootLayout({
         <Footer />
         <BarreMobile
           explorer={[
-            { href: `/top/series-${new Date().getUTCFullYear()}`, label: "Tops", icone: "top" },
+            { href: `/top/series-${anneeTopSeries}`, label: "Tops", icone: "top" },
             { href: "/genre/policier", label: "Genres", icone: "grille" },
             ...(ACTU_PUBLIEE ? [{ href: "/actu", label: "Actu", icone: "actu" as const }] : []),
             { href: "/guides", label: "Guides", icone: "livre" },

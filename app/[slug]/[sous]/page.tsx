@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import { anneeRecap } from "@/lib/annee-liens";
 import type { Metadata } from "next";
 import Link from "next/link";
 import {
@@ -176,7 +177,7 @@ export default async function SousPlateformePage({ params }: Props) {
   // ── Nouvelles séries / nouveaux films ─────────
   if (sous === "series" || sous === "films") {
     const estSeries = sous === "series";
-    const sorties = await getSortiesRecentesPlateforme(pf.id);
+    const [sorties, anneeRecapPf] = await Promise.all([getSortiesRecentesPlateforme(pf.id), anneeRecap(pf.id)]);
     const contenus = (estSeries ? sorties.series : sorties.films).slice(0, MAX_TYPE);
     // La liste est plafonnée (20 titres) : le nombre annoncé vient de TMDB
     const total = contenus.length > 0 ? await totalRecent(pf.id, sous, contenus.length) : 0;
@@ -225,7 +226,7 @@ export default async function SousPlateformePage({ params }: Props) {
                 ? []
                 : [{ href: "/guides/film-quitte-plateforme", label: "Pourquoi un film arrive ou quitte une plateforme" }]),
               { href: `/${pf.slug}/prochaines-sorties`, label: `Prochaines sorties ${pf.nom}` },
-              { href: `/${pf.slug}/${new Date().getUTCFullYear()}`, label: `Récap ${pf.nom} ${new Date().getUTCFullYear()}` },
+              { href: `/${pf.slug}/${anneeRecapPf}`, label: `Récap ${pf.nom} ${anneeRecapPf}` },
             ]}
           />
 

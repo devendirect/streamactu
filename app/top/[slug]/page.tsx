@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import { MIN_CONTENUS_TOP } from "@/lib/annee-liens";
 import type { Metadata } from "next";
 import Link from "next/link";
 import type { Contenu, MediaType } from "@/types";
@@ -22,7 +23,7 @@ import MaillagePlateformes from "@/components/MaillagePlateformes";
 
 export const revalidate = 86400;
 
-const MIN_CONTENUS = 5; // garde-fou anti-contenu maigre
+const MIN_CONTENUS = MIN_CONTENUS_TOP; // garde-fou anti-contenu maigre (partagé avec lib/annee-liens.ts)
 
 type TopParams =
   | { type: MediaType; portee: "mois"; mois: number; annee: number }

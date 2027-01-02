@@ -6,6 +6,7 @@ import { Repere, Wordmark } from "@/components/Logo";
 import { PLATEFORMES } from "@/lib/plateformes";
 import { GENRES_SEO } from "@/lib/genres";
 import { formatMoisFR, formatMoisURL } from "@/lib/utils";
+import { anneeRecap, anneeTop } from "@/lib/annee-liens";
 
 // Les genres les plus recherchés — la liste complète est sur chaque page genre
 const GENRES_FOOTER = ["thriller", "comedie", "drame", "horreur", "science-fiction", "animation", "documentaire", "policier"];
@@ -14,14 +15,22 @@ const LIEN = "text-sm text-texte-2 transition-colors duration-200 hover:text-tex
 
 type Colonne = { titre: string; liens: { href: string; label: string; externe?: boolean }[] };
 
-export default function Footer() {
-  // Tops du dernier mois révolu + de l'année en cours
+export default async function Footer() {
+  // Tops du dernier mois révolu + de l'année (en cours dès que son top existe)
   const d = new Date();
   d.setUTCDate(15);
   d.setUTCMonth(d.getUTCMonth() - 1);
   const moisSlug = formatMoisURL(d.getUTCMonth() + 1, d.getUTCFullYear());
   const moisLabel = formatMoisFR(d.getUTCMonth() + 1, d.getUTCFullYear());
   const annee = new Date().getUTCFullYear();
+  // Début janvier, l'année qui commence n'a ni top ni récap sur toutes les
+  // plateformes : lien vers l'année précédente (lib/annee-liens.ts)
+  const [anneeSeries, anneeFilms, anneesRecaps] = await Promise.all([
+    anneeTop("serie"),
+    anneeTop("film"),
+    Promise.all(PLATEFORMES.map((pf) => anneeRecap(pf.id))),
+  ]);
+  const titreRecaps = new Set(anneesRecaps).size === 1 ? `Récaps ${anneesRecaps[0]}` : "Récaps de l'année";
 
   const COLONNES: Colonne[] = [
     {
@@ -48,14 +57,14 @@ export default function Footer() {
       ],
     },
     { titre: "Nouveautés", liens: PLATEFORMES.map((pf) => ({ href: `/${pf.slug}`, label: pf.nom })) },
-    { titre: `Récaps ${annee}`, liens: PLATEFORMES.map((pf) => ({ href: `/${pf.slug}/${annee}`, label: `${pf.nom} ${annee}` })) },
+    { titre: titreRecaps, liens: PLATEFORMES.map((pf, i) => ({ href: `/${pf.slug}/${anneesRecaps[i]}`, label: `${pf.nom} ${anneesRecaps[i]}` })) },
     {
       titre: "Classements",
       liens: [
         { href: `/top/series-${moisSlug}`, label: `Top séries ${moisLabel}` },
         { href: `/top/films-${moisSlug}`, label: `Top films ${moisLabel}` },
-        { href: `/top/series-${annee}`, label: `Top séries ${annee}` },
-        { href: `/top/films-${annee}`, label: `Top films ${annee}` },
+        { href: `/top/series-${anneeSeries}`, label: `Top séries ${anneeSeries}` },
+        { href: `/top/films-${anneeFilms}`, label: `Top films ${anneeFilms}` },
       ],
     },
     {
