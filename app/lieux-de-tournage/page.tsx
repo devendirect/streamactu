@@ -549,7 +549,7 @@ export default async function LieuxDeTournagePage() {
               </a>{" "}
               (base libre, domaine public), qui recense {filmsEtSeries(d.nbTitresWikidata)} ayant au moins un lieu de
               tournage en France. Seuls ceux disponibles aujourd&apos;hui en streaming par abonnement sur Netflix, Prime
-              Video, Disney+, Apple TV+, Canal+, HBO Max ou Paramount+ sont listés ici. Chaque lieu est rattaché à sa
+              Video, Disney+, Apple TV, Canal+, HBO Max ou Paramount+ sont listés ici. Chaque lieu est rattaché à sa
               commune et à sa région par le découpage administratif de Wikidata.
             </p>
             <p>

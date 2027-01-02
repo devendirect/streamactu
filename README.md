@@ -26,7 +26,7 @@
 [![Netflix](https://img.shields.io/badge/Netflix-E50914?style=flat-square&logo=netflix&logoColor=white)](https://netflix.com)
 [![Prime Video](https://img.shields.io/badge/Prime_Video-00A8E0?style=flat-square&logo=amazonprime&logoColor=white)](https://primevideo.com)
 [![Disney+](https://img.shields.io/badge/Disney+-113CCF?style=flat-square&logo=disney&logoColor=white)](https://disneyplus.com)
-[![Apple TV+](https://img.shields.io/badge/Apple_TV+-000000?style=flat-square&logo=apple&logoColor=white)](https://tv.apple.com)
+[![Apple TV](https://img.shields.io/badge/Apple_TV-000000?style=flat-square&logo=apple&logoColor=white)](https://tv.apple.com)
 [![Canal+](https://img.shields.io/badge/Canal+-000000?style=flat-square&logo=canal&logoColor=white)](https://canalplus.com)
 [![HBO Max](https://img.shields.io/badge/HBO_Max-002BE7?style=flat-square&logo=hbo&logoColor=white)](https://www.hbomax.com)
 [![Paramount+](https://img.shields.io/badge/Paramount+-0064FF?style=flat-square&logo=paramount&logoColor=white)](https://paramountplus.com)

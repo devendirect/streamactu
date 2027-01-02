@@ -14,7 +14,7 @@ export const RESEAUX_PAR_PLATEFORME: Record<number, number[]> = {
   8: [213], // Netflix
   119: [1024], // Prime Video
   337: [2739], // Disney+
-  350: [2552], // Apple TV+
+  350: [2552], // Apple TV
   381: [285], // Canal+
   1899: [49, 3186, 8304], // HBO, HBO Max (anciens et actuels identifiants)
   582: [4330], // Paramount+

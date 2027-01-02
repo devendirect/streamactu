@@ -7,6 +7,7 @@ describe("plateformeDepuisNote", () => {
     expect(plateformeDepuisNote("CANAL+")).toBe(381);
     expect(plateformeDepuisNote("Apple TV")).toBe(350);
     expect(plateformeDepuisNote("Apple TV+")).toBe(350);
+    expect(plateformeDepuisNote("Apple TV")).toBe(350);
     expect(plateformeDepuisNote("Netflix")).toBe(8);
     expect(plateformeDepuisNote("Prime Video")).toBe(119);
     expect(plateformeDepuisNote("Disney+")).toBe(337);

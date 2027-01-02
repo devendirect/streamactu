@@ -3,7 +3,7 @@ import type { Guide, OeuvreGuide } from "../guides";
 /**
  * Données TMDB relevées le 2026-11-20 : films du genre horreur (au moins 2 500
  * votes) et films du mot-clé Halloween disponibles en abonnement sur Netflix,
- * Prime Video, Disney+, Apple TV+, Canal+, HBO Max et Paramount+ en France ;
+ * Prime Video, Disney+, Apple TV, Canal+, HBO Max et Paramount+ en France ;
  * séries d'horreur, de mystère et d'Halloween. Les plateformes affichées dans
  * les listes sont relues chaque jour sur les fiches ; le texte du guide n'en
  * fige aucune, sauf chapo et FAQ (datés).

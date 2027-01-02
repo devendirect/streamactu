@@ -76,14 +76,14 @@ export const ARTICLE_2026_10_16_WEEKEND: Article = {
         {
           ul: [
             "[Masterplan](/film/masterplan-1561726) (Prime Video, 16 octobre) : film de casse avec Stanley Tucci en voleur légendaire qui vise la Joconde, aidé de deux jeunes inconnus, Victor Belmondo et Simona Tabasco, qui découvrent qu'ils sont frère et sœur.",
-            "[Tenzing : à la conquête de l'Everest](/film/tenzing-a-la-conquete-de-l-everest-1288069) (Apple TV+, 16 octobre) : le sherpa Tenzing Norgay et la première ascension de l'Everest, avec Tom Hiddleston en Edmund Hillary et Willem Dafoe.",
+            "[Tenzing : à la conquête de l'Everest](/film/tenzing-a-la-conquete-de-l-everest-1288069) (Apple TV, 16 octobre) : le sherpa Tenzing Norgay et la première ascension de l'Everest, avec Tom Hiddleston en Edmund Hillary et Willem Dafoe.",
             "[L'Amour de ta vie](/film/l-amour-de-ta-vie-1381078) (Prime Video, 14 octobre) : drame romantique avec Margaret Qualley.",
             "[Opus](/film/opus-1202479) (Canal+, 17 octobre) : thriller horrifique avec Ayo Edebiri en jeune autrice invitée chez une pop star disparue depuis trente ans, jouée par John Malkovich.",
             "[Cocorico 2](/film/cocorico-2-1437939) (Canal+, 18 octobre) : Christian Clavier et Didier Bourdon, de nouveau réunis par des tests ADN.",
             "[Le piège](/serie/le-piege-283371) (Netflix, 13 octobre) : minisérie allemande en six épisodes, sur une autrice qui ne sort plus de chez elle depuis le meurtre de sa sœur et croit reconnaître le tueur à la télévision.",
             "[TYSON](/serie/tyson-335536) (Netflix, 13 octobre) : série documentaire en quatre épisodes sur Mike Tyson.",
-            "[Slow Horses](/serie/slow-horses-95480) (Apple TV+) : avant-dernier épisode de la saison 6 le 14 octobre, la fin le 21.",
-            "[Dark Matter](/serie/dark-matter-196322) (Apple TV+) : la saison 2 continue, un épisode chaque jeudi jusqu'au 29 octobre.",
+            "[Slow Horses](/serie/slow-horses-95480) (Apple TV) : avant-dernier épisode de la saison 6 le 14 octobre, la fin le 21.",
+            "[Dark Matter](/serie/dark-matter-196322) (Apple TV) : la saison 2 continue, un épisode chaque jeudi jusqu'au 29 octobre.",
             "[WAR](/serie/war-298852) (HBO Max) : Dominic West et Sienna Miller dans le divorce du siècle, un épisode chaque vendredi.",
             "[Avatar : Les Sept Refuges](/serie/avatar-les-sept-refuges-284833) et [MobLand](/serie/mobland-247718) (Paramount+) : nouveaux épisodes le vendredi 16 octobre.",
           ],

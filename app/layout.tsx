@@ -37,7 +37,7 @@ const bigShoulders = Big_Shoulders({
 });
 
 const DESCRIPTION =
-  "Retrouvez chaque jour les nouvelles séries et films disponibles sur Netflix, Prime Video, Disney+, Apple TV+, Canal+, HBO Max et Paramount+.";
+  "Retrouvez chaque jour les nouvelles séries et films disponibles sur Netflix, Prime Video, Disney+, Apple TV, Canal+, HBO Max et Paramount+.";
 
 const jsonLd = [
   {

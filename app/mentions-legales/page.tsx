@@ -55,7 +55,7 @@ export default function MentionsLegalesPage() {
             </p>
             <p className={classeProse}>
               Le site n&apos;est affilié à aucune plateforme de diffusion (Netflix, Prime Video,
-              Disney+, Apple TV+, Canal+, HBO Max, Paramount+) et ne diffuse lui-même aucun contenu.
+              Disney+, Apple TV, Canal+, HBO Max, Paramount+) et ne diffuse lui-même aucun contenu.
             </p>
           </section>
 

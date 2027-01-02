@@ -88,7 +88,7 @@ export const ARTICLE_2026_10_23_WEEKEND: Article = {
             "[The Last Refuge](/film/the-last-refuge-1103437) (Canal+, 24 octobre) : film d'horreur avec Michelle Dockery, sur des orphelins qui fuient après une épidémie qui a tué presque tous les adultes.",
             "[La Messagerie du Diable](/serie/la-messagerie-du-diable-337950) (HBO Max, 23 octobre) : série documentaire française en trois épisodes sur Sky ECC, la messagerie chiffrée de la pègre piratée par des enquêteurs français.",
             "[VisionQuest](/serie/visionquest-213375) (Disney+) : épisodes 3 et 4 le mercredi 21 octobre, puis 5 et 6 le 28.",
-            "[Slow Horses](/serie/slow-horses-95480) (Apple TV+) : fin de la saison 6 le 21 octobre ; [Dark Matter](/serie/dark-matter-196322) : avant-dernier épisode de la saison 2 le 22, la fin le 29.",
+            "[Slow Horses](/serie/slow-horses-95480) (Apple TV) : fin de la saison 6 le 21 octobre ; [Dark Matter](/serie/dark-matter-196322) : avant-dernier épisode de la saison 2 le 22, la fin le 29.",
             "[Tulsa King](/serie/tulsa-king-153312), [MobLand](/serie/mobland-247718) et [Avatar : Les Sept Refuges](/serie/avatar-les-sept-refuges-284833) (Paramount+) : nouveaux épisodes le vendredi 23 octobre.",
             "[Tony](/film/tony-1329016) (Prime Video, lundi 26 octobre) : les débuts du jeune Anthony Bourdain en cuisine, avec Dominic Sessa et Antonio Banderas.",
           ],

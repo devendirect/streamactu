@@ -33,7 +33,7 @@ import { horodatageGuide } from "./guides";
 
 // Données simulées : noms réels des plateformes et genres, titres courts et
 // très longs pour pousser les gabarits dans leurs extrêmes.
-const PLATEFORMES = ["Netflix", "Prime Video", "Disney+", "Apple TV+", "Canal+", "HBO Max", "Paramount+"];
+const PLATEFORMES = ["Netflix", "Prime Video", "Disney+", "Apple TV", "Canal+", "HBO Max", "Paramount+"];
 const GENRES: [string, string][] = [
   ["Science-fiction", "Futurs proches, espace lointain et dystopies — la SF sous toutes ses formes."],
   ["Action", "Poursuites, cascades et gros bras : l'adrénaline en flux continu."],

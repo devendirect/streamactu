@@ -198,7 +198,7 @@ export function metaAccueil(): TitreDescription {
   return {
     titre: "Nouveautés streaming du jour en France",
     description:
-      "Retrouvez chaque jour les nouvelles séries et films disponibles sur Netflix, Prime Video, Disney+, Apple TV+, Canal+, HBO Max et Paramount+.",
+      "Retrouvez chaque jour les nouvelles séries et films disponibles sur Netflix, Prime Video, Disney+, Apple TV, Canal+, HBO Max et Paramount+.",
   };
 }
 
@@ -447,7 +447,7 @@ export function metaProchainesSorties(): TitreDescription {
   return {
     titre: "Prochaines sorties streaming : les 4 semaines à venir",
     description:
-      "Sorties streaming à venir en France : les séries et films annoncés sur Netflix, Prime Video, Disney+, Apple TV+, Canal+, HBO Max et Paramount+.",
+      "Sorties streaming à venir en France : les séries et films annoncés sur Netflix, Prime Video, Disney+, Apple TV, Canal+, HBO Max et Paramount+.",
   };
 }
 

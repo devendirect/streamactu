@@ -33,9 +33,9 @@ export const ARTICLE_2026_10_30_WEEKEND: Article = {
   format: "week-end",
   titre: "Que regarder ce week-end : 30 octobre au 1er novembre 2026",
   description:
-    "Scream 7 sur Canal+, Nocturne sur Apple TV+, la fin d'Avatar : Les Sept Refuges sur Paramount+ : que regarder le week-end d'Halloween.",
+    "Scream 7 sur Canal+, Nocturne sur Apple TV, la fin d'Avatar : Les Sept Refuges sur Paramount+ : que regarder le week-end d'Halloween.",
   chapo:
-    "Le week-end d'Halloween s'ouvre ce vendredi avec Scream 7 sur Canal+, le retour de Neve Campbell face à Ghostface. Apple TV+ lance Nocturne, une traque de tueur en série avec Liev Schreiber, Zazie Beetz et Stephen Graham. Pour le dernier week-end des vacances de la Toussaint, Paramount+ met en ligne la fin de la première saison d'Avatar : Les Sept Refuges, et Prime Video propose Drive – The Pretenders.",
+    "Le week-end d'Halloween s'ouvre ce vendredi avec Scream 7 sur Canal+, le retour de Neve Campbell face à Ghostface. Apple TV lance Nocturne, une traque de tueur en série avec Liev Schreiber, Zazie Beetz et Stephen Graham. Pour le dernier week-end des vacances de la Toussaint, Paramount+ met en ligne la fin de la première saison d'Avatar : Les Sept Refuges, et Prime Video propose Drive – The Pretenders.",
   publie: "2026-10-30",
   misAJour: "2026-10-30",
   brouillon: false,
@@ -50,7 +50,7 @@ export const ARTICLE_2026_10_30_WEEKEND: Article = {
       ],
     },
     {
-      titre: "Nocturne, sur Apple TV+",
+      titre: "Nocturne, sur Apple TV",
       oeuvre: { type: "serie", id: 292741 },
       blocs: [
         {

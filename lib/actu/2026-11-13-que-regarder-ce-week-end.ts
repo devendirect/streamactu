@@ -39,9 +39,9 @@ export const ARTICLE_2026_11_13_WEEKEND: Article = {
   format: "week-end",
   titre: "Que regarder ce week-end : 13 au 15 novembre 2026",
   description:
-    "Les Anneaux de pouvoir saison 3 sur Prime Video, Marty Supreme sur Canal+, Send Help sur Disney+, 12 12 12 sur Apple TV+ : que regarder ce week-end.",
+    "Les Anneaux de pouvoir saison 3 sur Prime Video, Marty Supreme sur Canal+, Send Help sur Disney+, 12 12 12 sur Apple TV : que regarder ce week-end.",
   chapo:
-    "Prime Video a lancé mercredi la saison 3 des Anneaux de pouvoir, avec quatre épisodes d'un coup. Canal+ propose depuis mardi Marty Supreme, avec Timothée Chalamet. Ce vendredi 13, Disney+ met en ligne Send Help, le film de survie de Sam Raimi, et Apple TV+ commence 12 12 12, une série de braquage avec Anthony Mackie et Jamie Dornan. Sur Netflix, L'Impératrice se termine avec sa troisième saison.",
+    "Prime Video a lancé mercredi la saison 3 des Anneaux de pouvoir, avec quatre épisodes d'un coup. Canal+ propose depuis mardi Marty Supreme, avec Timothée Chalamet. Ce vendredi 13, Disney+ met en ligne Send Help, le film de survie de Sam Raimi, et Apple TV commence 12 12 12, une série de braquage avec Anthony Mackie et Jamie Dornan. Sur Netflix, L'Impératrice se termine avec sa troisième saison.",
   publie: "2026-11-13",
   misAJour: "2026-11-13",
   brouillon: false,
@@ -74,7 +74,7 @@ export const ARTICLE_2026_11_13_WEEKEND: Article = {
       ],
     },
     {
-      titre: "12 12 12, sur Apple TV+",
+      titre: "12 12 12, sur Apple TV",
       oeuvre: { type: "serie", id: 254630 },
       blocs: [
         {
@@ -103,13 +103,13 @@ export const ARTICLE_2026_11_13_WEEKEND: Article = {
             "[À l'épreuve du diable](/serie/a-l-epreuve-du-diable-214582), saison 3 (Netflix, mardi 10 novembre) : le jeu de stratégie coréen revient avec cinq épisodes, la suite les 17 et 24 novembre.",
             "[Hunting Season](/film/hunting-season-1387382) (Prime Video, lundi 9 novembre) : film d'action avec Mel Gibson, en homme retiré dans les forêts de l'Oklahoma qui recueille une jeune femme blessée et poursuivie (1 h 39, 7,4/10 sur TMDB).",
             "[Juste une illusion](/film/juste-une-illusion-1404684) (Canal+, samedi 14 novembre) : le film d'Olivier Nakache et Éric Toledano avec Louis Garrel et Camille Cottin, sur un garçon de bientôt 13 ans en banlieue parisienne en 1985 (1 h 56) ; et [L'enfant du désert](/film/l-enfant-du-desert-1266800), film d'aventure familial de Gilles de Maistre avec Kev Adams, le vendredi 13 novembre.",
-            "[Being Heumann](/film/being-heumann-1050981) (Apple TV+, vendredi 13 novembre) : film de Sian Heder sur la militante des droits des personnes handicapées Judy Heumann, avec Ruth Madeley et Mark Ruffalo (2 h 07).",
+            "[Being Heumann](/film/being-heumann-1050981) (Apple TV, vendredi 13 novembre) : film de Sian Heder sur la militante des droits des personnes handicapées Judy Heumann, avec Ruth Madeley et Mark Ruffalo (2 h 07).",
             "[Rivals](/serie/rivals-208921), seconde partie de la saison 2 (Disney+, mercredi 11 novembre) : trois épisodes, puis un chaque mercredi jusqu'au 2 décembre ; [VisionQuest](/serie/visionquest-213375) s'est terminée le même jour avec son huitième épisode.",
-            "[MobLand](/serie/mobland-247718) (Paramount+) : avant-dernier épisode de la saison 2 le vendredi 13 novembre, avec un nouvel épisode de [Tulsa King](/serie/tulsa-king-153312) ; [Nocturne](/serie/nocturne-292741) (Apple TV+) continue le même jour, et [L'Institut](/serie/l-institut-253372) (HBO Max) le dimanche 15.",
+            "[MobLand](/serie/mobland-247718) (Paramount+) : avant-dernier épisode de la saison 2 le vendredi 13 novembre, avec un nouvel épisode de [Tulsa King](/serie/tulsa-king-153312) ; [Nocturne](/serie/nocturne-292741) (Apple TV) continue le même jour, et [L'Institut](/serie/l-institut-253372) (HBO Max) le dimanche 15.",
           ],
         },
         {
-          p: "Tout ce qui sort chaque jour est sur les pages [Netflix](/netflix), [Prime Video](/prime-video), [Canal+](/canal-plus), [Disney+](/disney-plus) et [Apple TV+](/apple-tv-plus), et ce qui arrive dans les quatre prochaines semaines dans le [calendrier des sorties](/prochaines-sorties).",
+          p: "Tout ce qui sort chaque jour est sur les pages [Netflix](/netflix), [Prime Video](/prime-video), [Canal+](/canal-plus), [Disney+](/disney-plus) et [Apple TV](/apple-tv-plus), et ce qui arrive dans les quatre prochaines semaines dans le [calendrier des sorties](/prochaines-sorties).",
         },
       ],
     },

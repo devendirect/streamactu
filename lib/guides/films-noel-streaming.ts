@@ -3,7 +3,7 @@ import type { Guide, OeuvreGuide } from "../guides";
 /**
  * Données TMDB relevées le 2026-11-20 : films et séries tagués Noël (mots-clés
  * « christmas » et « holiday ») disponibles en abonnement sur Netflix, Prime
- * Video, Disney+, Apple TV+, Canal+, HBO Max et Paramount+ en France, triés par
+ * Video, Disney+, Apple TV, Canal+, HBO Max et Paramount+ en France, triés par
  * nombre de votes. Les plateformes affichées dans les listes sont relues chaque
  * jour sur les fiches ; le texte du guide n'en fige aucune.
  *

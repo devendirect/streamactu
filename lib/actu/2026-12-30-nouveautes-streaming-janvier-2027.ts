@@ -19,7 +19,7 @@ import type { Article } from "../actu";
  *   4 épisodes le 13, 3 le 20, 3 le 27 (tv.fr, TMDB).
  * - Disney+ : dlgaming.fr, infinity-area.com, palais-des-goodies.fr. Ahsoka
  *   saison 2 : 2 épisodes le 20/01 (TMDB : 8 épisodes).
- * - Apple TV+ : The Wanted Man le 6/01, 2 épisodes puis un par semaine jusqu'au
+ * - Apple TV : The Wanted Man le 6/01, 2 épisodes puis un par semaine jusqu'au
  *   17/02 (iphonesoft.fr, communiqué Apple de septembre). Neuromancien : 22/01
  *   selon sortiraparis.com, 21/01 selon TMDB (date américaine probable).
  * - HBO Max : The Pitt saison 3 le vendredi 8/01 en France, 15 épisodes, un par
@@ -34,7 +34,7 @@ export const ARTICLE_2026_12_30_JANVIER: Article = {
   description:
     "The Pitt, Ahsoka, Le Problème à 3 corps, The Take, La Part du mal : les nouveautés de janvier 2027 sur Netflix, Prime Video, Disney+ et les autres.",
   chapo:
-    "En janvier 2027, Netflix lance La Part du mal le 6, la saison 2 du Problème à 3 corps le 14 et le film The Take, avec Denzel Washington et Robert Pattinson, le 15. HBO Max reprend The Pitt le 8, Prime Video lance Criminal le 13, Disney+ la saison 2 d'Ahsoka le 20, et Apple TV+ ouvre l'année avec Hugh Laurie dans The Wanted Man.",
+    "En janvier 2027, Netflix lance La Part du mal le 6, la saison 2 du Problème à 3 corps le 14 et le film The Take, avec Denzel Washington et Robert Pattinson, le 15. HBO Max reprend The Pitt le 8, Prime Video lance Criminal le 13, Disney+ la saison 2 d'Ahsoka le 20, et Apple TV ouvre l'année avec Hugh Laurie dans The Wanted Man.",
   publie: "2026-12-30",
   misAJour: "2026-12-30",
   brouillon: false,
@@ -148,9 +148,9 @@ export const ARTICLE_2026_12_30_JANVIER: Article = {
       ],
     },
 
-    // ── Apple TV+ ──
+    // ── Apple TV ──
     {
-      rubrique: "Apple TV+",
+      rubrique: "Apple TV",
       titre: "The Wanted Man",
       oeuvre: { type: "serie", id: 290825 },
       blocs: [
@@ -160,8 +160,8 @@ export const ARTICLE_2026_12_30_JANVIER: Article = {
       ],
     },
     {
-      rubrique: "Apple TV+",
-      titre: "Et aussi sur Apple TV+",
+      rubrique: "Apple TV",
+      titre: "Et aussi sur Apple TV",
       blocs: [
         {
           ul: [
@@ -170,7 +170,7 @@ export const ARTICLE_2026_12_30_JANVIER: Article = {
           ],
         },
         {
-          p: "La liste complète, complétée au fil du mois : [nouveautés Apple TV+ de janvier 2027](/apple-tv-plus/janvier-2027).",
+          p: "La liste complète, complétée au fil du mois : [nouveautés Apple TV de janvier 2027](/apple-tv-plus/janvier-2027).",
         },
       ],
     },

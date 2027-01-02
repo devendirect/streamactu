@@ -84,7 +84,7 @@ export const ARTICLE_2026_11_06_WEEKEND: Article = {
             "[Mon beau Noël de chien](/film/mon-beau-noel-de-chien-1570488) (Netflix, mercredi 4 novembre) : comédie de Noël avec Dennis Quaid et Milo Ventimiglia (1 h 42).",
             "[L'impératrice remariée](/serie/l-imperatrice-remariee-279246) (Disney+, mercredi 4 novembre) : K-drama en dix épisodes, quatre pour commencer puis deux chaque mercredi ; l'impératrice Navier refuse de céder quand l'empereur veut la répudier pour sa maîtresse.",
             "[Les Rêveurs](/film/les-reveurs-1221724) (Canal+, vendredi 6 novembre) : le film d'Isabelle Carré, d'après son propre parcours, sur une comédienne qui anime des ateliers d'écriture avec des adolescents hospitalisés (1 h 46).",
-            "[Stick](/serie/stick-248830), saison 2 (Apple TV+, mardi 3 novembre) : Owen Wilson revient en ancien espoir du golf, deux épisodes puis un chaque mardi ; et l'épisode 3 de [Nocturne](/serie/nocturne-292741) le vendredi 6 novembre.",
+            "[Stick](/serie/stick-248830), saison 2 (Apple TV, mardi 3 novembre) : Owen Wilson revient en ancien espoir du golf, deux épisodes puis un chaque mardi ; et l'épisode 3 de [Nocturne](/serie/nocturne-292741) le vendredi 6 novembre.",
             "[L'Institut](/serie/l-institut-253372), saison 2 (HBO Max, dimanche 8 novembre) : la série adaptée de Stephen King revient, un épisode chaque dimanche.",
             "[MobLand](/serie/mobland-247718) et [Tulsa King](/serie/tulsa-king-153312) (Paramount+) et [Outlander: Blood of My Blood](/serie/outlander-blood-of-my-blood-207484) (HBO Max) : nouveaux épisodes le vendredi 6 novembre.",
           ],

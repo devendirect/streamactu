@@ -55,15 +55,15 @@ export const CONTENU_PLATEFORME: Record<string, ContenuPlateforme> = {
   },
   "apple-tv-plus": {
     presentation: [
-      "Apple TV+ a l'un des plus petits catalogues des sept plateformes, mais il s'agit presque uniquement de productions d'Apple : Ted Lasso, Severance, Slow Horses, Pour toute l'humanité. Il y a peu de titres achetés à d'autres studios.",
+      "Apple TV, qui s'appelait Apple TV+ jusqu'en octobre 2025, a l'un des plus petits catalogues des sept plateformes, mais il s'agit presque uniquement de productions d'Apple : Ted Lasso, Severance, Slow Horses, Pour toute l'humanité. Il y a peu de titres achetés à d'autres studios.",
       "Conséquence directe : il y a moins de nouveautés que sur Netflix ou Prime Video, et certaines semaines sont vides. Quand c'est le cas, la page élargit aux quatre dernières semaines plutôt que de s'afficher vide.",
     ],
     series:
-      "Les séries Apple TV+ sortent en général au rythme d'un épisode par semaine, après un lancement à deux ou trois épisodes. Comme la plateforme produit elle-même presque toutes ses séries, les dates sont connues longtemps à l'avance et bougent peu.",
+      "Les séries Apple TV sortent en général au rythme d'un épisode par semaine, après un lancement à deux ou trois épisodes. Comme la plateforme produit elle-même presque toutes ses séries, les dates sont connues longtemps à l'avance et bougent peu.",
     films:
-      "Apple TV+ produit peu de films, mais certains sont de gros projets passés par le cinéma avant d'arriver sur la plateforme. Il y a donc des semaines, voire des mois, sans nouveau film : c'est le rythme normal du catalogue, pas un trou dans les données.",
+      "Apple TV produit peu de films, mais certains sont de gros projets passés par le cinéma avant d'arriver sur la plateforme. Il y a donc des semaines, voire des mois, sans nouveau film : c'est le rythme normal du catalogue, pas un trou dans les données.",
     calendrier:
-      "Apple annonce ses séries longtemps à l'avance : le calendrier montre celles dont le premier épisode approche, et les films dont l'arrivée sur Apple TV+ en France est annoncée. Un jour sans ligne signifie simplement qu'Apple ne lance rien ce jour-là.",
+      "Apple annonce ses séries longtemps à l'avance : le calendrier montre celles dont le premier épisode approche, et les films dont l'arrivée sur Apple TV en France est annoncée. Un jour sans ligne signifie simplement qu'Apple ne lance rien ce jour-là.",
   },
   "canal-plus": {
     presentation: [

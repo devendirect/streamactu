@@ -50,7 +50,7 @@ export async function GET() {
   const texte = `# StreamActu.fr — classements en cours
 
 > Les séries et films les mieux notés disponibles en streaming par abonnement en France
-> (Netflix, Prime Video, Disney+, Apple TV+, Canal+, HBO Max, Paramount+).
+> (Netflix, Prime Video, Disney+, Apple TV, Canal+, HBO Max, Paramount+).
 > Classements établis d'après la note des spectateurs sur TMDB, pondérée par le
 > nombre de votes. Mise à jour quotidienne. Version condensée : ${SITE_URL}/llms.txt
 

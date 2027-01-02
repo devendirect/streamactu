@@ -34,7 +34,7 @@ export async function GET() {
   const texte = `# StreamActu.fr
 
 > Les nouveautés séries et films du streaming en France, mises à jour chaque jour :
-> Netflix, Prime Video, Disney+, Apple TV+, Canal+, HBO Max et Paramount+.
+> Netflix, Prime Video, Disney+, Apple TV, Canal+, HBO Max et Paramount+.
 > Chaque fiche indique la note des spectateurs, le casting, la bande-annonce
 > et les plateformes où regarder le titre en France.
 

@@ -39,7 +39,7 @@ export const ARTICLE_2026_10_27_NOVEMBRE: Article = {
   description:
     "Les Anneaux de pouvoir, Percy Jackson, Black Doves, Blade Runner 2099 : les nouveautés de novembre 2026 sur Netflix, Prime Video, Disney+ et les autres.",
   chapo:
-    "En novembre 2026, Prime Video lance la saison 3 des Anneaux de pouvoir le 11 et Blade Runner 2099 le 25, Disney+ la saison 3 de Percy Jackson le 20, et Netflix la saison 2 de Black Doves le 5. Apple TV+ ramène Stick, HBO Max The Gilded Age, et Paramount+ termine la saison 2 de MobLand.",
+    "En novembre 2026, Prime Video lance la saison 3 des Anneaux de pouvoir le 11 et Blade Runner 2099 le 25, Disney+ la saison 3 de Percy Jackson le 20, et Netflix la saison 2 de Black Doves le 5. Apple TV ramène Stick, HBO Max The Gilded Age, et Paramount+ termine la saison 2 de MobLand.",
   publie: "2026-10-27",
   misAJour: "2026-11-20",
   brouillon: false,
@@ -178,9 +178,9 @@ export const ARTICLE_2026_10_27_NOVEMBRE: Article = {
       ],
     },
 
-    // ── Apple TV+ ──
+    // ── Apple TV ──
     {
-      rubrique: "Apple TV+",
+      rubrique: "Apple TV",
       titre: "Stick, saison 2",
       oeuvre: { type: "serie", id: 248830 },
       blocs: [
@@ -190,7 +190,7 @@ export const ARTICLE_2026_10_27_NOVEMBRE: Article = {
       ],
     },
     {
-      rubrique: "Apple TV+",
+      rubrique: "Apple TV",
       titre: "12 12 12",
       oeuvre: { type: "serie", id: 254630 },
       blocs: [
@@ -200,8 +200,8 @@ export const ARTICLE_2026_10_27_NOVEMBRE: Article = {
       ],
     },
     {
-      rubrique: "Apple TV+",
-      titre: "Et aussi sur Apple TV+",
+      rubrique: "Apple TV",
+      titre: "Et aussi sur Apple TV",
       blocs: [
         {
           ul: [
@@ -212,7 +212,7 @@ export const ARTICLE_2026_10_27_NOVEMBRE: Article = {
           ],
         },
         {
-          p: "La liste complète, complétée au fil du mois : [nouveautés Apple TV+ de novembre 2026](/apple-tv-plus/novembre-2026).",
+          p: "La liste complète, complétée au fil du mois : [nouveautés Apple TV de novembre 2026](/apple-tv-plus/novembre-2026).",
         },
       ],
     },

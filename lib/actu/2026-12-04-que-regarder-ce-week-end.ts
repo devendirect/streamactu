@@ -108,7 +108,7 @@ export const ARTICLE_2026_12_04_WEEKEND: Article = {
           ],
         },
         {
-          p: "Tout ce qui sort chaque jour est sur les pages [Netflix](/netflix), [Prime Video](/prime-video), [Canal+](/canal-plus), [Disney+](/disney-plus) et [Apple TV+](/apple-tv-plus), et ce qui arrive dans les quatre prochaines semaines dans le [calendrier des sorties](/prochaines-sorties). Les nouveautés de décembre sont dans [notre sélection du mois](/actu/nouveautes-streaming-du-mois).",
+          p: "Tout ce qui sort chaque jour est sur les pages [Netflix](/netflix), [Prime Video](/prime-video), [Canal+](/canal-plus), [Disney+](/disney-plus) et [Apple TV](/apple-tv-plus), et ce qui arrive dans les quatre prochaines semaines dans le [calendrier des sorties](/prochaines-sorties). Les nouveautés de décembre sont dans [notre sélection du mois](/actu/nouveautes-streaming-du-mois).",
         },
       ],
     },

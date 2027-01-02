@@ -35,7 +35,7 @@ export const GUIDE_SORTIES_AGENDA: Guide = {
             entetes: ["Calendrier", "Contenu", "Où le trouver"],
             lignes: [
               ["Toutes les plateformes", "Nouvelles séries et nouveaux films annoncés en France, environ quatre semaines à l'avance", "[Prochaines sorties](/prochaines-sorties)"],
-              ["Une plateforme", "Les mêmes sorties, limitées à Netflix, Prime Video, Disney+, Apple TV+, Canal+, HBO Max ou Paramount+", "Page des prochaines sorties de chaque plateforme, par exemple [Netflix](/netflix/prochaines-sorties)"],
+              ["Une plateforme", "Les mêmes sorties, limitées à Netflix, Prime Video, Disney+, Apple TV, Canal+, HBO Max ou Paramount+", "Page des prochaines sorties de chaque plateforme, par exemple [Netflix](/netflix/prochaines-sorties)"],
               ["Ma liste", "Les nouveaux épisodes des séries suivies et la sortie numérique des films de la liste", "[Ma liste](/ma-liste)"],
             ],
           },

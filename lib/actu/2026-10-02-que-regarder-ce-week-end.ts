@@ -65,7 +65,7 @@ export const ARTICLE_2026_10_02_WEEKEND: Article = {
             "[War](/serie/war-298852) (HBO Max, à partir du 1er octobre) : série d'avocats londoniens avec Dominic West et Sienna Miller, un épisode par semaine.",
             "[Coutures](/film/coutures-1390382) (Canal+, 2 octobre) : le film d'Alice Winocour avec Angelina Jolie, dans les coulisses de la Fashion Week de Paris.",
             "[Retour à Silent Hill](/film/retour-a-silent-hill-680493) (Canal+, 3 octobre) : l'adaptation du jeu vidéo d'horreur par Christophe Gans.",
-            "[The Last First : le K2 en hiver](/film/the-last-first-le-k2-en-hiver-1596303) (Apple TV+, 2 octobre) : documentaire sur la course à la première ascension hivernale du K2.",
+            "[The Last First : le K2 en hiver](/film/the-last-first-le-k2-en-hiver-1596303) (Apple TV, 2 octobre) : documentaire sur la course à la première ascension hivernale du K2.",
             "[Chers parents](/film/chers-parents-1368830) (Canal+, 30 septembre) : comédie avec André Dussollier et Miou-Miou.",
             "[LEGO ONE PIECE](/serie/lego-one-piece-318918) (Netflix, 29 septembre) : deux épisodes en version LEGO, pour toute la famille.",
           ],

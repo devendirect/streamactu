@@ -166,9 +166,9 @@ export const ARTICLE_2026_11_27_DECEMBRE: Article = {
       ],
     },
 
-    // ── Apple TV+ ──
+    // ── Apple TV ──
     {
-      rubrique: "Apple TV+",
+      rubrique: "Apple TV",
       titre: "Bad Monkey, saison 2",
       oeuvre: { type: "serie", id: 130853 },
       blocs: [
@@ -176,7 +176,7 @@ export const ARTICLE_2026_11_27_DECEMBRE: Article = {
           p: "Dix épisodes, un chaque mercredi à partir du 2 décembre, jusqu'au final du 3 février. Vince Vaughn joue Andrew Yancy, un policier devenu inspecteur de restaurants dans le sud de la Floride, entraîné dans une affaire de corruption quand un touriste pêche un bras coupé. Et oui, il y a un singe. La série a été créée par Bill Lawrence.",
         },
         {
-          p: "La liste complète, complétée au fil du mois : [nouveautés Apple TV+ de décembre 2026](/apple-tv-plus/decembre-2026).",
+          p: "La liste complète, complétée au fil du mois : [nouveautés Apple TV de décembre 2026](/apple-tv-plus/decembre-2026).",
         },
       ],
     },

@@ -13,7 +13,7 @@ export const GUIDE_CHOISIR_PLATEFORME: Guide = {
   slug: "choisir-plateforme",
   titre: "Quelle plateforme de streaming choisir en 2027",
   description:
-    "Netflix, Prime Video, Disney+, Apple TV+, Canal+, HBO Max, Paramount+ : ce que chacune a sorti en 2026 et ce qui arrive en 2027, profil par profil.",
+    "Netflix, Prime Video, Disney+, Apple TV, Canal+, HBO Max, Paramount+ : ce que chacune a sorti en 2026 et ce qui arrive en 2027, profil par profil.",
   chapo:
     "Il n'y a pas de meilleure plateforme dans l'absolu : il y a celle qui correspond à ce que vous regardez. En volume, Netflix domine largement : sur toute l'année 2026, 479 séries y ont eu de nouveaux épisodes et 320 films sortis dans l'année y sont disponibles. Pour le cinéma récent et les productions françaises, Canal+, qui reçoit les films six mois après la salle. Pour les séries américaines de prestige, HBO Max ; pour la famille et l'animation, Disney+.",
   publie: "2026-09-26",
@@ -35,7 +35,7 @@ export const GUIDE_CHOISIR_PLATEFORME: Guide = {
               ["[HBO Max](/hbo-max)", "123", "17", "4", "17"],
               ["[Paramount+](/paramount-plus)", "64", "19", "1", "20"],
               ["[Canal+](/canal-plus)", "43", "54", "35", "8"],
-              ["[Apple TV+](/apple-tv-plus)", "41", "12", "2", "7"],
+              ["[Apple TV](/apple-tv-plus)", "41", "12", "2", "7"],
             ],
           },
         },
@@ -85,10 +85,10 @@ export const GUIDE_CHOISIR_PLATEFORME: Guide = {
       ],
     },
     {
-      titre: "Vous préférez peu de titres, choisis : Apple TV+",
+      titre: "Vous préférez peu de titres, choisis : Apple TV",
       blocs: [
         {
-          p: "Apple TV+ est la plus petite des sept plateformes en volume (41 séries et 12 films sortis en 2026), mais presque tout y est produit par Apple : Severance, Slow Horses, Ted Lasso, Pour toute l'humanité. C'est un choix pour qui regarde deux ou trois séries à la fois et veut éviter le tri.",
+          p: "Apple TV est la plus petite des sept plateformes en volume (41 séries et 12 films sortis en 2026), mais presque tout y est produit par Apple : Severance, Slow Horses, Ted Lasso, Pour toute l'humanité. C'est un choix pour qui regarde deux ou trois séries à la fois et veut éviter le tri.",
         },
       ],
     },
@@ -104,7 +104,7 @@ export const GUIDE_CHOISIR_PLATEFORME: Guide = {
       titre: "Ce qui arrive en janvier 2027",
       blocs: [
         {
-          p: "Les premières grandes sorties de l'année aident à choisir par où commencer. Sur Netflix, la saison 2 du Problème à 3 corps arrive d'un bloc le 14 janvier. Sur HBO Max, la saison 3 de The Pitt démarre le 8 janvier, un épisode par semaine jusqu'au 16 avril. Disney+ lance la saison 2 d'Ahsoka le 20 janvier, Prime Video la série Criminal le 13 janvier, Apple TV+ The Wanted Man, avec Hugh Laurie, le 6 janvier, et Canal+ la série policière Hit Point le 11 janvier.",
+          p: "Les premières grandes sorties de l'année aident à choisir par où commencer. Sur Netflix, la saison 2 du Problème à 3 corps arrive d'un bloc le 14 janvier. Sur HBO Max, la saison 3 de The Pitt démarre le 8 janvier, un épisode par semaine jusqu'au 16 avril. Disney+ lance la saison 2 d'Ahsoka le 20 janvier, Prime Video la série Criminal le 13 janvier, Apple TV The Wanted Man, avec Hugh Laurie, le 6 janvier, et Canal+ la série policière Hit Point le 11 janvier.",
         },
         {
           p: "Le détail, plateforme par plateforme, est dans [notre sélection des nouveautés du mois](/actu/nouveautes-streaming-du-mois), et les sorties des quatre semaines à venir dans le [calendrier des prochaines sorties](/prochaines-sorties).",

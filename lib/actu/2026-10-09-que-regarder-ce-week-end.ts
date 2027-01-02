@@ -68,7 +68,7 @@ export const ARTICLE_2026_10_09_WEEKEND: Article = {
           ul: [
             "[Animals](/film/animals-1236045) (Netflix, 9 octobre) : thriller réalisé par Ben Affleck, qui joue un candidat à la mairie de Los Angeles dont le fils est enlevé, avec Kerry Washington.",
             "[Protector](/film/protector-1383731) (Prime Video, 5 octobre) : film d'action avec Milla Jovovich en ancienne soldate lancée à la recherche de sa fille kidnappée.",
-            "[Matchbox – Le film](/film/matchbox-le-film-1148365) (Apple TV+, 9 octobre) : comédie d'action avec John Cena et Jessica Biel, inspirée des petites voitures.",
+            "[Matchbox – Le film](/film/matchbox-le-film-1148365) (Apple TV, 9 octobre) : comédie d'action avec John Cena et Jessica Biel, inspirée des petites voitures.",
             "[Exit 8](/film/exit-8-1408208) (Canal+, 10 octobre) : huis clos japonais dans un couloir de métro sans fin, adapté du jeu vidéo.",
             "[L'Intermédiaire](/film/l-intermediaire-1088166) (Canal+, 7 octobre) : thriller avec Riz Ahmed et Lily James.",
             "[Marsupilami](/film/marsupilami-1145899) (Canal+, 9 octobre) : la comédie de Philippe Lacheau, pour toute la famille.",

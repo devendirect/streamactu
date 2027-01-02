@@ -15,7 +15,7 @@ export const ARTICLE_2026_09_25_WEEKEND: Article = {
   description:
     "UNABOMBER sur Netflix, The Love Hypothesis sur Prime Video, « Hurlevent » sur Canal+ : que regarder le week-end du 25 septembre, et les autres sorties.",
   chapo:
-    "Cette semaine, deux films se partagent l'affiche : UNABOMBER, sorti vendredi sur Netflix avec Russell Crowe, et « Hurlevent » avec Margot Robbie, arrivé sur Canal+. Pour une soirée plus légère, The Love Hypothesis sur Prime Video est le titre le mieux noté de la semaine. Côté séries, Le Problème final se regarde en un week-end, et Brothers vient de commencer sur Apple TV+.",
+    "Cette semaine, deux films se partagent l'affiche : UNABOMBER, sorti vendredi sur Netflix avec Russell Crowe, et « Hurlevent » avec Margot Robbie, arrivé sur Canal+. Pour une soirée plus légère, The Love Hypothesis sur Prime Video est le titre le mieux noté de la semaine. Côté séries, Le Problème final se regarde en un week-end, et Brothers vient de commencer sur Apple TV.",
   publie: "2026-09-25",
   misAJour: "2026-09-25",
   sections: [
@@ -56,7 +56,7 @@ export const ARTICLE_2026_09_25_WEEKEND: Article = {
       ],
     },
     {
-      titre: "Brothers, sur Apple TV+",
+      titre: "Brothers, sur Apple TV",
       oeuvre: { type: "serie", id: 250203 },
       blocs: [
         {
@@ -78,10 +78,10 @@ export const ARTICLE_2026_09_25_WEEKEND: Article = {
           ],
         },
         {
-          p: "De nouveaux épisodes sont aussi sortis cette semaine pour des séries en cours, dont [Slow Horses](/serie/slow-horses-95480) et [Ted Lasso](/serie/ted-lasso-97546) sur Apple TV+, [MobLand](/serie/mobland-247718) sur Prime Video et [Lanterns](/serie/lanterns-95350) sur HBO Max.",
+          p: "De nouveaux épisodes sont aussi sortis cette semaine pour des séries en cours, dont [Slow Horses](/serie/slow-horses-95480) et [Ted Lasso](/serie/ted-lasso-97546) sur Apple TV, [MobLand](/serie/mobland-247718) sur Prime Video et [Lanterns](/serie/lanterns-95350) sur HBO Max.",
         },
         {
-          p: "Tout ce qui sort chaque jour est sur les pages [Netflix](/netflix), [Prime Video](/prime-video), [Canal+](/canal-plus), [Apple TV+](/apple-tv-plus) et [HBO Max](/hbo-max), et ce qui arrive dans les quatre prochaines semaines dans le [calendrier des sorties](/prochaines-sorties).",
+          p: "Tout ce qui sort chaque jour est sur les pages [Netflix](/netflix), [Prime Video](/prime-video), [Canal+](/canal-plus), [Apple TV](/apple-tv-plus) et [HBO Max](/hbo-max), et ce qui arrive dans les quatre prochaines semaines dans le [calendrier des sorties](/prochaines-sorties).",
         },
       ],
     },
