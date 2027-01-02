@@ -6,9 +6,15 @@ import type { Guide } from "../guides";
  * leurs plateformes en France et les abonnements cochés ; rubriques « À
  * prendre », « À garder », « Vous pouvez mettre en pause », « Les mois
  * suivants »). Aucun prix cité dans le corps du guide : ils changent trop
- * souvent ; seules deux promotions datées de novembre 2026 sont mentionnées
- * (section « Les promotions de fin d'année »), à retirer ou mettre à jour après
- * le 9 décembre 2026.
+ * souvent. Section « Les promotions » : une offre en cours (Canal+ avec HBO
+ * Max, jusqu'au 31 janvier 2027), à retirer ou remplacer en février 2027, et
+ * deux exemples passés de novembre 2026.
+ *
+ * Faits extérieurs (vérifiés le 2027-01-02) :
+ * - Canal+ avec HBO Max Standard : série limitée en vente jusqu'au 31 janvier
+ *   2027, engagement de 24 mois, réservée aux nouveaux abonnés (ariase.com du
+ *   10/12/2026, selectra.info du 13/12/2026) ;
+ * - Canal+ La Totale : vente prolongée jusqu'au 16 décembre 2026 (ariase.com).
  *
  * Faits extérieurs (vérifiés le 2026-11-20) :
  * - Disney+ : promotion du 11 au 24 novembre 2026 sur les trois formules, deux
@@ -26,7 +32,7 @@ export const GUIDE_ALTERNER_ABONNEMENTS: Guide = {
   chapo:
     "Alterner ses abonnements consiste à ne garder qu'une ou deux plateformes à la fois, le temps de regarder ce qui y est sorti, puis à passer à une autre. La plupart des offres se résilient à tout moment, et le catalogue d'une plateforme est toujours là quand on y revient. Ma liste, sur StreamActu.fr, indique chaque mois la plateforme qui couvre le plus de titres à voir.",
   publie: "2026-10-29",
-  misAJour: "2026-11-20",
+  misAJour: "2027-01-02",
   sections: [
     {
       titre: "Le principe",
@@ -36,6 +42,9 @@ export const GUIDE_ALTERNER_ABONNEMENTS: Guide = {
         },
         {
           p: "La méthode ne fait pas regarder moins. Elle fait payer pour ce qu'on regarde vraiment, à condition de savoir à l'avance ce qu'on veut voir sur chaque plateforme.",
+        },
+        {
+          p: "Le début d'année est un bon moment pour s'y mettre : les séries de Noël sont terminées, les abonnements pris pour les fêtes peuvent être résiliés, et les grandes sorties de janvier sont déjà connues.",
         },
       ],
     },
@@ -72,15 +81,21 @@ export const GUIDE_ALTERNER_ABONNEMENTS: Guide = {
       ],
     },
     {
-      titre: "Les promotions de fin d'année",
+      titre: "Les promotions : sans engagement ou rien",
       blocs: [
         {
-          p: "Le Black Friday (le 27 novembre 2026) et les semaines qui l'entourent sont le moment où les offres se multiplient, mais elles ne se valent pas pour qui alterne. Deux exemples de ce mois de novembre 2026 :",
+          p: "Les plateformes multiplient les offres au Black Friday, à Noël et au début de l'année, mais elles ne se valent pas pour qui alterne. La règle est simple : une promotion sans engagement s'ajoute à l'alternance, une promotion avec engagement y met fin.",
+        },
+        {
+          p: "En ce moment, Canal+ vend jusqu'au 31 janvier 2027 une formule qui réunit ses chaînes et HBO Max. Le prix mensuel est attractif, mais il s'accompagne d'un engagement de 24 mois, et l'offre est réservée aux nouveaux abonnés. Pour qui veut seulement suivre une série HBO le temps d'une saison, l'abonnement direct à HBO Max, sans engagement, reste plus souple.",
+        },
+        {
+          p: "Deux exemples de novembre 2026 montrent la différence :",
         },
         {
           ul: [
-            "Disney+ propose, jusqu'au 24 novembre, deux mois à tarif réduit sur ses trois formules, puis le plein tarif. L'offre est sans engagement : on peut résilier à la fin des deux mois, ce qui convient à l'alternance. Elle est ouverte aux nouveaux abonnés et aux anciens abonnés qui reviennent, pas à un abonnement déjà actif.",
-            "Canal+ vend jusqu'au 9 décembre une formule groupée, La Totale, qui rassemble plusieurs plateformes, avec un engagement de 24 mois. Le prix mensuel est bas, mais la formule ne se résilie pas mois par mois : elle ne convient pas à l'alternance.",
+            "Disney+ a proposé, jusqu'au 24 novembre, deux mois à tarif réduit sur ses trois formules, puis le plein tarif. L'offre était sans engagement : on pouvait résilier à la fin des deux mois, ce qui convient à l'alternance.",
+            "Canal+ a vendu jusqu'au 16 décembre une formule groupée, La Totale, qui rassemble plusieurs plateformes, avec un engagement de 24 mois. Le prix mensuel était bas, mais la formule ne se résilie pas mois par mois : elle ne convient pas à l'alternance.",
           ],
         },
         {
@@ -108,8 +123,8 @@ export const GUIDE_ALTERNER_ABONNEMENTS: Guide = {
   ],
   faq: [
     {
-      q: "Les offres du Black Friday conviennent-elles à qui alterne ses abonnements ?",
-      r: "Seulement celles sans engagement, comme les deux mois à tarif réduit de Disney+ en novembre 2026. Les formules groupées engagées sur 24 mois, comme Canal+ La Totale, empêchent de résilier au bout d'un mois.",
+      q: "Les promotions conviennent-elles à qui alterne ses abonnements ?",
+      r: "Seulement celles sans engagement, comme les deux mois à tarif réduit de Disney+ en novembre 2026. Les formules engagées sur 24 mois, comme Canal+ La Totale ou l'offre Canal+ avec HBO Max vendue jusqu'au 31 janvier 2027, empêchent de résilier au bout d'un mois.",
     },
     {
       q: "Peut-on résilier Netflix ou Disney+ à tout moment ?",
@@ -127,6 +142,8 @@ export const GUIDE_ALTERNER_ABONNEMENTS: Guide = {
   sources: [
     { titre: "Ariase, « Disney+ baisse le prix de ses trois abonnements : quelle formule choisir avant le 24 novembre »", url: "https://www.ariase.com/streaming/actualite/disney-baisse-le-prix-de-ses-trois-abonnements-quelle-formule-choisir-avant-le-24-novembre" },
     { titre: "Gameblog, « Canal+ : la promo La Totale 2026 »", url: "https://www.gameblog.fr/geek/ed/news/canal-plus-promo-la-totale-2026-726511" },
+    { titre: "Ariase, « Canal+ lance une nouvelle offre avec HBO Max et prolonge sa promo La Totale », 10 décembre 2026", url: "https://www.ariase.com/streaming/actualite/canal-lance-une-nouvelle-offre-avec-hbo-max-et-prolonge-sa-promo-la-totale-juste-a-temps-pour-harry-potter" },
+    { titre: "Selectra, « Canal+ lance une offre avec HBO Max à 19,99 € par mois pendant 24 mois, valable jusqu'au 31 janvier », 13 décembre 2026", url: "https://selectra.info/telecom/actualites/marche/canal-plus-hbo-max-19-99-euros-offre" },
     { titre: "JeChange, « Canal+ La Totale à 40 € : engagement de 2 ans »", url: "https://www.jechange.fr/telecom/internet/news/canal-plus-la-totale-40-euros-10-novembre-netflix-hbo-max-bein-engagement-2-ans" },
   ],
 };
